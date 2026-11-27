@@ -1,1 +1,159 @@
 
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lern-Arena – Lernen macht Spaß!</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: white;
+    background:
+        radial-gradient(circle at 15% 15%, #18366b 0, transparent 35%),
+        radial-gradient(circle at 85% 80%, #46205e 0, transparent 35%),
+        #080d1b;
+}
+
+header {
+    text-align: center;
+    padding: 55px 20px 30px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: clamp(38px, 7vw, 68px);
+    letter-spacing: 3px;
+    color: #67e8f9;
+    text-shadow: 0 0 25px #0891b2;
+}
+
+header p {
+    color: #cbd5e1;
+    font-size: 18px;
+}
+
+.container {
+    width: min(1000px, 92%);
+    margin: 25px auto 60px;
+}
+
+.subjects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.subject {
+    min-height: 190px;
+    padding: 28px;
+    border: 1px solid #ffffff25;
+    border-radius: 20px;
+    background: #ffffff0d;
+    text-decoration: none;
+    color: white;
+    transition: .2s;
+}
+
+.subject:hover {
+    transform: translateY(-5px);
+    background: #ffffff18;
+    border-color: #67e8f9;
+    box-shadow: 0 0 25px #0891b255;
+}
+
+.subject .emoji {
+    font-size: 42px;
+}
+
+.subject h2 {
+    margin: 12px 0 7px;
+    font-size: 25px;
+}
+
+.subject p {
+    margin: 0;
+    color: #cbd5e1;
+    line-height: 1.5;
+}
+
+.math { border-left: 5px solid #38bdf8; }
+.german { border-left: 5px solid #4ade80; }
+.english { border-left: 5px solid #fbbf24; }
+.geography { border-left: 5px solid #c084fc; }
+
+.notice {
+    margin-top: 30px;
+    padding: 18px;
+    text-align: center;
+    color: #cbd5e1;
+    background: #ffffff0a;
+    border-radius: 14px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+}
+
+@media (max-width: 600px) {
+    .subjects { grid-template-columns: 1fr; }
+    header { padding-top: 35px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>LERΝ-ARENA</h1>
+    <p>Lernen. Spielen. Punkte sammeln.</p>
+</header>
+
+<main class="container">
+
+    <div class="subjects">
+
+        <a class="subject math" href="mathe/">
+            <div class="emoji">🧮</div>
+            <h2>Mathe</h2>
+            <p>Rechnen, Knobeln und Punkte sammeln.</p>
+        </a>
+
+        <a class="subject german" href="deutsch/">
+            <div class="emoji">📚</div>
+            <h2>Deutsch</h2>
+            <p>Rechtschreibung, Grammatik und Sprache.</p>
+        </a>
+
+        <a class="subject english" href="englisch/">
+            <div class="emoji">🌍</div>
+            <h2>Englisch</h2>
+            <p>Vokabeln lernen und Übersetzen üben.</p>
+        </a>
+
+        <a class="subject geography" href="erdkunde/">
+            <div class="emoji">🗺️</div>
+            <h2>Erdkunde</h2>
+            <p>Länder, Hauptstädte und unsere Welt entdecken.</p>
+        </a>
+
+    </div>
+
+    <div class="notice">
+        🏆 Jedes Fach bekommt seine eigene Rangliste!
+    </div>
+
+</main>
+
+<footer>
+    Deine Lern-Arena · Lernen mit Spaß
+</footer>
+
+</body>
+</html>
