@@ -1,196 +1,73 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Deutsch-Challenge | Lern-Arena</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 * { box-sizing: border-box; }
-
 body {
-    margin: 0;
-    min-height: 100vh;
-    font-family: Arial, sans-serif;
+    margin: 0; min-height: 100vh; font-family: Arial, sans-serif;
     color: white;
-    background:
-      radial-gradient(circle at 15% 15%, #174b42, transparent 35%),
-      radial-gradient(circle at 85% 85%, #44205e, transparent 35%),
-      #080d1b;
+    background: radial-gradient(circle at 15% 15%, #174b42, transparent 35%),
+      radial-gradient(circle at 85% 85%, #44205e, transparent 35%), #080d1b;
     padding: 20px;
 }
-
-.container {
-    width: min(720px, 100%);
-    margin: 0 auto;
-}
-
-header {
-    text-align: center;
-    padding: 20px 0;
-}
-
-header a {
-    color: #67e8f9;
-    text-decoration: none;
-    font-size: 14px;
-}
-
-h1 {
-    font-size: clamp(30px, 7vw, 48px);
-    color: #4ade80;
-    text-shadow: 0 0 20px #22c55e88;
-    margin: 22px 0 8px;
-}
-
+.container { width: min(720px, 100%); margin: 0 auto; }
+header { text-align: center; padding: 20px 0; }
+header a { color: #67e8f9; text-decoration: none; font-size: 14px; }
+h1 { font-size: clamp(30px, 7vw, 48px); color: #4ade80;
+    text-shadow: 0 0 20px #22c55e88; margin: 22px 0 8px; }
 .subtitle { color: #cbd5e1; }
-
-.panel {
-    background: #ffffff0d;
-    border: 1px solid #ffffff22;
-    border-radius: 20px;
-    padding: 24px;
-    margin-top: 18px;
-    box-shadow: 0 10px 35px #0004;
-}
-
-.stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    text-align: center;
-}
-
-.stat {
-    background: #ffffff0c;
-    border-radius: 12px;
-    padding: 13px 5px;
-}
-
-.stat small {
-    display: block;
-    color: #94a3b8;
-    margin-bottom: 7px;
-}
-
+.panel { background: #ffffff0d; border: 1px solid #ffffff22;
+    border-radius: 20px; padding: 24px; margin-top: 18px;
+    box-shadow: 0 10px 35px #0004; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 10px; text-align: center; }
+.stat { background: #ffffff0c; border-radius: 12px; padding: 13px 5px; }
+.stat small { display: block; color: #94a3b8; margin-bottom: 7px; }
 .stat strong { font-size: 24px; }
-
-.timerbar {
-    height: 10px;
-    background: #334155;
-    border-radius: 20px;
-    overflow: hidden;
-    margin-top: 20px;
-}
-
-#timerFill {
-    height: 100%;
-    width: 100%;
-    background: #4ade80;
-    transition: width .2s linear;
-}
-
-.category {
-    color: #4ade80;
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    font-weight: bold;
-}
-
-.question {
-    font-size: clamp(21px, 5vw, 30px);
-    line-height: 1.4;
-    margin: 18px 0 24px;
-    text-align: center;
-}
-
-.answers {
-    display: grid;
-    gap: 12px;
-}
-
-.answer {
-    width: 100%;
-    padding: 17px;
-    border-radius: 12px;
-    border: 1px solid #64748b66;
-    background: #17243a;
-    color: white;
-    font-size: 17px;
-    cursor: pointer;
-    transition: .15s;
-}
-
-.answer:hover:not(:disabled) {
-    background: #244b49;
-    border-color: #4ade80;
-    transform: translateY(-2px);
-}
-
+.timerbar { height: 10px; background: #334155; border-radius: 20px;
+    overflow: hidden; margin-top: 20px; }
+#timerFill { height: 100%; width: 100%; background: #4ade80; transition: width .2s linear; }
+.category { color: #4ade80; font-size: 13px; text-transform: uppercase;
+    letter-spacing: 2px; font-weight: bold; }
+.question { font-size: clamp(21px, 5vw, 30px); line-height: 1.4;
+    margin: 18px 0 24px; text-align: center; }
+.answers { display: grid; gap: 12px; }
+.answer { width: 100%; padding: 17px; border-radius: 12px;
+    border: 1px solid #64748b66; background: #17243a; color: white;
+    font-size: 17px; cursor: pointer; transition: .15s; }
+.answer:hover:not(:disabled) { background: #244b49; border-color: #4ade80; transform: translateY(-2px); }
 .answer:disabled { cursor: default; opacity: .75; }
-
-.answer.correct {
-    background: #14532d;
-    border-color: #4ade80;
-}
-
-.answer.wrong {
-    background: #7f1d1d;
-    border-color: #f87171;
-}
-
-button.primary {
-    display: block;
-    width: 100%;
-    padding: 17px;
-    margin-top: 20px;
-    border: 0;
-    border-radius: 12px;
-    background: linear-gradient(90deg, #16a34a, #0d9488);
-    color: white;
-    font-size: 18px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
+.answer.correct { background: #14532d; border-color: #4ade80; }
+.answer.wrong { background: #7f1d1d; border-color: #f87171; }
+button.primary { display: block; width: 100%; padding: 17px; margin-top: 20px;
+    border: 0; border-radius: 12px; background: linear-gradient(90deg, #16a34a, #0d9488);
+    color: white; font-size: 18px; font-weight: bold; cursor: pointer; }
 button.primary:hover { filter: brightness(1.15); }
-
+input.nameInput { width: 100%; padding: 15px; margin-top: 10px;
+    border-radius: 10px; border: 1px solid #64748b; background: #17243a;
+    color: white; font-size: 18px; }
 .hidden { display: none !important; }
-
-#feedback {
-    text-align: center;
-    min-height: 28px;
-    margin-top: 16px;
-    font-weight: bold;
-}
-
-#resultScore {
-    color: #4ade80;
-    font-size: 48px;
-    text-align: center;
-    margin: 20px 0;
-}
-
-.note {
-    text-align: center;
-    color: #94a3b8;
-    font-size: 12px;
-    line-height: 1.6;
-    margin-top: 25px;
-}
-
-@media(max-width: 480px) {
+#feedback { text-align: center; min-height: 28px; margin-top: 16px; font-weight: bold; }
+#resultScore { color: #4ade80; font-size: 48px; text-align: center; margin: 20px 0; }
+.note { text-align: center; color: #94a3b8; font-size: 12px; line-height: 1.6; margin-top: 25px; }
+.leaderboard { width: 100%; border-collapse: collapse; margin-top: 12px; }
+.leaderboard th, .leaderboard td { padding: 10px 6px; border-bottom: 1px solid #ffffff20; text-align: left; }
+.leaderboard th { color: #4ade80; font-size: 13px; }
+.leaderboard td:last-child, .leaderboard th:last-child { text-align: right; }
+#leaderboardStatus { color: #94a3b8; font-size: 13px; text-align: center; }
+@media(max-width:480px) {
     body { padding: 12px; }
     .panel { padding: 17px; }
     .stat strong { font-size: 20px; }
 }
 </style>
 </head>
-
 <body>
 <div class="container">
-
 <header>
     <a href="../">← Zurück zur Lern-Arena</a>
     <h1>📚 DEUTSCH-CHALLENGE</h1>
@@ -199,22 +76,11 @@ button.primary:hover { filter: brightness(1.15); }
 
 <section class="panel">
     <div class="stats">
-        <div class="stat">
-            <small>ZEIT</small>
-            <strong id="time">60</strong>
-        </div>
-        <div class="stat">
-            <small>PUNKTE</small>
-            <strong id="score">0</strong>
-        </div>
-        <div class="stat">
-            <small>COMBO</small>
-            <strong id="combo">0</strong>
-        </div>
+        <div class="stat"><small>ZEIT</small><strong id="time">60</strong></div>
+        <div class="stat"><small>PUNKTE</small><strong id="score">0</strong></div>
+        <div class="stat"><small>COMBO</small><strong id="combo">0</strong></div>
     </div>
-    <div class="timerbar">
-        <div id="timerFill"></div>
-    </div>
+    <div class="timerbar"><div id="timerFill"></div></div>
 </section>
 
 <section class="panel" id="startScreen">
@@ -222,7 +88,10 @@ button.primary:hover { filter: brightness(1.15); }
     <h2>Schaffst du den Deutsch-Rekord?</h2>
     <p>Du hast 60 Sekunden Zeit. Es erwarten dich gemischte Fragen aus Rechtschreibung, Grammatik und Groß- und Kleinschreibung.</p>
     <p>Jede richtige Antwort bringt 10 Punkte. Mit einer langen richtigen Serie steigt dein Multiplikator!</p>
+    <label for="playerName">Dein Name oder Spitzname:</label>
+    <input class="nameInput" id="playerName" maxlength="24" autocomplete="off" placeholder="Name eingeben">
     <button class="primary" onclick="startGame()">SPIEL STARTEN 🚀</button>
+    <p id="startMessage" style="color:#f87171;text-align:center"></p>
 </section>
 
 <section class="panel hidden" id="gameScreen">
@@ -237,19 +106,28 @@ button.primary:hover { filter: brightness(1.15); }
     <h2 style="text-align:center">🏆 Dein Ergebnis</h2>
     <div id="resultScore">0</div>
     <p id="resultMessage" style="text-align:center"></p>
-    <p style="text-align:center">Dein persönlicher Rekord: <strong id="bestScore">0</strong></p>
-    <button class="primary" onclick="startGame()">NOCH EINE RUNDE</button>
+    <button class="primary" onclick="showStart()">NOCH EINE RUNDE</button>
     <button class="primary" onclick="location.href='../'" style="background:#334155">ZUR LERN-ARENA</button>
 </section>
 
-<div class="note">
-    Lern-Arena · Deutsch-Challenge<br>
-    Jede Runde dauert genau 60 Sekunden.
-</div>
+<section class="panel" id="leaderboardPanel">
+    <div class="category">🏆 DEUTSCH-BESTENLISTE</div>
+    <h2>Die besten Spieler</h2>
+    <p id="leaderboardStatus">Bestenliste wird geladen ...</p>
+    <table class="leaderboard">
+        <thead><tr><th>Platz</th><th>Name</th><th>Punkte</th></tr></thead>
+        <tbody id="leaderboardBody"></tbody>
+    </table>
+</section>
 
+<div class="note">Lern-Arena · Deutsch-Challenge<br>Jede Runde dauert genau 60 Sekunden.</div>
 </div>
-
 <script>
+const SUPABASE_URL = "https://llvunpjwlwyefuzabqah.supabase.co";
+const SUPABASE_KEY = "sb_publishable_NJE8YQ96N-5sA2hVNVrfBg_a1STgKjX";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
 const questions = [
  {c:"Rechtschreibung",q:"Welche Schreibweise ist richtig?",a:["Rhythmus","Rythmus","Rithmus"],r:0},
  {c:"Groß- und Kleinschreibung",q:"Was ist richtig?",a:["Ich gehe heute schwimmen.","Ich gehe heute Schwimmen.","ich gehe heute schwimmen."],r:0},
@@ -290,7 +168,7 @@ let timer = null;
 let active = false;
 let currentQuestion = null;
 let questionPool = [];
-let bestScore = Number(localStorage.getItem("deutschBestScore") || 0);
+let playerName = "";
 
 function shuffle(array) {
     const copy = [...array];
@@ -301,7 +179,25 @@ function shuffle(array) {
     return copy;
 }
 
+function showStart() {
+    clearInterval(timer);
+    active = false;
+    document.getElementById("resultScreen").classList.add("hidden");
+    document.getElementById("gameScreen").classList.add("hidden");
+    document.getElementById("startScreen").classList.remove("hidden");
+    document.getElementById("playerName").value = playerName;
+}
+
 function startGame() {
+    const name = document.getElementById("playerName").value.trim();
+    if (!name) {
+        document.getElementById("startMessage").textContent = "Bitte gib zuerst einen Namen ein.";
+        return;
+    }
+
+    playerName = name.slice(0, 24);
+    document.getElementById("startMessage").textContent = "";
+
     clearInterval(timer);
     score = 0;
     combo = 0;
@@ -313,6 +209,7 @@ function startGame() {
     document.getElementById("combo").textContent = combo;
     document.getElementById("time").textContent = seconds;
     document.getElementById("timerFill").style.width = "100%";
+    document.getElementById("timerFill").style.background = "#4ade80";
 
     document.getElementById("startScreen").classList.add("hidden");
     document.getElementById("resultScreen").classList.add("hidden");
@@ -324,13 +221,8 @@ function startGame() {
         seconds--;
         document.getElementById("time").textContent = seconds;
         document.getElementById("timerFill").style.width = (seconds / 60 * 100) + "%";
-
-        if (seconds <= 10) {
-            document.getElementById("timerFill").style.background = "#f87171";
-        } else {
-            document.getElementById("timerFill").style.background = "#4ade80";
-        }
-
+        document.getElementById("timerFill").style.background =
+            seconds <= 10 ? "#f87171" : "#4ade80";
         if (seconds <= 0) endGame();
     }, 1000);
 }
@@ -338,10 +230,7 @@ function startGame() {
 function nextQuestion() {
     if (!active) return;
 
-    if (questionPool.length === 0) {
-        questionPool = shuffle(questions);
-    }
-
+    if (questionPool.length === 0) questionPool = shuffle(questions);
     currentQuestion = questionPool.pop();
 
     document.getElementById("category").textContent = currentQuestion.c;
@@ -372,7 +261,6 @@ function checkAnswer(index, selectedButton) {
         const multiplier = combo >= 8 ? 3 : combo >= 4 ? 2 : 1;
         const gained = 10 * multiplier;
         score += gained;
-
         selectedButton.classList.add("correct");
         document.getElementById("feedback").textContent =
             "Richtig! +" + gained + " Punkte · x" + multiplier + " Combo 🔥";
@@ -381,7 +269,8 @@ function checkAnswer(index, selectedButton) {
         combo = 0;
         selectedButton.classList.add("wrong");
         buttons[currentQuestion.r].classList.add("correct");
-        document.getElementById("feedback").textContent = "Leider falsch! Die richtige Antwort ist markiert.";
+        document.getElementById("feedback").textContent =
+            "Leider falsch! Die richtige Antwort ist markiert.";
         document.getElementById("feedback").style.color = "#f87171";
     }
 
@@ -398,25 +287,79 @@ function checkAnswer(index, selectedButton) {
     }, 650);
 }
 
-function endGame() {
+async function endGame() {
     if (timer) clearInterval(timer);
     timer = null;
     active = false;
 
     document.getElementById("gameScreen").classList.add("hidden");
     document.getElementById("resultScreen").classList.remove("hidden");
-
-    if (score > bestScore) {
-        bestScore = score;
-        localStorage.setItem("deutschBestScore", bestScore);
-        document.getElementById("resultMessage").textContent = "🎉 Neuer persönlicher Rekord!";
-    } else {
-        document.getElementById("resultMessage").textContent = "Gut gespielt! Versuch deinen Rekord zu knacken.";
-    }
-
     document.getElementById("resultScore").textContent = score + " Punkte";
-    document.getElementById("bestScore").textContent = bestScore + " Punkte";
+    document.getElementById("resultMessage").textContent =
+        "Gut gespielt, " + playerName + "! Dein Ergebnis wird gespeichert ...";
+
+    try {
+        const { error } = await db
+            .from("deutsch_highscores")
+            .insert([{ player_name: playerName, score: score }]);
+
+        if (error) throw error;
+
+        document.getElementById("resultMessage").textContent =
+            "🎉 Gut gespielt, " + playerName + "! Dein Ergebnis wurde gespeichert.";
+        await loadLeaderboard();
+    } catch (error) {
+        console.error("Speicherfehler:", error);
+        document.getElementById("resultMessage").textContent =
+            "Dein Ergebnis: " + score + " Punkte. Speichern leider fehlgeschlagen.";
+    }
 }
+
+async function loadLeaderboard() {
+    const status = document.getElementById("leaderboardStatus");
+    const body = document.getElementById("leaderboardBody");
+
+    status.textContent = "Bestenliste wird geladen ...";
+
+    try {
+        const { data, error } = await db
+            .from("deutsch_highscores")
+            .select("player_name, score, created_at")
+            .order("score", { ascending: false })
+            .order("created_at", { ascending: true })
+            .limit(10);
+
+        if (error) throw error;
+
+        body.innerHTML = "";
+
+        if (!data || data.length === 0) {
+            status.textContent = "Noch keine Ergebnisse vorhanden. Spiele die erste Runde!";
+            return;
+        }
+
+        status.textContent = "Die zehn besten Ergebnisse aller Spieler";
+
+        data.forEach((entry, index) => {
+            const row = document.createElement("tr");
+            const place = document.createElement("td");
+            const name = document.createElement("td");
+            const points = document.createElement("td");
+
+            place.textContent = index + 1;
+            name.textContent = entry.player_name;
+            points.textContent = entry.score;
+
+            row.append(place, name, points);
+            body.appendChild(row);
+        });
+    } catch (error) {
+        console.error("Fehler beim Laden:", error);
+        status.textContent = "Bestenliste konnte nicht geladen werden.";
+    }
+}
+
+loadLeaderboard();
 </script>
 </body>
 </html>
