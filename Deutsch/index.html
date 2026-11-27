@@ -1,0 +1,422 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deutsch-Challenge | Lern-Arena</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: white;
+    background:
+      radial-gradient(circle at 15% 15%, #174b42, transparent 35%),
+      radial-gradient(circle at 85% 85%, #44205e, transparent 35%),
+      #080d1b;
+    padding: 20px;
+}
+
+.container {
+    width: min(720px, 100%);
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    padding: 20px 0;
+}
+
+header a {
+    color: #67e8f9;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+h1 {
+    font-size: clamp(30px, 7vw, 48px);
+    color: #4ade80;
+    text-shadow: 0 0 20px #22c55e88;
+    margin: 22px 0 8px;
+}
+
+.subtitle { color: #cbd5e1; }
+
+.panel {
+    background: #ffffff0d;
+    border: 1px solid #ffffff22;
+    border-radius: 20px;
+    padding: 24px;
+    margin-top: 18px;
+    box-shadow: 0 10px 35px #0004;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    text-align: center;
+}
+
+.stat {
+    background: #ffffff0c;
+    border-radius: 12px;
+    padding: 13px 5px;
+}
+
+.stat small {
+    display: block;
+    color: #94a3b8;
+    margin-bottom: 7px;
+}
+
+.stat strong { font-size: 24px; }
+
+.timerbar {
+    height: 10px;
+    background: #334155;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+#timerFill {
+    height: 100%;
+    width: 100%;
+    background: #4ade80;
+    transition: width .2s linear;
+}
+
+.category {
+    color: #4ade80;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.question {
+    font-size: clamp(21px, 5vw, 30px);
+    line-height: 1.4;
+    margin: 18px 0 24px;
+    text-align: center;
+}
+
+.answers {
+    display: grid;
+    gap: 12px;
+}
+
+.answer {
+    width: 100%;
+    padding: 17px;
+    border-radius: 12px;
+    border: 1px solid #64748b66;
+    background: #17243a;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+    transition: .15s;
+}
+
+.answer:hover:not(:disabled) {
+    background: #244b49;
+    border-color: #4ade80;
+    transform: translateY(-2px);
+}
+
+.answer:disabled { cursor: default; opacity: .75; }
+
+.answer.correct {
+    background: #14532d;
+    border-color: #4ade80;
+}
+
+.answer.wrong {
+    background: #7f1d1d;
+    border-color: #f87171;
+}
+
+button.primary {
+    display: block;
+    width: 100%;
+    padding: 17px;
+    margin-top: 20px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #16a34a, #0d9488);
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button.primary:hover { filter: brightness(1.15); }
+
+.hidden { display: none !important; }
+
+#feedback {
+    text-align: center;
+    min-height: 28px;
+    margin-top: 16px;
+    font-weight: bold;
+}
+
+#resultScore {
+    color: #4ade80;
+    font-size: 48px;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.note {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 25px;
+}
+
+@media(max-width: 480px) {
+    body { padding: 12px; }
+    .panel { padding: 17px; }
+    .stat strong { font-size: 20px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+    <a href="../">← Zurück zur Lern-Arena</a>
+    <h1>📚 DEUTSCH-CHALLENGE</h1>
+    <div class="subtitle">Wissen zeigen. Combos aufbauen. Rekorde knacken.</div>
+</header>
+
+<section class="panel">
+    <div class="stats">
+        <div class="stat">
+            <small>ZEIT</small>
+            <strong id="time">60</strong>
+        </div>
+        <div class="stat">
+            <small>PUNKTE</small>
+            <strong id="score">0</strong>
+        </div>
+        <div class="stat">
+            <small>COMBO</small>
+            <strong id="combo">0</strong>
+        </div>
+    </div>
+    <div class="timerbar">
+        <div id="timerFill"></div>
+    </div>
+</section>
+
+<section class="panel" id="startScreen">
+    <div class="category">BEREIT?</div>
+    <h2>Schaffst du den Deutsch-Rekord?</h2>
+    <p>Du hast 60 Sekunden Zeit. Es erwarten dich gemischte Fragen aus Rechtschreibung, Grammatik und Groß- und Kleinschreibung.</p>
+    <p>Jede richtige Antwort bringt 10 Punkte. Mit einer langen richtigen Serie steigt dein Multiplikator!</p>
+    <button class="primary" onclick="startGame()">SPIEL STARTEN 🚀</button>
+</section>
+
+<section class="panel hidden" id="gameScreen">
+    <div class="category" id="category">RECHTSCHREIBUNG</div>
+    <div class="question" id="question"></div>
+    <div class="answers" id="answers"></div>
+    <div id="feedback"></div>
+</section>
+
+<section class="panel hidden" id="resultScreen">
+    <div class="category">RUNDE BEENDET</div>
+    <h2 style="text-align:center">🏆 Dein Ergebnis</h2>
+    <div id="resultScore">0</div>
+    <p id="resultMessage" style="text-align:center"></p>
+    <p style="text-align:center">Dein persönlicher Rekord: <strong id="bestScore">0</strong></p>
+    <button class="primary" onclick="startGame()">NOCH EINE RUNDE</button>
+    <button class="primary" onclick="location.href='../'" style="background:#334155">ZUR LERN-ARENA</button>
+</section>
+
+<div class="note">
+    Lern-Arena · Deutsch-Challenge<br>
+    Jede Runde dauert genau 60 Sekunden.
+</div>
+
+</div>
+
+<script>
+const questions = [
+ {c:"Rechtschreibung",q:"Welche Schreibweise ist richtig?",a:["Rhythmus","Rythmus","Rithmus"],r:0},
+ {c:"Groß- und Kleinschreibung",q:"Was ist richtig?",a:["Ich gehe heute schwimmen.","Ich gehe heute Schwimmen.","ich gehe heute schwimmen."],r:0},
+ {c:"Grammatik",q:"Welcher Artikel passt? ___ Mädchen spielt.",a:["Der","Die","Das"],r:2},
+ {c:"Rechtschreibung",q:"Welches Wort ist richtig geschrieben?",a:["nämlich","nähmlich","nemlich"],r:0},
+ {c:"Grammatik",q:"Was ist die Mehrzahl von Museum?",a:["Museums","Museen","Museume"],r:1},
+ {c:"Groß- und Kleinschreibung",q:"Was ist richtig?",a:["Wir lernen Deutsch.","Wir lernen deutsch.","Wir Lernen Deutsch."],r:0},
+ {c:"Rechtschreibung",q:"Welche Schreibweise stimmt?",a:["Portmonee","Portemonnaie","Portmonnaie"],r:1},
+ {c:"Grammatik",q:"Welche Zeitform ist das? 'Ich hatte gespielt.'",a:["Präsens","Perfekt","Plusquamperfekt"],r:2},
+ {c:"Rechtschreibung",q:"Was ist richtig?",a:["interessant","interresant","interesant"],r:0},
+ {c:"Grammatik",q:"Welches Wort ist ein Verb?",a:["schön","laufen","Tisch"],r:1},
+ {c:"Groß- und Kleinschreibung",q:"Was ist richtig?",a:["im Allgemeinen","im allgemeinen","Im allgemeinen"],r:0},
+ {c:"Rechtschreibung",q:"Welche Schreibweise stimmt?",a:["dass","dasß","daß"],r:0},
+ {c:"Grammatik",q:"Was ist das Gegenteil von 'mutig'?",a:["tapfer","ängstlich","stark"],r:1},
+ {c:"Rechtschreibung",q:"Welches Wort ist richtig?",a:["Katastrophe","Katastrofe","Katasthrophe"],r:0},
+ {c:"Grammatik",q:"Welches Wort ist ein Adjektiv?",a:["springen","Freude","freundlich"],r:2},
+ {c:"Groß- und Kleinschreibung",q:"Was ist richtig?",a:["Heute Abend","heute abend","Heute abend"],r:0},
+ {c:"Rechtschreibung",q:"Welche Schreibweise stimmt?",a:["vielleicht","vieleicht","vileicht"],r:0},
+ {c:"Grammatik",q:"Was ist die Vergangenheit von 'gehen'?",a:["gegeht","ging","gegangen war"],r:1},
+ {c:"Rechtschreibung",q:"Was ist richtig?",a:["Schifffahrt","Schiffahrt","Schifffart"],r:0},
+ {c:"Grammatik",q:"Welches Wort ist ein Pronomen?",a:["schnell","sie","Haus"],r:1},
+ {c:"Groß- und Kleinschreibung",q:"Was ist richtig?",a:["Beim Lesen","beim lesen","Beim lesen"],r:0},
+ {c:"Rechtschreibung",q:"Welche Schreibweise ist richtig?",a:["separat","seperat","separattt"],r:0},
+ {c:"Grammatik",q:"Was ist die Mehrzahl von Atlas?",a:["Atlasse","Atlanten","Atlase"],r:1},
+ {c:"Rechtschreibung",q:"Welches Wort ist richtig?",a:["plötzlich","plözlich","plötzlichh"],r:0},
+ {c:"Grammatik",q:"Welcher Satz steht im Präsens?",a:["Ich spielte Fußball.","Ich spiele Fußball.","Ich habe Fußball gespielt."],r:1},
+ {c:"Rechtschreibung",q:"Welche Schreibweise stimmt?",a:["Silhouette","Silhuette","Silouette"],r:0},
+ {c:"Grammatik",q:"Was ist das Subjekt? 'Der Hund bellt laut.'",a:["bellt","laut","Der Hund"],r:2},
+ {c:"Groß- und Kleinschreibung",q:"Was ist richtig?",a:["etwas Schönes","etwas schönes","Etwas schönes"],r:0},
+ {c:"Rechtschreibung",q:"Welche Schreibweise ist richtig?",a:["akzeptieren","acktzeptieren","akzeptiren"],r:0},
+ {c:"Grammatik",q:"Welcher Artikel passt? ___ Sonne scheint.",a:["Der","Die","Das"],r:1}
+];
+
+let score = 0;
+let combo = 0;
+let seconds = 60;
+let timer = null;
+let active = false;
+let currentQuestion = null;
+let questionPool = [];
+let bestScore = Number(localStorage.getItem("deutschBestScore") || 0);
+
+function shuffle(array) {
+    const copy = [...array];
+    for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+}
+
+function startGame() {
+    clearInterval(timer);
+    score = 0;
+    combo = 0;
+    seconds = 60;
+    active = true;
+    questionPool = shuffle(questions);
+
+    document.getElementById("score").textContent = score;
+    document.getElementById("combo").textContent = combo;
+    document.getElementById("time").textContent = seconds;
+    document.getElementById("timerFill").style.width = "100%";
+
+    document.getElementById("startScreen").classList.add("hidden");
+    document.getElementById("resultScreen").classList.add("hidden");
+    document.getElementById("gameScreen").classList.remove("hidden");
+
+    nextQuestion();
+
+    timer = setInterval(() => {
+        seconds--;
+        document.getElementById("time").textContent = seconds;
+        document.getElementById("timerFill").style.width = (seconds / 60 * 100) + "%";
+
+        if (seconds <= 10) {
+            document.getElementById("timerFill").style.background = "#f87171";
+        } else {
+            document.getElementById("timerFill").style.background = "#4ade80";
+        }
+
+        if (seconds <= 0) endGame();
+    }, 1000);
+}
+
+function nextQuestion() {
+    if (!active) return;
+
+    if (questionPool.length === 0) {
+        questionPool = shuffle(questions);
+    }
+
+    currentQuestion = questionPool.pop();
+
+    document.getElementById("category").textContent = currentQuestion.c;
+    document.getElementById("question").textContent = currentQuestion.q;
+    document.getElementById("feedback").textContent = "";
+
+    const answers = document.getElementById("answers");
+    answers.innerHTML = "";
+
+    currentQuestion.a.forEach((answer, index) => {
+        const button = document.createElement("button");
+        button.className = "answer";
+        button.textContent = answer;
+        button.onclick = () => checkAnswer(index, button);
+        answers.appendChild(button);
+    });
+}
+
+function checkAnswer(index, selectedButton) {
+    if (!active) return;
+
+    active = false;
+    const buttons = document.querySelectorAll(".answer");
+    buttons.forEach(button => button.disabled = true);
+
+    if (index === currentQuestion.r) {
+        combo++;
+        const multiplier = combo >= 8 ? 3 : combo >= 4 ? 2 : 1;
+        const gained = 10 * multiplier;
+        score += gained;
+
+        selectedButton.classList.add("correct");
+        document.getElementById("feedback").textContent =
+            "Richtig! +" + gained + " Punkte · x" + multiplier + " Combo 🔥";
+        document.getElementById("feedback").style.color = "#4ade80";
+    } else {
+        combo = 0;
+        selectedButton.classList.add("wrong");
+        buttons[currentQuestion.r].classList.add("correct");
+        document.getElementById("feedback").textContent = "Leider falsch! Die richtige Antwort ist markiert.";
+        document.getElementById("feedback").style.color = "#f87171";
+    }
+
+    document.getElementById("score").textContent = score;
+    document.getElementById("combo").textContent = combo;
+
+    setTimeout(() => {
+        if (seconds <= 0) {
+            endGame();
+            return;
+        }
+        active = true;
+        nextQuestion();
+    }, 650);
+}
+
+function endGame() {
+    if (timer) clearInterval(timer);
+    timer = null;
+    active = false;
+
+    document.getElementById("gameScreen").classList.add("hidden");
+    document.getElementById("resultScreen").classList.remove("hidden");
+
+    if (score > bestScore) {
+        bestScore = score;
+        localStorage.setItem("deutschBestScore", bestScore);
+        document.getElementById("resultMessage").textContent = "🎉 Neuer persönlicher Rekord!";
+    } else {
+        document.getElementById("resultMessage").textContent = "Gut gespielt! Versuch deinen Rekord zu knacken.";
+    }
+
+    document.getElementById("resultScore").textContent = score + " Punkte";
+    document.getElementById("bestScore").textContent = bestScore + " Punkte";
+}
+</script>
+</body>
+</html>
