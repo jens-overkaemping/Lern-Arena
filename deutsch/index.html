@@ -3,363 +3,1131 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Deutsch-Challenge | Lern-Arena</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<title>Deutsch Challenge | Lern-Arena</title>
+
 <style>
-* { box-sizing: border-box; }
-body {
-    margin: 0; min-height: 100vh; font-family: Arial, sans-serif;
-    color: white;
-    background: radial-gradient(circle at 15% 15%, #174b42, transparent 35%),
-      radial-gradient(circle at 85% 85%, #44205e, transparent 35%), #080d1b;
-    padding: 20px;
+* {
+    box-sizing: border-box;
 }
-.container { width: min(720px, 100%); margin: 0 auto; }
-header { text-align: center; padding: 20px 0; }
-header a { color: #67e8f9; text-decoration: none; font-size: 14px; }
-h1 { font-size: clamp(30px, 7vw, 48px); color: #4ade80;
-    text-shadow: 0 0 20px #22c55e88; margin: 22px 0 8px; }
-.subtitle { color: #cbd5e1; }
-.panel { background: #ffffff0d; border: 1px solid #ffffff22;
-    border-radius: 20px; padding: 24px; margin-top: 18px;
-    box-shadow: 0 10px 35px #0004; }
-.stats { display: grid; grid-template-columns: repeat(3, 1fr);
-    gap: 10px; text-align: center; }
-.stat { background: #ffffff0c; border-radius: 12px; padding: 13px 5px; }
-.stat small { display: block; color: #94a3b8; margin-bottom: 7px; }
-.stat strong { font-size: 24px; }
-.timerbar { height: 10px; background: #334155; border-radius: 20px;
-    overflow: hidden; margin-top: 20px; }
-#timerFill { height: 100%; width: 100%; background: #4ade80; transition: width .2s linear; }
-.category { color: #4ade80; font-size: 13px; text-transform: uppercase;
-    letter-spacing: 2px; font-weight: bold; }
-.question { font-size: clamp(21px, 5vw, 30px); line-height: 1.4;
-    margin: 18px 0 24px; text-align: center; }
-.answers { display: grid; gap: 12px; }
-.answer { width: 100%; padding: 17px; border-radius: 12px;
-    border: 1px solid #64748b66; background: #17243a; color: white;
-    font-size: 17px; cursor: pointer; transition: .15s; }
-.answer:hover:not(:disabled) { background: #244b49; border-color: #4ade80; transform: translateY(-2px); }
-.answer:disabled { cursor: default; opacity: .75; }
-.answer.correct { background: #14532d; border-color: #4ade80; }
-.answer.wrong { background: #7f1d1d; border-color: #f87171; }
-button.primary { display: block; width: 100%; padding: 17px; margin-top: 20px;
-    border: 0; border-radius: 12px; background: linear-gradient(90deg, #16a34a, #0d9488);
-    color: white; font-size: 18px; font-weight: bold; cursor: pointer; }
-button.primary:hover { filter: brightness(1.15); }
-input.nameInput { width: 100%; padding: 15px; margin-top: 10px;
-    border-radius: 10px; border: 1px solid #64748b; background: #17243a;
-    color: white; font-size: 18px; }
-.hidden { display: none !important; }
-#feedback { text-align: center; min-height: 28px; margin-top: 16px; font-weight: bold; }
-#resultScore { color: #4ade80; font-size: 48px; text-align: center; margin: 20px 0; }
-.note { text-align: center; color: #94a3b8; font-size: 12px; line-height: 1.6; margin-top: 25px; }
-.leaderboard { width: 100%; border-collapse: collapse; margin-top: 12px; }
-.leaderboard th, .leaderboard td { padding: 10px 6px; border-bottom: 1px solid #ffffff20; text-align: left; }
-.leaderboard th { color: #4ade80; font-size: 13px; }
-.leaderboard td:last-child, .leaderboard th:last-child { text-align: right; }
-#leaderboardStatus { color: #94a3b8; font-size: 13px; text-align: center; }
-@media(max-width:480px) {
-    body { padding: 12px; }
-    .panel { padding: 17px; }
-    .stat strong { font-size: 20px; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: white;
+    background:
+        linear-gradient(135deg, #090919, #15152e, #080812);
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 20%, #8b5cf633, transparent 40%),
+        radial-gradient(circle at 80% 80%, #06b6d433, transparent 40%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.container {
+    width: min(900px, 94%);
+    margin: 0 auto;
+    padding: 25px 0;
+}
+
+h1 {
+    text-align: center;
+    font-size: clamp(30px, 6vw, 48px);
+    color: #a78bfa;
+    text-shadow: 0 0 20px #8b5cf6;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #bdbdd5;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: #17172bd9;
+    border: 1px solid #6d5df355;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 0 25px #6d5df322;
+    margin-bottom: 20px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 12px;
+    padding: 14px 18px;
+    transition: 0.15s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.15);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.primary {
+    background: linear-gradient(90deg, #8b5cf6, #6366f1);
+    color: white;
+    box-shadow: 0 0 15px #8b5cf655;
+}
+
+.secondary {
+    background: #292943;
+    color: #ddd;
+    border: 1px solid #555577;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    font-size: 17px;
+    color: white;
+    background: #101020;
+    border: 1px solid #6565a0;
+    border-radius: 12px;
+    margin: 12px 0;
+    outline: none;
+}
+
+input:focus {
+    border-color: #a78bfa;
+    box-shadow: 0 0 12px #a78bfa44;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.stat {
+    flex: 1;
+    min-width: 100px;
+    background: #111122;
+    border: 1px solid #4f4f80;
+    border-radius: 12px;
+    text-align: center;
+    padding: 12px;
+}
+
+.stat-label {
+    color: #aaaacb;
+    font-size: 13px;
+}
+
+.stat-value {
+    font-size: 26px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+#timer {
+    color: #facc15;
+}
+
+#score {
+    color: #4ade80;
+}
+
+#combo {
+    color: #fb923c;
+}
+
+.progress-wrap {
+    height: 12px;
+    background: #292943;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0 22px;
+}
+
+#progress {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #8b5cf6, #22d3ee);
+    transition: width 0.3s linear;
+}
+
+.category {
+    color: #67e8f9;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+#question {
+    font-size: clamp(21px, 4vw, 30px);
+    line-height: 1.4;
+    text-align: center;
+    margin: 20px 0 25px;
+    min-height: 80px;
+}
+
+.answers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.answer {
+    background: #22223b;
+    color: white;
+    border: 1px solid #545480;
+    min-height: 65px;
+    line-height: 1.35;
+}
+
+.answer.correct {
+    background: #166534;
+    border-color: #4ade80;
+}
+
+.answer.wrong {
+    background: #7f1d1d;
+    border-color: #f87171;
+}
+
+.answer:disabled {
+    cursor: default;
+    transform: none;
+}
+
+.feedback {
+    min-height: 32px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 18px;
+}
+
+.good {
+    color: #4ade80;
+}
+
+.bad {
+    color: #f87171;
+}
+
+#nameScreen, #gameScreen, #endScreen {
+    max-width: 750px;
+    margin: auto;
+}
+
+.info {
+    color: #c4c4df;
+    line-height: 1.7;
+}
+
+.leaderboard {
+    margin-top: 15px;
+}
+
+.leaderboard h2 {
+    text-align: center;
+    color: #facc15;
+}
+
+.leader-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #111122;
+    padding: 12px;
+    border-radius: 10px;
+    margin: 7px 0;
+}
+
+.rank {
+    color: #facc15;
+    font-weight: bold;
+    min-width: 35px;
+}
+
+.player {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.points {
+    color: #4ade80;
+    font-weight: bold;
+}
+
+.small {
+    font-size: 13px;
+    color: #aaaacb;
+    text-align: center;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+    .card {
+        padding: 17px;
+    }
+
+    .answers {
+        grid-template-columns: 1fr;
+    }
+
+    .answer {
+        min-height: 55px;
+    }
+
+    .stat-value {
+        font-size: 22px;
+    }
 }
 </style>
 </head>
+
 <body>
 <div class="container">
-<header>
-    <a href="../">← Zurück zur Lern-Arena</a>
-    <h1>📚 DEUTSCH-CHALLENGE</h1>
-    <div class="subtitle">Wissen zeigen. Combos aufbauen. Rekorde knacken.</div>
-</header>
 
-<section class="panel">
-    <div class="stats">
-        <div class="stat"><small>ZEIT</small><strong id="time">60</strong></div>
-        <div class="stat"><small>PUNKTE</small><strong id="score">0</strong></div>
-        <div class="stat"><small>COMBO</small><strong id="combo">0</strong></div>
-    </div>
-    <div class="timerbar"><div id="timerFill"></div></div>
-</section>
+<h1>📚 Deutsch Challenge</h1>
+<p class="subtitle">Die große Sprach-Challenge der Lern-Arena</p>
 
-<section class="panel" id="startScreen">
-    <div class="category">BEREIT?</div>
-    <h2>Schaffst du den Deutsch-Rekord?</h2>
-    <p>Du hast 60 Sekunden Zeit. Es erwarten dich gemischte Fragen aus Rechtschreibung, Grammatik und Groß- und Kleinschreibung.</p>
-    <p>Jede richtige Antwort bringt 10 Punkte. Mit einer langen richtigen Serie steigt dein Multiplikator!</p>
-    <label for="playerName">Dein Name oder Spitzname:</label>
-    <input class="nameInput" id="playerName" maxlength="24" autocomplete="off" placeholder="Name eingeben">
-    <button class="primary" onclick="startGame()">SPIEL STARTEN 🚀</button>
-    <p id="startMessage" style="color:#f87171;text-align:center"></p>
-</section>
+<!-- START -->
+<div id="nameScreen" class="card">
+    <h2 style="text-align:center;">Bereit für die Challenge?</h2>
 
-<section class="panel hidden" id="gameScreen">
-    <div class="category" id="category">RECHTSCHREIBUNG</div>
-    <div class="question" id="question"></div>
-    <div class="answers" id="answers"></div>
-    <div id="feedback"></div>
-</section>
+    <p class="info" style="text-align:center;">
+        Rechtschreibung, Grammatik, Wortarten, Satzbau und vieles mehr.
+        Teste dein Wissen in 60 Sekunden!
+    </p>
 
-<section class="panel hidden" id="resultScreen">
-    <div class="category">RUNDE BEENDET</div>
-    <h2 style="text-align:center">🏆 Dein Ergebnis</h2>
-    <div id="resultScore">0</div>
-    <p id="resultMessage" style="text-align:center"></p>
-    <button class="primary" onclick="showStart()">NOCH EINE RUNDE</button>
-    <button class="primary" onclick="location.href='../'" style="background:#334155">ZUR LERN-ARENA</button>
-</section>
+    <label for="playerName">Dein Nickname:</label>
+    <input
+        id="playerName"
+        maxlength="24"
+        placeholder="Gib deinen Nickname ein..."
+        autocomplete="off"
+    >
 
-<section class="panel" id="leaderboardPanel">
-    <div class="category">🏆 DEUTSCH-BESTENLISTE</div>
-    <h2>Die besten Spieler</h2>
-    <p id="leaderboardStatus">Bestenliste wird geladen ...</p>
-    <table class="leaderboard">
-        <thead><tr><th>Platz</th><th>Name</th><th>Punkte</th></tr></thead>
-        <tbody id="leaderboardBody"></tbody>
-    </table>
-</section>
+    <button class="primary" style="width:100%;" onclick="startGame()">
+        🚀 Spiel starten
+    </button>
 
-<div class="note">Lern-Arena · Deutsch-Challenge<br>Jede Runde dauert genau 60 Sekunden.</div>
+    <p class="small">
+        Richtige Antwort = 10 Punkte · Combos bringen Bonus
+    </p>
 </div>
-<script>
-const SUPABASE_URL = "https://llvunpjwlwyefuzabqah.supabase.co";
-const SUPABASE_KEY = "sb_publishable_NJE8YQ96N-5sA2hVNVrfBg_a1STgKjX";
 
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+<!-- SPIEL -->
+<div id="gameScreen" class="card hidden">
+
+    <div class="topbar">
+        <div class="stat">
+            <div class="stat-label">⏱️ Zeit</div>
+            <div class="stat-value" id="timer">60</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-label">⭐ Punkte</div>
+            <div class="stat-value" id="score">0</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-label">🔥 Combo</div>
+            <div class="stat-value" id="combo">0</div>
+        </div>
+    </div>
+
+    <div class="progress-wrap">
+        <div id="progress"></div>
+    </div>
+
+    <div class="category" id="category">Kategorie</div>
+
+    <div id="question">Frage erscheint hier</div>
+
+    <div class="answers" id="answers"></div>
+
+    <div class="feedback" id="feedback"></div>
+</div>
+
+<!-- ENDE -->
+<div id="endScreen" class="card hidden">
+    <h2 style="text-align:center;color:#a78bfa;">
+        🏁 Spiel beendet!
+    </h2>
+
+    <p id="finalMessage" style="text-align:center;font-size:20px;"></p>
+
+    <div class="actions">
+        <button class="primary" onclick="restartGame()">
+            🔄 Noch einmal
+        </button>
+
+        <button class="secondary" onclick="goHome()">
+            🏠 Zurück
+        </button>
+    </div>
+
+    <div class="leaderboard">
+        <h2>🏆 Deutsch-Bestenliste</h2>
+        <div id="leaderboard">Lade Bestenliste...</div>
+    </div>
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+/* =========================================
+   FRAGENPOOL – TEIL 1
+   ========================================= */
+
 
 const questions = [
- {c:"Rechtschreibung",q:"Welche Schreibweise ist richtig?",a:["Rhythmus","Rythmus","Rithmus"],r:0},
- {c:"Groß- und Kleinschreibung",q:"Was ist richtig?",a:["Ich gehe heute schwimmen.","Ich gehe heute Schwimmen.","ich gehe heute schwimmen."],r:0},
- {c:"Grammatik",q:"Welcher Artikel passt? ___ Mädchen spielt.",a:["Der","Die","Das"],r:2},
- {c:"Rechtschreibung",q:"Welches Wort ist richtig geschrieben?",a:["nämlich","nähmlich","nemlich"],r:0},
- {c:"Grammatik",q:"Was ist die Mehrzahl von Museum?",a:["Museums","Museen","Museume"],r:1},
- {c:"Groß- und Kleinschreibung",q:"Was ist richtig?",a:["Wir lernen Deutsch.","Wir lernen deutsch.","Wir Lernen Deutsch."],r:0},
- {c:"Rechtschreibung",q:"Welche Schreibweise stimmt?",a:["Portmonee","Portemonnaie","Portmonnaie"],r:1},
- {c:"Grammatik",q:"Welche Zeitform ist das? 'Ich hatte gespielt.'",a:["Präsens","Perfekt","Plusquamperfekt"],r:2},
- {c:"Rechtschreibung",q:"Was ist richtig?",a:["interessant","interresant","interesant"],r:0},
- {c:"Grammatik",q:"Welches Wort ist ein Verb?",a:["schön","laufen","Tisch"],r:1},
- {c:"Groß- und Kleinschreibung",q:"Was ist richtig?",a:["im Allgemeinen","im allgemeinen","Im allgemeinen"],r:0},
- {c:"Rechtschreibung",q:"Welche Schreibweise stimmt?",a:["dass","dasß","daß"],r:0},
- {c:"Grammatik",q:"Was ist das Gegenteil von 'mutig'?",a:["tapfer","ängstlich","stark"],r:1},
- {c:"Rechtschreibung",q:"Welches Wort ist richtig?",a:["Katastrophe","Katastrofe","Katasthrophe"],r:0},
- {c:"Grammatik",q:"Welches Wort ist ein Adjektiv?",a:["springen","Freude","freundlich"],r:2},
- {c:"Groß- und Kleinschreibung",q:"Was ist richtig?",a:["Heute Abend","heute abend","Heute abend"],r:0},
- {c:"Rechtschreibung",q:"Welche Schreibweise stimmt?",a:["vielleicht","vieleicht","vileicht"],r:0},
- {c:"Grammatik",q:"Was ist die Vergangenheit von 'gehen'?",a:["gegeht","ging","gegangen war"],r:1},
- {c:"Rechtschreibung",q:"Was ist richtig?",a:["Schifffahrt","Schiffahrt","Schifffart"],r:0},
- {c:"Grammatik",q:"Welches Wort ist ein Pronomen?",a:["schnell","sie","Haus"],r:1},
- {c:"Groß- und Kleinschreibung",q:"Was ist richtig?",a:["Beim Lesen","beim lesen","Beim lesen"],r:0},
- {c:"Rechtschreibung",q:"Welche Schreibweise ist richtig?",a:["separat","seperat","separattt"],r:0},
- {c:"Grammatik",q:"Was ist die Mehrzahl von Atlas?",a:["Atlasse","Atlanten","Atlase"],r:1},
- {c:"Rechtschreibung",q:"Welches Wort ist richtig?",a:["plötzlich","plözlich","plötzlichh"],r:0},
- {c:"Grammatik",q:"Welcher Satz steht im Präsens?",a:["Ich spielte Fußball.","Ich spiele Fußball.","Ich habe Fußball gespielt."],r:1},
- {c:"Rechtschreibung",q:"Welche Schreibweise stimmt?",a:["Silhouette","Silhuette","Silouette"],r:0},
- {c:"Grammatik",q:"Was ist das Subjekt? 'Der Hund bellt laut.'",a:["bellt","laut","Der Hund"],r:2},
- {c:"Groß- und Kleinschreibung",q:"Was ist richtig?",a:["etwas Schönes","etwas schönes","Etwas schönes"],r:0},
- {c:"Rechtschreibung",q:"Welche Schreibweise ist richtig?",a:["akzeptieren","acktzeptieren","akzeptiren"],r:0},
- {c:"Grammatik",q:"Welcher Artikel passt? ___ Sonne scheint.",a:["Der","Die","Das"],r:1}
+
+  // RECHTSCHREIBUNG
+  // =========================
+  { q: "Wie schreibt man es richtig?", a: ["nämlich", "nähmlich", "nemlich", "nehm lich"], x: 0 },
+  { q: "Welche Schreibweise ist korrekt?", a: ["Rhythmus", "Rythmus", "Rhytmus", "Rüthmus"], x: 0 },
+  { q: "Wie schreibt man das Wort richtig?", a: ["plötzlich", "plözlich", "plötzlichh", "plötslich"], x: 0 },
+  { q: "Welche Schreibweise stimmt?", a: ["eigentlich", "eigendlich", "eikentlich", "eigent lich"], x: 0 },
+  { q: "Wie schreibt man es richtig?", a: ["wider Erwarten", "wieder Erwarten", "wiedererwarten", "widerer warten"], x: 0 },
+  { q: "Welche Schreibweise ist korrekt?", a: ["dasselbe", "das selbe", "daßelbe", "das-selbe"], x: 0 },
+  { q: "Wie schreibt man das Wort richtig?", a: ["Abenteuer", "Abendteuer", "Abenteur", "Abendteur"], x: 0 },
+  { q: "Welche Schreibweise stimmt?", a: ["Bibliothek", "Bibilothek", "Bibliotek", "Bübliothek"], x: 0 },
+  { q: "Wie schreibt man es richtig?", a: ["Enttäuschung", "Endtäuschung", "Entteuschung", "Enttäuschunng"], x: 0 },
+  { q: "Welche Schreibweise ist korrekt?", a: ["Katastrophe", "Katastrofe", "Kattastrophe", "Katastrohpe"], x: 0 },
+  { q: "Wie schreibt man das Wort richtig?", a: ["nervenaufreibend", "nervenaufreibent", "nervenaufreihbend", "nerven aufreibent"], x: 0 },
+  { q: "Welche Schreibweise stimmt?", a: ["Portemonnaie", "Portmoneeie", "Portemonaie", "Portmonnaiee"], x: 0 },
+  { q: "Wie schreibt man es richtig?", a: ["Schifffahrt", "Schiffahrt", "Schifffart", "Schifffahrtt"], x: 0 },
+  { q: "Welche Schreibweise ist korrekt?", a: ["Imbiss", "Imbis", "Imbiß", "Imbbiss"], x: 0 },
+  { q: "Wie schreibt man das Wort richtig?", a: ["Akzeptanz", "Akzeptanzz", "Akzeptantz", "Akzeptans"], x: 0 },
+  { q: "Welche Schreibweise stimmt?", a: ["Konkurrenz", "Konkurenz", "Konkurentz", "Konkurränz"], x: 0 },
+  { q: "Wie schreibt man es richtig?", a: ["Adresse", "Addresse", "Adrese", "Addrese"], x: 0 },
+  { q: "Welche Schreibweise ist korrekt?", a: ["Garage", "Garasche", "Garagge", "Garrage"], x: 0 },
+  { q: "Wie schreibt man das Wort richtig?", a: ["Fantasie", "Fantasieh", "Phantasiie", "Fantasiee"], x: 0 },
+  { q: "Welche Schreibweise stimmt?", a: ["Medizin", "Medizien", "Medizinn", "Medezin"], x: 0 },
+
+  // =========================
+  // GROSS- UND KLEINSCHREIBUNG
+  // =========================
+  { q: "Was ist richtig?", a: ["Ich gehe heute schwimmen.", "Ich gehe heute Schwimmen.", "Ich gehe Heute schwimmen.", "ich gehe heute schwimmen."], x: 0 },
+  { q: "Welche Schreibweise ist korrekt?", a: ["im Allgemeinen", "im allgemeinen", "Im allgemeinen", "im Allgemainen"], x: 0 },
+  { q: "Was ist richtig?", a: ["Sie liest gern.", "Sie liest Gern.", "Sie Liest gern.", "Sie liest gern"], x: 0 },
+  { q: "Welche Schreibweise stimmt?", a: ["am besten", "am Besten", "Am besten", "am bestten"], x: 0 },
+  { q: "Was ist richtig?", a: ["Wir wünschen dir alles Gute.", "Wir wünschen dir Alles Gute.", "Wir wünschen Dir alles gute.", "Wir wünschen dir alles gute."], x: 0 },
+  { q: "Welche Schreibweise ist korrekt?", a: ["etwas Schönes", "etwas schönes", "Etwas schönes", "etwas Schöness"], x: 0 },
+  { q: "Was ist richtig?", a: ["Sie hat Angst.", "Sie hat angst.", "Sie Hat Angst.", "sie hat Angst."], x: 0 },
+  { q: "Welche Schreibweise stimmt?", a: ["heute Morgen", "heute morgen", "Heute morgen", "heute Morgenn"], x: 0 },
+  { q: "Was ist richtig?", a: ["Wir lernen Deutsch.", "Wir lernen deutsch.", "Wir Lernen Deutsch.", "wir lernen Deutsch."], x: 0 },
+  { q: "Welche Schreibweise ist korrekt?", a: ["im Dunkeln", "im dunkeln", "Im dunkeln", "im Dunklen"], x: 0 },
+  { q: "Was ist richtig?", a: ["Das Lesen macht Spaß.", "Das lesen macht Spaß.", "Das Lesen macht spaß.", "das Lesen macht Spaß."], x: 0 },
+  { q: "Welche Schreibweise stimmt?", a: ["von Weitem", "von weitem", "Von weitem", "von Weittem"], x: 0 },
+  { q: "Was ist richtig?", a: ["Sie spricht Englisch.", "Sie spricht englisch.", "Sie Spricht Englisch.", "sie spricht englisch."], x: 0 },
+  { q: "Welche Schreibweise ist korrekt?", a: ["im Voraus", "im voraus", "Im voraus", "im Vorraus"], x: 0 },
+  { q: "Was ist richtig?", a: ["Ich habe nichts Neues gehört.", "Ich habe nichts neues gehört.", "Ich habe Nichts Neues gehört.", "Ich habe nichts Neues Gehört."], x: 0 },
+  { q: "Welche Schreibweise stimmt?", a: ["des Öfteren", "des öfteren", "Des öfteren", "des Öfteren"], x: 0 },
+  { q: "Was ist richtig?", a: ["Das ist das Beste.", "Das ist das beste.", "Das ist Das Beste.", "das ist das Beste."], x: 0 },
+  { q: "Welche Schreibweise ist korrekt?", a: ["Rad fahren", "rad fahren", "Rad Fahren", "radfahren"], x: 0 },
+  { q: "Was ist richtig?", a: ["Wir gehen einkaufen.", "Wir gehen Ein kaufen.", "Wir gehen EinKaufen.", "Wir gehen Einkaufen."], x: 0 },
+  { q: "Welche Schreibweise stimmt?", a: ["Schwarzes Brett", "schwarzes Brett", "Schwarzes brett", "schwarzes Brett"], x: 0 },
+
+  // =========================
+  // WORTARTEN
+  // =========================
+  { q: "Welche Wortart ist das Wort „Hund“?", a: ["Nomen", "Verb", "Adjektiv", "Präposition"], x: 0 },
+  { q: "Welche Wortart ist „laufen“?", a: ["Verb", "Nomen", "Artikel", "Adjektiv"], x: 0 },
+  { q: "Welche Wortart ist „freundlich“?", a: ["Adjektiv", "Verb", "Pronomen", "Artikel"], x: 0 },
+  { q: "Welches Wort ist ein Artikel?", a: ["der", "schnell", "laufen", "gestern"], x: 0 },
+  { q: "Welches Wort ist ein Pronomen?", a: ["wir", "Tisch", "schön", "rennen"], x: 0 },
+  { q: "Welches Wort ist eine Präposition?", a: ["unter", "singen", "blau", "Haus"], x: 0 },
+  { q: "Welche Wortart ist „gestern“?", a: ["Adverb", "Nomen", "Artikel", "Verb"], x: 0 },
+  { q: "Welches Wort ist eine Konjunktion?", a: ["obwohl", "Teller", "springen", "grün"], x: 0 },
+  { q: "Welche Wortart ist „das“ in „Das Haus ist groß“?", a: ["Artikel", "Verb", "Adjektiv", "Adverb"], x: 0 },
+  { q: "Welches Wort ist ein Hilfsverb?", a: ["haben", "Tisch", "schnell", "neben"], x: 0 },
+  { q: "Welche Wortart ist „sie“?", a: ["Pronomen", "Adjektiv", "Nomen", "Präposition"], x: 0 },
+  { q: "Welches Wort ist ein Nomen?", a: ["Freiheit", "frei", "befreien", "freier"], x: 0 },
+  { q: "Welche Wortart ist „und“?", a: ["Konjunktion", "Nomen", "Adjektiv", "Verb"], x: 0 },
+  { q: "Welches Wort ist ein Adjektiv?", a: ["mutig", "Mut", "ermutigen", "Mutmaßung"], x: 0 },
+  { q: "Welche Wortart ist „zwischen“?", a: ["Präposition", "Verb", "Nomen", "Pronomen"], x: 0 },
+  { q: "Welches Wort ist ein bestimmter Artikel?", a: ["die", "ein", "mein", "dieser"], x: 0 },
+  { q: "Welche Wortart ist „sieben“ in „sieben Kinder“?", a: ["Zahlwort", "Verb", "Präposition", "Konjunktion"], x: 0 },
+  { q: "Welches Wort ist ein unbestimmter Artikel?", a: ["ein", "der", "dieser", "jener"], x: 0 },
+  { q: "Welche Wortart ist „oh!“?", a: ["Ausrufewort", "Nomen", "Artikel", "Präposition"], x: 0 },
+  { q: "Welches Wort ist ein Vollverb?", a: ["schlafen", "sein", "werden", "haben"], x: 0 },
+
+  // =========================
+  // GRAMMATIK UND ZEITFORMEN
+  // =========================
+  { q: "Welche Zeitform ist „Ich spielte“?", a: ["Präteritum", "Präsens", "Perfekt", "Futur I"], x: 0 },
+  { q: "Welche Zeitform ist „Ich habe gegessen“?", a: ["Perfekt", "Präsens", "Präteritum", "Plusquamperfekt"], x: 0 },
+  { q: "Welche Zeitform ist „Ich werde lernen“?", a: ["Futur I", "Perfekt", "Präteritum", "Präsens"], x: 0 },
+  { q: "Welche Zeitform ist „Sie hatte geschlafen“?", a: ["Plusquamperfekt", "Perfekt", "Präsens", "Futur I"], x: 0 },
+  { q: "Welche Form ist die 1. Person Singular von „gehen“ im Präsens?", a: ["ich gehe", "ich geht", "ich ging", "ich gegangen"], x: 0 },
+  { q: "Was ist das Partizip II von „schreiben“?", a: ["geschrieben", "schreibte", "geschreibt", "schreibend"], x: 0 },
+  { q: "Was ist das Präteritum von „finden“?", a: ["fand", "findete", "gefunden", "findet"], x: 0 },
+  { q: "Was ist das Partizip II von „nehmen“?", a: ["genommen", "genehmt", "nahm", "nehmend"], x: 0 },
+  { q: "Welche Form ist der Infinitiv?", a: ["laufen", "lief", "gelaufen", "läuft"], x: 0 },
+  { q: "Welche Zeitform beschreibt meist Gegenwärtiges?", a: ["Präsens", "Präteritum", "Plusquamperfekt", "Futur II"], x: 0 },
+  { q: "Was ist das Präteritum von „sehen“?", a: ["sah", "sehte", "gesehen", "sieht"], x: 0 },
+  { q: "Was ist das Partizip II von „trinken“?", a: ["getrunken", "getrinkt", "trank", "trinkend"], x: 0 },
+  { q: "Welche Zeitform ist „Wir werden angekommen sein“?", a: ["Futur II", "Futur I", "Perfekt", "Präteritum"], x: 0 },
+  { q: "Was ist die 3. Person Singular von „sein“ im Präsens?", a: ["er ist", "er sind", "er war", "er gewesen"], x: 0 },
+  { q: "Was ist das Präteritum von „bringen“?", a: ["brachte", "bringte", "gebracht", "bringt"], x: 0 },
+  { q: "Was ist das Partizip II von „vergessen“?", a: ["vergessen", "vergesst", "vergesste", "vergesend"], x: 0 },
+  { q: "Welche Zeitform ist „Sie wird morgen kommen“?", a: ["Futur I", "Präsens", "Perfekt", "Plusquamperfekt"], x: 0 },
+  { q: "Was ist das Präteritum von „denken“?", a: ["dachte", "denkte", "gedacht", "denkt"], x: 0 },
+  { q: "Was ist das Partizip II von „schließen“?", a: ["geschlossen", "geschließt", "schlosst", "schließend"], x: 0 },
+  { q: "Welche Zeitform ist „Er hat lange gewartet“?", a: ["Perfekt", "Präteritum", "Futur I", "Präsens"], x: 0 },
+
+  // =========================
+  // SATZGLIEDER UND FÄLLE
+  // =========================
+  { q: "Welches Satzglied antwortet auf die Frage „Wer oder was?“?", a: ["Subjekt", "Akkusativobjekt", "Adverbiale", "Prädikat"], x: 0 },
+  { q: "Welches Satzglied antwortet auf „Wen oder was?“?", a: ["Akkusativobjekt", "Subjekt", "Dativobjekt", "Prädikat"], x: 0 },
+  { q: "Welches Satzglied antwortet auf „Wem?“?", a: ["Dativobjekt", "Subjekt", "Akkusativobjekt", "Adverbiale"], x: 0 },
+  { q: "Welches Satzglied antwortet auf „Wessen?“?", a: ["Genitivobjekt", "Subjekt", "Prädikat", "Akkusativobjekt"], x: 0 },
+  { q: "Was ist das Prädikat in „Der Vogel singt laut“?", a: ["singt", "Der Vogel", "laut", "Vogel"], x: 0 },
+  { q: "Was ist das Subjekt in „Die Kinder spielen draußen“?", a: ["Die Kinder", "spielen", "draußen", "Kinder spielen"], x: 0 },
+  { q: "Welcher Fall steht bei „dem Mann“ in „Ich helfe dem Mann“?", a: ["Dativ", "Nominativ", "Akkusativ", "Genitiv"], x: 0 },
+  { q: "Welcher Fall steht bei „den Ball“ in „Sie wirft den Ball“?", a: ["Akkusativ", "Nominativ", "Dativ", "Genitiv"], x: 0 },
+  { q: "Welcher Fall steht bei „des Kindes“ in „Das Spielzeug des Kindes“?", a: ["Genitiv", "Dativ", "Nominativ", "Akkusativ"], x: 0 },
+  { q: "Welcher Fall steht bei „der Lehrer“ in „Der Lehrer erklärt die Aufgabe“?", a: ["Nominativ", "Akkusativ", "Dativ", "Genitiv"], x: 0 },
+  { q: "Was ist das Akkusativobjekt in „Mia liest ein Buch“?", a: ["ein Buch", "Mia", "liest", "Buch liest"], x: 0 },
+  { q: "Was ist das Dativobjekt in „Tom schenkt seiner Mutter Blumen“?", a: ["seiner Mutter", "Tom", "Blumen", "schenkt"], x: 0 },
+  { q: "Welche Frage passt zum Subjekt?", a: ["Wer oder was?", "Wem?", "Wen oder was?", "Wann?"], x: 0 },
+  { q: "Welche Frage passt zum Genitiv?", a: ["Wessen?", "Wem?", "Wen?", "Wo?"], x: 0 },
+  { q: "Welches Satzglied beschreibt häufig den Ort?", a: ["Lokaladverbiale", "Subjekt", "Prädikat", "Akkusativobjekt"], x: 0 },
+  { q: "Welches Satzglied beschreibt häufig die Zeit?", a: ["Temporaladverbiale", "Dativobjekt", "Subjekt", "Prädikat"], x: 0 },
+  { q: "Welches Satzglied beschreibt die Art und Weise?", a: ["Modaladverbiale", "Subjekt", "Genitivobjekt", "Artikel"], x: 0 },
+  { q: "Welcher Fall folgt typischerweise auf „mit“?", a: ["Dativ", "Akkusativ", "Nominativ", "Genitiv"], x: 0 },
+  { q: "Welcher Fall folgt typischerweise auf „durch“?", a: ["Akkusativ", "Dativ", "Nominativ", "Genitiv"], x: 0 },
+  { q: "Welcher Fall folgt typischerweise auf „wegen“?", a: ["Genitiv", "Nominativ", "Akkusativ", "Dativ"], x: 0 }
+
+
+  // =========================
+  // ZEICHENSETZUNG
+  // =========================
+  { q: "Welches Satzzeichen steht am Ende einer Frage?", a: ["Fragezeichen", "Punkt", "Komma", "Doppelpunkt"], x: 0 },
+  { q: "Welches Satzzeichen beendet einen Aussagesatz?", a: ["Punkt", "Fragezeichen", "Ausrufezeichen", "Semikolon"], x: 0 },
+  { q: "Welches Satzzeichen passt? „Pass auf___“", a: ["!", "?", ",", ";"], x: 0 },
+  { q: "Wo steht das Komma? „Wenn es regnet___ bleiben wir drinnen.“", a: ["Nach „regnet“", "Nach „bleiben“", "Nach „wir“", "Es ist kein Komma nötig"], x: 0 },
+  { q: "Welches Satzzeichen leitet oft eine wörtliche Rede ein?", a: ["Doppelpunkt", "Bindestrich", "Semikolon", "Schrägstrich"], x: 0 },
+  { q: "Welche Zeichensetzung ist richtig?", a: ["Lena sagt: „Ich komme später.“", "Lena sagt, „Ich komme später.“", "Lena sagt; „Ich komme später.“", "Lena sagt. „Ich komme später“"], x: 0 },
+  { q: "Wo muss ein Komma stehen? „Ich glaube___ dass du recht hast.“", a: ["Vor „dass“", "Nach „glaube“ und nach „dass“", "Nach „du“", "Es ist kein Komma nötig"], x: 0 },
+  { q: "Welche Zeichensetzung ist richtig?", a: ["Ich kaufe Äpfel, Birnen und Bananen.", "Ich kaufe, Äpfel Birnen und Bananen.", "Ich kaufe Äpfel Birnen, und Bananen.", "Ich kaufe Äpfel; Birnen und Bananen."], x: 0 },
+  { q: "Welches Satzzeichen trennt zwei Hauptsätze besonders deutlich?", a: ["Semikolon", "Apostroph", "Bindestrich", "Klammer"], x: 0 },
+  { q: "Wo steht das Komma? „Obwohl er müde war___ lernte er weiter.“", a: ["Nach „war“", "Vor „obwohl“", "Nach „lernte“", "Es ist kein Komma nötig"], x: 0 },
+  { q: "Welche Zeichensetzung ist korrekt?", a: ["Sie fragte: „Wie spät ist es?“", "Sie fragte, „Wie spät ist es?“", "Sie fragte; „Wie spät ist es?“", "Sie fragte. „Wie spät ist es?“"], x: 0 },
+  { q: "Welches Satzzeichen steht zwischen Aufzählungspunkten?", a: ["Komma", "Punkt", "Fragezeichen", "Ausrufezeichen"], x: 0 },
+  { q: "Wo steht das Komma? „Ich freue mich___ dich zu sehen.“", a: ["Vor „dich“", "Nach „ich“", "Nach „freue“", "Es ist kein Komma nötig"], x: 0 },
+  { q: "Welche Zeichensetzung ist richtig?", a: ["Er rief laut: „Hilfe!“", "Er rief laut, „Hilfe!“", "Er rief laut; „Hilfe!“", "Er rief laut. „Hilfe“"], x: 0 },
+  { q: "Wo steht das Komma? „Bevor wir losfahren___ müssen wir tanken.“", a: ["Nach „losfahren“", "Vor „bevor“", "Nach „müssen“", "Es ist kein Komma nötig"], x: 0 },
+  { q: "Welche Zeichensetzung ist richtig?", a: ["Mein Bruder, der in Berlin wohnt, besucht uns.", "Mein Bruder der in Berlin wohnt besucht uns.", "Mein Bruder, der in Berlin wohnt besucht uns.", "Mein Bruder der, in Berlin wohnt, besucht uns."], x: 0 },
+  { q: "Welches Zeichen kennzeichnet häufig eine wörtliche Rede?", a: ["Anführungszeichen", "Klammern", "Schrägstrich", "Apostroph"], x: 0 },
+  { q: "Wo steht das Komma? „Sie blieb zu Hause___ weil sie krank war.“", a: ["Vor „weil“", "Nach „sie“", "Nach „krank“", "Es ist kein Komma nötig"], x: 0 },
+  { q: "Welche Zeichensetzung ist korrekt?", a: ["Er packte ein: Bücher, Hefte und Stifte.", "Er packte ein, Bücher, Hefte und Stifte.", "Er packte ein; Bücher, Hefte und Stifte.", "Er packte ein. Bücher, Hefte und Stifte."], x: 0 },
+  { q: "Welches Satzzeichen zeigt eine längere Pause oder einen Gedankenabbruch an?", a: ["Auslassungspunkte", "Doppelpunkt", "Komma", "Apostroph"], x: 0 },
+
+  // =========================
+  // SATZBAU UND SATZARTEN
+  // =========================
+  { q: "Wie nennt man einen Satz mit nur einem Hauptsatz?", a: ["Einfacher Satz", "Satzgefüge", "Satzreihe", "Infinitivsatz"], x: 0 },
+  { q: "Wie nennt man die Verbindung mehrerer Hauptsätze?", a: ["Satzreihe", "Satzgefüge", "Nebensatz", "Wortgruppe"], x: 0 },
+  { q: "Wie nennt man die Verbindung aus Hauptsatz und Nebensatz?", a: ["Satzgefüge", "Satzreihe", "Ausrufesatz", "Wortgruppe"], x: 0 },
+  { q: "Wo steht das finite Verb im gewöhnlichen Aussagesatz?", a: ["An zweiter Satzgliedposition", "Immer am Satzende", "Immer am Satzanfang", "Vor dem Subjekt"], x: 0 },
+  { q: "Wo steht das finite Verb im eingeleiteten Nebensatz normalerweise?", a: ["Am Ende", "An erster Stelle", "An zweiter Stelle", "Direkt hinter dem Subjekt"], x: 0 },
+  { q: "Welche Satzart ist „Mach bitte die Tür zu!“?", a: ["Aufforderungssatz", "Fragesatz", "Aussagesatz", "Wunschsatz"], x: 0 },
+  { q: "Welche Satzart ist „Wann beginnt der Film?“?", a: ["Fragesatz", "Aussagesatz", "Aufforderungssatz", "Ausrufesatz"], x: 0 },
+  { q: "Welche Satzart ist „Heute scheint die Sonne.“?", a: ["Aussagesatz", "Fragesatz", "Aufforderungssatz", "Wunschsatz"], x: 0 },
+  { q: "Welches Wort leitet häufig einen Kausalsatz ein?", a: ["weil", "obwohl", "bevor", "damit"], x: 0 },
+  { q: "Welches Wort leitet häufig einen Temporalsatz ein?", a: ["während", "denn", "oder", "aber"], x: 0 },
+  { q: "Welches Wort leitet häufig einen Konditionalsatz ein?", a: ["wenn", "weil", "obwohl", "damit"], x: 0 },
+  { q: "Welches Wort leitet häufig einen Konzessivsatz ein?", a: ["obwohl", "weil", "damit", "sobald"], x: 0 },
+  { q: "Was ist ein Infinitiv?", a: ["Die Grundform eines Verbs", "Die Mehrzahl eines Nomens", "Ein Satzzeichen", "Eine Zeitform"], x: 0 },
+  { q: "Welche Form ist ein vollständiger Hauptsatz?", a: ["Mia spielt im Garten.", "Weil Mia im Garten spielt.", "Obwohl Mia im Garten spielt.", "Wenn Mia im Garten spielt."], x: 0 },
+  { q: "Welcher Satz ist ein Nebensatz?", a: ["..., weil ich müde bin.", "Ich bin müde.", "Heute bin ich müde.", "Müde bin ich."], x: 0 },
+  { q: "Was ist ein Fragesatz mit Fragewort?", a: ["W-Frage", "Entscheidungsfrage", "Aussagesatz", "Imperativ"], x: 0 },
+  { q: "Was ist ein Satzgefüge?", a: ["Hauptsatz mit mindestens einem Nebensatz", "Mehrere einzelne Wörter", "Eine Aufzählung", "Ein Satz ohne Verb"], x: 0 },
+  { q: "Was ist eine Satzreihe?", a: ["Verbindung mehrerer Hauptsätze", "Verbindung nur aus Nebensätzen", "Ein einzelnes Wort", "Ein Satz ohne Prädikat"], x: 0 },
+  { q: "Welche Konjunktion verbindet Gegensätze?", a: ["aber", "und", "oder", "denn"], x: 0 },
+  { q: "Welche Konjunktion drückt eine Begründung aus?", a: ["denn", "oder", "aber", "sondern"], x: 0 },
+
+  // =========================
+  // ADJEKTIVE UND STEIGERUNG
+  // =========================
+  { q: "Was ist die Grundform von „besser“?", a: ["gut", "viel", "hoch", "gern"], x: 0 },
+  { q: "Was ist der Komparativ von „schnell“?", a: ["schneller", "am schnellsten", "schnellst", "schnellere"], x: 0 },
+  { q: "Was ist der Superlativ von „klein“?", a: ["am kleinsten", "kleiner", "kleinst", "kleinlicher"], x: 0 },
+  { q: "Welche Steigerungsform ist „höher“?", a: ["Komparativ", "Positiv", "Superlativ", "Partizip"], x: 0 },
+  { q: "Welche Steigerungsform ist „am schönsten“?", a: ["Superlativ", "Positiv", "Komparativ", "Infinitiv"], x: 0 },
+  { q: "Was ist der Komparativ von „alt“?", a: ["älter", "alter", "am ältesten", "ältester"], x: 0 },
+  { q: "Was ist der Superlativ von „gut“?", a: ["am besten", "guter", "am gutesten", "besser"], x: 0 },
+  { q: "Was ist der Komparativ von „viel“?", a: ["mehr", "vieler", "am meisten", "meist"], x: 0 },
+  { q: "Was ist der Superlativ von „hoch“?", a: ["am höchsten", "höher", "am hochsten", "höchster"], x: 0 },
+  { q: "Was ist der Positiv von „wärmer“?", a: ["warm", "am wärmsten", "wärm", "wärmste"], x: 0 },
+  { q: "Welches Adjektiv beschreibt eine Farbe?", a: ["blau", "rennen", "Tisch", "gestern"], x: 0 },
+  { q: "Welches Adjektiv ist das Gegenteil von „mutig“?", a: ["ängstlich", "tapfer", "kühn", "entschlossen"], x: 0 },
+  { q: "Welches Adjektiv ist das Gegenteil von „breit“?", a: ["schmal", "lang", "hoch", "tief"], x: 0 },
+  { q: "Welches Adjektiv passt? „Ein ___ Tag“", a: ["sonniger", "Sonne", "sonnen", "sonnig"], x: 0 },
+  { q: "Welche Form ist richtig?", a: ["am wenigsten", "wenigersten", "am wenigster", "wenigsten am"], x: 0 },
+  { q: "Was ist der Komparativ von „nah“?", a: ["näher", "naher", "am nächsten", "nächster"], x: 0 },
+  { q: "Was ist der Superlativ von „gern“?", a: ["am liebsten", "gerner", "am gernsten", "lieber"], x: 0 },
+  { q: "Welche Form ist der Positiv?", a: ["stark", "stärker", "am stärksten", "stärkste"], x: 0 },
+  { q: "Was ist der Komparativ von „dunkel“?", a: ["dunkler", "dunkeler", "am dunkelsten", "dunkelste"], x: 0 },
+  { q: "Welches Wort ist ein Adjektiv?", a: ["vorsichtig", "Vorsicht", "vorsichtshalber", "aufpassen"], x: 0 },
+
+  // =========================
+  // WORTSCHATZ UND BEDEUTUNGEN
+  // =========================
+  { q: "Was bedeutet „präzise“?", a: ["Genau", "Ungefähr", "Laut", "Langsam"], x: 0 },
+  { q: "Was bedeutet „skeptisch“?", a: ["Zweifelnd", "Begeistert", "Müde", "Hungrig"], x: 0 },
+  { q: "Was bedeutet „gigantisch“?", a: ["Riesig", "Winzig", "Unwichtig", "Leise"], x: 0 },
+  { q: "Was ist ein Synonym für „beginnen“?", a: ["anfangen", "beenden", "vergessen", "verlieren"], x: 0 },
+  { q: "Was ist ein Synonym für „fröhlich“?", a: ["heiter", "traurig", "wütend", "müde"], x: 0 },
+  { q: "Was ist ein Antonym für „hell“?", a: ["dunkel", "leuchtend", "klar", "strahlend"], x: 0 },
+  { q: "Was ist ein Antonym für „friedlich“?", a: ["aggressiv", "ruhig", "sanft", "freundlich"], x: 0 },
+  { q: "Was bedeutet „beharrlich“?", a: ["Ausdauernd", "Vergesslich", "Unaufmerksam", "Ungeduldig"], x: 0 },
+  { q: "Was bedeutet „offensichtlich“?", a: ["Klar erkennbar", "Gut versteckt", "Unmöglich", "Unbekannt"], x: 0 },
+  { q: "Was bedeutet „bescheiden“?", a: ["Nicht angeberisch", "Sehr verschwenderisch", "Überheblich", "Rücksichtslos"], x: 0 },
+  { q: "Was bedeutet „verwirrt“?", a: ["Durcheinander", "Entspannt", "Sicher", "Begeistert"], x: 0 },
+  { q: "Was ist ein Synonym für „mutig“?", a: ["tapfer", "feige", "ängstlich", "vorsichtig"], x: 0 },
+  { q: "Was bedeutet „flüchtig“ im Sinne von „flüchtig lesen“?", a: ["Nur oberflächlich", "Sehr gründlich", "Besonders laut", "Sehr langsam"], x: 0 },
+  { q: "Was ist ein Antonym für „erweitern“?", a: ["verkleinern", "vergrößern", "ergänzen", "ausbauen"], x: 0 },
+  { q: "Was bedeutet „unverzüglich“?", a: ["Sofort", "Irgendwann", "Selten", "Vielleicht"], x: 0 },
+  { q: "Was bedeutet „irrtümlich“?", a: ["Aus Versehen", "Mit Absicht", "Besonders schnell", "Sehr deutlich"], x: 0 },
+  { q: "Was ist ein Synonym für „Antwort“?", a: ["Erwiderung", "Frage", "Vermutung", "Aufgabe"], x: 0 },
+  { q: "Was bedeutet „skeptisch sein“?", a: ["Etwas kritisch hinterfragen", "Etwas sofort glauben", "Etwas vergessen", "Etwas feiern"], x: 0 },
+  { q: "Was bedeutet „maßlos“?", a: ["Ohne Begrenzung", "Sehr ordentlich", "Besonders sparsam", "Vorsichtig"], x: 0 },
+  { q: "Was ist ein Antonym für „künstlich“?", a: ["natürlich", "unecht", "gemacht", "nachgebildet"], x: 0 }
+
+
+  // =========================
+  // REDEWENDUNGEN UND SPRICHWÖRTER
+  // =========================
+  { q: "Was bedeutet „Tom drückt ein Auge zu“?", a: ["Er sieht über einen Fehler hinweg.", "Er schläft sofort ein.", "Er ist sehr müde.", "Er ist überrascht."], x: 0 },
+  { q: "Was bedeutet „jemandem die Daumen drücken“?", a: ["Jemandem Glück wünschen", "Jemanden ärgern", "Jemanden festhalten", "Jemanden warnen"], x: 0 },
+  { q: "Was bedeutet „ins kalte Wasser springen“?", a: ["Etwas Neues ohne lange Vorbereitung beginnen", "Im Winter schwimmen gehen", "Eine Pause machen", "Einen Fehler vertuschen"], x: 0 },
+  { q: "Was bedeutet „zwei Fliegen mit einer Klappe schlagen“?", a: ["Zwei Ziele gleichzeitig erreichen", "Zwei Fehler machen", "Zwei Menschen streiten lassen", "Zwei Dinge verlieren"], x: 0 },
+  { q: "Was bedeutet „den Faden verlieren“?", a: ["Den Gedankengang vergessen", "Etwas reparieren", "Sich verlaufen", "Eine Geschichte erfinden"], x: 0 },
+  { q: "Was bedeutet „jemandem einen Bären aufbinden“?", a: ["Jemandem etwas Unwahres erzählen", "Jemandem helfen", "Jemanden beschützen", "Jemanden beschenken"], x: 0 },
+  { q: "Was bedeutet „auf dem Holzweg sein“?", a: ["Sich irren", "Besonders fleißig sein", "Den richtigen Weg finden", "Sich ausruhen"], x: 0 },
+  { q: "Was bedeutet „die Katze aus dem Sack lassen“?", a: ["Ein Geheimnis verraten", "Ein Tier freilassen", "Sich verstecken", "Eine Überraschung vergessen"], x: 0 },
+  { q: "Was bedeutet „Nägel mit Köpfen machen“?", a: ["Etwas entschlossen und konkret erledigen", "Eine Baustelle verlassen", "Etwas aufschieben", "Sich über Kleinigkeiten streiten"], x: 0 },
+  { q: "Was bedeutet „jemandem auf der Nase herumtanzen“?", a: ["Jemanden ausnutzen oder respektlos behandeln", "Jemanden zum Tanzen auffordern", "Jemanden überraschen", "Jemandem ausweichen"], x: 0 },
+  { q: "Was bedeutet „etwas an die große Glocke hängen“?", a: ["Etwas überall erzählen", "Etwas geheim halten", "Etwas reparieren", "Etwas vergessen"], x: 0 },
+  { q: "Was bedeutet „einen Korb bekommen“?", a: ["Eine Ablehnung erhalten", "Ein Geschenk bekommen", "Einen Einkauf erledigen", "Eine Aufgabe gewinnen"], x: 0 },
+  { q: "Was bedeutet „den Kopf in den Sand stecken“?", a: ["Ein Problem nicht wahrhaben wollen", "Sehr aufmerksam sein", "Eine Lösung finden", "Sich entschuldigen"], x: 0 },
+  { q: "Was bedeutet „jemandem fällt ein Stein vom Herzen“?", a: ["Jemand ist erleichtert", "Jemand ist enttäuscht", "Jemand hat Schmerzen", "Jemand ist wütend"], x: 0 },
+  { q: "Was bedeutet „mit einem blauen Auge davonkommen“?", a: ["Glück haben und nur wenig Schaden erleiden", "Einen Streit gewinnen", "Sich stark verletzen", "Etwas Blaues finden"], x: 0 },
+  { q: "Was bedeutet „aus einer Mücke einen Elefanten machen“?", a: ["Etwas stark übertreiben", "Ein Problem lösen", "Eine Geschichte erzählen", "Etwas unterschätzen"], x: 0 },
+  { q: "Was bedeutet „jemandem den Rücken stärken“?", a: ["Jemanden unterstützen", "Jemanden kritisieren", "Jemanden verlassen", "Jemanden erschrecken"], x: 0 },
+  { q: "Was bedeutet „auf Wolke sieben schweben“?", a: ["Sehr glücklich verliebt sein", "Sehr müde sein", "Sich Sorgen machen", "Besonders wütend sein"], x: 0 },
+  { q: "Was bedeutet „etwas auf die lange Bank schieben“?", a: ["Etwas aufschieben", "Etwas sofort erledigen", "Etwas verschenken", "Etwas verstecken"], x: 0 },
+  { q: "Was bedeutet „jemandem die Leviten lesen“?", a: ["Jemanden deutlich zurechtweisen", "Jemandem etwas vorlesen", "Jemanden loben", "Jemandem eine Frage stellen"], x: 0 },
+
+  // =========================
+  // LITERATUR UND SPRACHE
+  // =========================
+  { q: "Wie nennt man eine erfundene Erzählung mit Zauberei und Fantasiewesen?", a: ["Fantasygeschichte", "Sachbericht", "Gebrauchsanweisung", "Nachricht"], x: 0 },
+  { q: "Wie nennt man die Hauptfigur einer Geschichte?", a: ["Protagonist", "Erzähler", "Autor", "Verleger"], x: 0 },
+  { q: "Wie nennt man den Gegenspieler der Hauptfigur?", a: ["Antagonist", "Protagonist", "Lyriker", "Herausgeber"], x: 0 },
+  { q: "Wie nennt man eine kurze Erzählung mit einer überraschenden Wendung?", a: ["Kurzgeschichte", "Romanreihe", "Lexikon", "Biografie"], x: 0 },
+  { q: "Was ist ein Märchen?", a: ["Eine Erzählung mit fantastischen Elementen", "Ein wissenschaftlicher Bericht", "Eine Zeitungsmeldung", "Eine Bedienungsanleitung"], x: 0 },
+  { q: "Wie nennt man die Person, die ein Buch schreibt?", a: ["Autor", "Leser", "Verleger", "Illustrator"], x: 0 },
+  { q: "Was ist ein Gedicht?", a: ["Ein literarischer Text in Versen", "Ein Zeitungsartikel", "Ein Sachlexikon", "Eine Einkaufsliste"], x: 0 },
+  { q: "Wie nennt man eine Zeile in einem Gedicht?", a: ["Vers", "Kapitel", "Absatz", "Strophe"], x: 0 },
+  { q: "Wie nennt man mehrere zusammengehörige Verse?", a: ["Strophe", "Kapitel", "Satzreihe", "Refrain"], x: 0 },
+  { q: "Was ist ein Reim?", a: ["Ähnlicher Klang am Ende von Wörtern", "Ein besonders langer Satz", "Eine Überschrift", "Eine Erzählperspektive"], x: 0 },
+  { q: "Was ist eine Metapher?", a: ["Ein sprachliches Bild", "Ein Rechtschreibfehler", "Ein Satzzeichen", "Eine Zeitform"], x: 0 },
+  { q: "Was ist eine Personifikation?", a: ["Vermenschlichung von Dingen oder Tieren", "Eine Übertreibung", "Ein Wortspiel mit Reimen", "Eine sachliche Beschreibung"], x: 0 },
+  { q: "Was ist eine Übertreibung als Stilmittel?", a: ["Hyperbel", "Metapher", "Vergleich", "Alliteration"], x: 0 },
+  { q: "Was ist eine Alliteration?", a: ["Mehrere Wörter beginnen mit demselben Laut", "Zwei Wörter reimen sich", "Ein Satz endet mit einer Frage", "Ein Wort wird wiederholt"], x: 0 },
+  { q: "Was ist ein Vergleich?", a: ["Eine Verbindung mit einem Vergleichswort wie „wie“", "Eine wörtliche Rede", "Ein Gegensatz", "Eine Aufzählung"], x: 0 },
+  { q: "Wie nennt man die Sichtweise, aus der eine Geschichte erzählt wird?", a: ["Erzählperspektive", "Handlungsort", "Spannungsbogen", "Reimform"], x: 0 },
+  { q: "Was ist eine Ich-Erzählung?", a: ["Der Erzähler berichtet in der Ich-Form", "Die Geschichte hat keinen Erzähler", "Die Geschichte wird nur als Dialog erzählt", "Der Autor spricht die Leser direkt an"], x: 0 },
+  { q: "Was ist eine Fabel?", a: ["Eine kurze Erzählung, in der Tiere oft menschliche Eigenschaften haben", "Ein wissenschaftliches Buch", "Ein Reisebericht", "Ein historischer Zeitungsartikel"], x: 0 },
+  { q: "Was ist die Moral einer Fabel?", a: ["Die Lehre oder Erkenntnis der Geschichte", "Der Name der Hauptfigur", "Der Ort der Handlung", "Die Überschrift"], x: 0 },
+  { q: "Was ist ein Drama?", a: ["Ein für die Aufführung bestimmter literarischer Text", "Ein Wörterbuch", "Ein Gedicht ohne Verse", "Ein Sachbericht"], x: 0 },
+
+  // =========================
+  // WORTBILDUNG UND SPRACHWISSEN
+  // =========================
+  { q: "Wie nennt man ein Wort, das aus zwei Wörtern zusammengesetzt ist?", a: ["Zusammensetzung", "Abkürzung", "Fremdwort", "Gegensatz"], x: 0 },
+  { q: "Welches Wort ist ein zusammengesetztes Nomen?", a: ["Schulhof", "laufen", "freundlich", "gestern"], x: 0 },
+  { q: "Aus welchen Wörtern besteht „Haustür“?", a: ["Haus und Tür", "Haut und Uhr", "Haus und Uhr", "Hase und Tür"], x: 0 },
+  { q: "Wie nennt man den Wortteil am Anfang eines Wortes?", a: ["Vorsilbe", "Nachsilbe", "Wortstamm", "Endung"], x: 0 },
+  { q: "Wie nennt man den Wortteil am Ende eines Wortes?", a: ["Nachsilbe", "Vorsilbe", "Wortstamm", "Artikel"], x: 0 },
+  { q: "Welche Vorsilbe macht aus „glücklich“ das Gegenteil?", a: ["un-", "be-", "ver-", "ent-"], x: 0 },
+  { q: "Welches Wort gehört zur Wortfamilie von „fahren“?", a: ["Fahrer", "Farbe", "Farn", "Faser"], x: 0 },
+  { q: "Welches Wort ist ein Fremdwort?", a: ["Computer", "Baum", "Wiese", "Fenster"], x: 0 },
+  { q: "Was ist ein Lehnwort?", a: ["Ein aus einer anderen Sprache übernommenes Wort", "Ein Wort ohne Bedeutung", "Ein falsch geschriebenes Wort", "Ein erfundenes Satzzeichen"], x: 0 },
+  { q: "Was ist ein Homonym?", a: ["Ein Wort mit mehreren Bedeutungen", "Ein Wort mit gegenteiliger Bedeutung", "Ein Wort ohne Vokale", "Ein Wort aus zwei Sprachen"], x: 0 },
+  { q: "Was ist ein Synonym?", a: ["Ein bedeutungsähnliches Wort", "Ein Wort mit gegenteiliger Bedeutung", "Ein Satzzeichen", "Eine Wortendung"], x: 0 },
+  { q: "Was ist ein Antonym?", a: ["Ein Wort mit gegenteiliger Bedeutung", "Ein bedeutungsähnliches Wort", "Ein zusammengesetztes Wort", "Ein Fremdwort"], x: 0 },
+  { q: "Welches Wort ist ein zusammengesetztes Verb?", a: ["aufstehen", "Tisch", "freundlich", "gestern"], x: 0 },
+  { q: "Was ist die Mehrzahl von „Museum“?", a: ["Museen", "Museums", "Museume", "Musea"], x: 0 },
+  { q: "Was ist die Mehrzahl von „Atlas“?", a: ["Atlanten", "Atlasse", "Atlasa", "Atlasen"], x: 0 },
+  { q: "Was ist die Einzahl von „Kriterien“?", a: ["Kriterium", "Kriterie", "Kriter", "Kritere"], x: 0 },
+  { q: "Was ist die Mehrzahl von „Lexikon“?", a: ["Lexika", "Lexikonsen", "Lexikone", "Lexikonen"], x: 0 },
+  { q: "Welches Wort ist eine Abkürzung?", a: ["z. B.", "Haus", "laufen", "grün"], x: 0 },
+  { q: "Wofür steht die Abkürzung „bzw.“?", a: ["beziehungsweise", "besonders wichtig", "bis zur Wahl", "beinahe zu wenig"], x: 0 },
+  { q: "Wofür steht die Abkürzung „usw.“?", a: ["und so weiter", "unser schöner Wald", "unter seinem Wert", "und später vielleicht"], x: 0 },
+
+  // =========================
+  // GEMISCHTE GRAMMATIK UND SPRACHWISSEN
+  // =========================
+  { q: "Welches Nomen ist feminin?", a: ["die Sonne", "der Mond", "das Meer", "der Himmel"], x: 0 },
+  { q: "Welches Nomen ist maskulin?", a: ["der Stuhl", "die Lampe", "das Fenster", "die Tür"], x: 0 },
+  { q: "Welches Nomen ist neutrum?", a: ["das Mädchen", "der Junge", "die Frau", "der Mann"], x: 0 },
+  { q: "Welche Mehrzahl ist richtig?", a: ["die Bücher", "die Buchs", "die Buche", "die Bucher"], x: 0 },
+  { q: "Welche Form ist richtig?", a: ["wegen des Regens", "wegen dem Regen", "wegen den Regen", "wegen der Regen"], x: 0 },
+  { q: "Welche Form ist richtig?", a: ["mit dem Fahrrad", "mit den Fahrrad", "mit das Fahrrad", "mit der Fahrrad"], x: 0 },
+  { q: "Welche Form ist richtig?", a: ["für den Lehrer", "für dem Lehrer", "für des Lehrer", "für der Lehrer"], x: 0 },
+  { q: "Welche Form ist richtig?", a: ["ohne einen Stift", "ohne einem Stift", "ohne eines Stifts", "ohne ein Stift"], x: 0 },
+  { q: "Welches Wort ist ein Personalpronomen?", a: ["du", "dieser", "welcher", "mein"], x: 0 },
+  { q: "Welches Wort ist ein Possessivpronomen?", a: ["mein", "wer", "ich", "dieser"], x: 0 },
+  { q: "Welches Wort ist ein Reflexivpronomen?", a: ["mich", "dieser", "welcher", "niemand"], x: 0 },
+  { q: "Welches Wort ist ein Relativpronomen?", a: ["der", "und", "aber", "weil"], x: 0 },
+  { q: "Welches Wort ist ein Fragepronomen?", a: ["wer", "mein", "dieser", "sie"], x: 0 },
+  { q: "Welche Form ist der Imperativ von „gehen“ an eine Person?", a: ["Geh!", "Geht!", "Ging!", "Gegangen!"], x: 0 },
+  { q: "Welche Form ist der Imperativ von „lesen“ an eine Person?", a: ["Lies!", "Lest!", "Las!", "Gelesen!"], x: 0 },
+  { q: "Welche Form ist der Konjunktiv II von „haben“ in der 1. Person Singular?", a: ["ich hätte", "ich habe", "ich hatte", "ich gehabt"], x: 0 },
+  { q: "Welche Form ist der Konjunktiv II von „sein“ in der 1. Person Singular?", a: ["ich wäre", "ich bin", "ich war", "ich gewesen"], x: 0 },
+  { q: "Welche Form drückt eine Möglichkeit oder einen Wunsch aus?", a: ["Konjunktiv II", "Imperativ", "Infinitiv", "Partizip II"], x: 0 },
+  { q: "Was ist ein Passivsatz?", a: ["Die Handlung oder das Geschehen steht im Mittelpunkt", "Das Subjekt handelt immer selbst", "Der Satz hat kein Verb", "Der Satz besteht nur aus einem Nomen"], x: 0 },
+  { q: "Welcher Satz steht im Passiv?", a: ["Der Brief wird geschrieben.", "Mia schreibt einen Brief.", "Mia schrieb einen Brief.", "Mia wird schreiben."], x: 0 }
 ];
 
+
+// Fragen mischen (Fisher-Yates)
+function shuffleArray(array) {
+    const arr = [...array];
+
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+
+    return arr;
+}
+
+/* =========================================
+   SUPABASE
+   ========================================= */
+
+const SUPABASE_URL = "https://llvunpjwlwyefuzabqah.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_NJE8QY96N-5sA2hVNVrfBg_a1STgKjX";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+/* =========================================
+   SPIELVARIABLEN
+   ========================================= */
+
+let player = "";
 let score = 0;
 let combo = 0;
-let seconds = 60;
-let timer = null;
-let active = false;
-let currentQuestion = null;
-let questionPool = [];
-let playerName = "";
+let timeLeft = 60;
 
-function shuffle(array) {
-    const copy = [...array];
-    for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-    }
-    return copy;
-}
+let gameQuestions = [];
+let questionIndex = 0;
 
-function showStart() {
-    clearInterval(timer);
-    active = false;
-    document.getElementById("resultScreen").classList.add("hidden");
-    document.getElementById("gameScreen").classList.add("hidden");
-    document.getElementById("startScreen").classList.remove("hidden");
-    document.getElementById("playerName").value = playerName;
-}
+let timerInterval = null;
+let questionLocked = false;
+let gameRunning = false;
+
+/* =========================================
+   SPIEL STARTEN
+   ========================================= */
 
 function startGame() {
-    const name = document.getElementById("playerName").value.trim();
-    if (!name) {
-        document.getElementById("startMessage").textContent = "Bitte gib zuerst einen Namen ein.";
+    const nameInput = document.getElementById("playerName");
+
+    player = nameInput.value.trim();
+
+    if (!player) {
+        alert("Bitte gib zuerst einen Nickname ein!");
+        nameInput.focus();
         return;
     }
 
-    playerName = name.slice(0, 24);
-    document.getElementById("startMessage").textContent = "";
+    if (player.length > 24) {
+        alert("Dein Nickname darf höchstens 24 Zeichen lang sein.");
+        return;
+    }
 
-    clearInterval(timer);
     score = 0;
     combo = 0;
-    seconds = 60;
-    active = true;
-    questionPool = shuffle(questions);
+    timeLeft = 60;
+    questionIndex = 0;
+    questionLocked = false;
+    gameRunning = true;
 
-    document.getElementById("score").textContent = score;
-    document.getElementById("combo").textContent = combo;
-    document.getElementById("time").textContent = seconds;
-    document.getElementById("timerFill").style.width = "100%";
-    document.getElementById("timerFill").style.background = "#4ade80";
+    // Fragen werden für diese Runde zufällig sortiert.
+    // Es gibt innerhalb einer Runde keine Wiederholungen.
+    gameQuestions = shuffleArray(questions);
 
-    document.getElementById("startScreen").classList.add("hidden");
-    document.getElementById("resultScreen").classList.add("hidden");
+    document.getElementById("nameScreen").classList.add("hidden");
+    document.getElementById("endScreen").classList.add("hidden");
     document.getElementById("gameScreen").classList.remove("hidden");
 
-    nextQuestion();
+    updateStats();
+    showQuestion();
 
-    timer = setInterval(() => {
-        seconds--;
-        document.getElementById("time").textContent = seconds;
-        document.getElementById("timerFill").style.width = (seconds / 60 * 100) + "%";
-        document.getElementById("timerFill").style.background =
-            seconds <= 10 ? "#f87171" : "#4ade80";
-        if (seconds <= 0) endGame();
+    clearInterval(timerInterval);
+
+    timerInterval = setInterval(() => {
+        timeLeft--;
+
+        document.getElementById("timer").textContent = timeLeft;
+
+        document.getElementById("progress").style.width =
+            (timeLeft / 60 * 100) + "%";
+
+        if (timeLeft <= 10) {
+            document.getElementById("timer").style.color = "#f87171";
+        } else {
+            document.getElementById("timer").style.color = "#facc15";
+        }
+
+        if (timeLeft <= 0) {
+            endGame();
+        }
     }, 1000);
 }
 
-function nextQuestion() {
-    if (!active) return;
+/* =========================================
+   FRAGE ANZEIGEN
+   ========================================= */
 
-    if (questionPool.length === 0) questionPool = shuffle(questions);
-    currentQuestion = questionPool.pop();
+function showQuestion() {
+    if (!gameRunning) return;
 
-    document.getElementById("category").textContent = currentQuestion.c;
-    document.getElementById("question").textContent = currentQuestion.q;
+    if (questionIndex >= gameQuestions.length) {
+        // Falls der Fragenpool tatsächlich einmal
+        // ausgeschöpft sein sollte, wird neu gemischt.
+        gameQuestions = shuffleArray(questions);
+        questionIndex = 0;
+    }
+
+    questionLocked = false;
+
+    const current = gameQuestions[questionIndex];
+
+    document.getElementById("category").textContent =
+        current.c;
+
+    document.getElementById("question").textContent =
+        current.q;
+
     document.getElementById("feedback").textContent = "";
+    document.getElementById("feedback").className = "feedback";
 
-    const answers = document.getElementById("answers");
-    answers.innerHTML = "";
+    const answerContainer = document.getElementById("answers");
+    answerContainer.innerHTML = "";
 
-    currentQuestion.a.forEach((answer, index) => {
+    // Antworten mischen und richtige Antwort behalten.
+    const answersWithIndex = current.a.map((answer, index) => ({
+        text: answer,
+        correct: index === current.x
+    }));
+
+    const shuffledAnswers = shuffleArray(answersWithIndex);
+
+    shuffledAnswers.forEach(answer => {
         const button = document.createElement("button");
+
         button.className = "answer";
-        button.textContent = answer;
-        button.onclick = () => checkAnswer(index, button);
-        answers.appendChild(button);
+        button.textContent = answer.text;
+
+        button.onclick = () => checkAnswer(button, answer.correct);
+
+        answerContainer.appendChild(button);
     });
 }
 
-function checkAnswer(index, selectedButton) {
-    if (!active) return;
+/* =========================================
+   ANTWORT AUSWERTEN
+   ========================================= */
 
-    active = false;
+function checkAnswer(button, isCorrect) {
+    if (!gameRunning || questionLocked) return;
+
+    questionLocked = true;
+
     const buttons = document.querySelectorAll(".answer");
-    buttons.forEach(button => button.disabled = true);
 
-    if (index === currentQuestion.r) {
+    buttons.forEach(btn => {
+        btn.disabled = true;
+    });
+
+    const feedback = document.getElementById("feedback");
+
+    if (isCorrect) {
         combo++;
-        const multiplier = combo >= 8 ? 3 : combo >= 4 ? 2 : 1;
-        const gained = 10 * multiplier;
-        score += gained;
-        selectedButton.classList.add("correct");
-        document.getElementById("feedback").textContent =
-            "Richtig! +" + gained + " Punkte · x" + multiplier + " Combo 🔥";
-        document.getElementById("feedback").style.color = "#4ade80";
+
+        let multiplier = 1;
+
+        if (combo >= 8) {
+            multiplier = 3;
+        } else if (combo >= 4) {
+            multiplier = 2;
+        }
+
+        const gainedPoints = 10 * multiplier;
+
+        score += gainedPoints;
+
+        button.classList.add("correct");
+
+        feedback.textContent =
+            `Richtig! +${gainedPoints} Punkte` +
+            (multiplier > 1 ? ` (${multiplier}x Multiplikator 🔥)` : "");
+
+        feedback.classList.add("good");
+
     } else {
         combo = 0;
-        selectedButton.classList.add("wrong");
-        buttons[currentQuestion.r].classList.add("correct");
-        document.getElementById("feedback").textContent =
-            "Leider falsch! Die richtige Antwort ist markiert.";
-        document.getElementById("feedback").style.color = "#f87171";
+
+        button.classList.add("wrong");
+
+        feedback.textContent = "❌ Leider falsch!";
+
+        feedback.classList.add("bad");
+
+        // Die richtige Antwort markieren.
+        buttons.forEach(btn => {
+            const current = gameQuestions[questionIndex];
+
+            if (btn.textContent === current.a[current.x]) {
+                btn.classList.add("correct");
+            }
+        });
     }
 
+    updateStats();
+
+    // Schnell weiter zur nächsten Frage.
+    setTimeout(() => {
+        if (!gameRunning) return;
+
+        questionIndex++;
+
+        showQuestion();
+    }, 450);
+}
+
+/* =========================================
+   PUNKTE UND COMBO AKTUALISIEREN
+   ========================================= */
+
+function updateStats() {
     document.getElementById("score").textContent = score;
     document.getElementById("combo").textContent = combo;
-
-    setTimeout(() => {
-        if (seconds <= 0) {
-            endGame();
-            return;
-        }
-        active = true;
-        nextQuestion();
-    }, 650);
 }
 
+/* =========================================
+   SPIEL BEENDEN
+   ========================================= */
+
 async function endGame() {
-    if (timer) clearInterval(timer);
-    timer = null;
-    active = false;
+    if (!gameRunning) return;
+
+    gameRunning = false;
+
+    clearInterval(timerInterval);
 
     document.getElementById("gameScreen").classList.add("hidden");
-    document.getElementById("resultScreen").classList.remove("hidden");
-    document.getElementById("resultScore").textContent = score + " Punkte";
-    document.getElementById("resultMessage").textContent =
-        "Gut gespielt, " + playerName + "! Dein Ergebnis wird gespeichert ...";
+    document.getElementById("endScreen").classList.remove("hidden");
 
+    document.getElementById("finalMessage").innerHTML =
+        `Hey <strong>${escapeHTML(player)}</strong>!<br><br>` +
+        `Du hast <strong style="color:#4ade80">${score} Punkte</strong> erreicht!`;
+
+    // Score in Supabase speichern.
+    await saveScore();
+
+    // Bestenliste laden.
+    await loadLeaderboard();
+}
+
+/* =========================================
+   NICKNAME SICHER ANZEIGEN
+   ========================================= */
+
+function escapeHTML(text) {
+    return String(text).replace(/[&<>"']/g, function(char) {
+        const replacements = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        };
+
+        return replacements[char];
+    });
+}
+
+/* =========================================
+   SCORE SPEICHERN
+   ========================================= */
+
+async function saveScore() {
     try {
-        const { error } = await db
+        const { error } = await supabaseClient
             .from("deutsch_highscores")
-            .insert([{ player_name: playerName, score: score }]);
+            .insert([
+                {
+                    player_name: player,
+                    score: score
+                }
+            ]);
 
-        if (error) throw error;
+        if (error) {
+            console.error("Fehler beim Speichern:", error);
+        }
 
-        document.getElementById("resultMessage").textContent =
-            "🎉 Gut gespielt, " + playerName + "! Dein Ergebnis wurde gespeichert.";
-        await loadLeaderboard();
     } catch (error) {
-        console.error("Speicherfehler:", error);
-        document.getElementById("resultMessage").textContent =
-            "Dein Ergebnis: " + score + " Punkte. Speichern leider fehlgeschlagen.";
+        console.error("Supabase-Fehler:", error);
     }
 }
 
-async function loadLeaderboard() {
-    const status = document.getElementById("leaderboardStatus");
-    const body = document.getElementById("leaderboardBody");
+/* =========================================
+   BESTENLISTE LADEN
+   ========================================= */
 
-    status.textContent = "Bestenliste wird geladen ...";
+async function loadLeaderboard() {
+    const container = document.getElementById("leaderboard");
+
+    container.innerHTML = "⏳ Lade Bestenliste...";
 
     try {
-        const { data, error } = await db
+        const { data, error } = await supabaseClient
             .from("deutsch_highscores")
             .select("player_name, score, created_at")
             .order("score", { ascending: false })
             .order("created_at", { ascending: true })
             .limit(10);
 
-        if (error) throw error;
-
-        body.innerHTML = "";
+        if (error) {
+            throw error;
+        }
 
         if (!data || data.length === 0) {
-            status.textContent = "Noch keine Ergebnisse vorhanden. Spiele die erste Runde!";
+            container.innerHTML =
+                "<p class='small'>Noch keine Einträge vorhanden.</p>";
+
             return;
         }
 
-        status.textContent = "Die zehn besten Ergebnisse aller Spieler";
+        container.innerHTML = "";
 
         data.forEach((entry, index) => {
-            const row = document.createElement("tr");
-            const place = document.createElement("td");
-            const name = document.createElement("td");
-            const points = document.createElement("td");
+            const row = document.createElement("div");
 
-            place.textContent = index + 1;
-            name.textContent = entry.player_name;
-            points.textContent = entry.score;
+            row.className = "leader-row";
 
-            row.append(place, name, points);
-            body.appendChild(row);
+            let medal = "";
+
+            if (index === 0) medal = "🥇";
+            else if (index === 1) medal = "🥈";
+            else if (index === 2) medal = "🥉";
+            else medal = `${index + 1}.`;
+
+            row.innerHTML = `
+                <span class="rank">${medal}</span>
+                <span class="player">${escapeHTML(entry.player_name)}</span>
+                <span class="points">${entry.score} Punkte</span>
+            `;
+
+            container.appendChild(row);
         });
+
     } catch (error) {
-        console.error("Fehler beim Laden:", error);
-        status.textContent = "Bestenliste konnte nicht geladen werden.";
+        console.error("Fehler beim Laden der Bestenliste:", error);
+
+        container.innerHTML =
+            "<p class='small'>Bestenliste konnte gerade nicht geladen werden.</p>";
     }
 }
 
-loadLeaderboard();
+/* =========================================
+   NOCH EINMAL SPIELEN
+   ========================================= */
+
+function restartGame() {
+    clearInterval(timerInterval);
+
+    document.getElementById("endScreen").classList.add("hidden");
+    document.getElementById("nameScreen").classList.remove("hidden");
+
+    document.getElementById("playerName").value = player;
+}
+
+/* =========================================
+   ZURÜCK ZUM START
+   ========================================= */
+
+function goHome() {
+    clearInterval(timerInterval);
+
+    document.getElementById("endScreen").classList.add("hidden");
+    document.getElementById("gameScreen").classList.add("hidden");
+    document.getElementById("nameScreen").classList.remove("hidden");
+
+    document.getElementById("playerName").value = "";
+}
+
+/* =========================================
+   ENTER-TASTE IM NAMENSFELD
+   ========================================= */
+
+document.getElementById("playerName").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        startGame();
+    }
+});
+
+/* =========================================
+   SUPABASE-BESTENLISTE BEIM LADEN PRÜFEN
+   ========================================= */
+
+console.log("Deutsch Challenge geladen!");
+console.log("Fragen im Pool:", questions.length);
+
 </script>
 </body>
 </html>
