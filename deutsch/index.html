@@ -799,28 +799,22 @@ function startGame() {
     // Es gibt innerhalb einer Runde keine Wiederholungen.
     gameQuestions = shuffleArray(questions);
     
-    document.getElementById("nameScreen").classList.add("hidden");
-    document.getElementById("endScreen").classList.add("hidden");
-    document.getElementById("gameScreen").classList.remove("hidden");
+   document.getElementById("nameScreen").classList.add("hidden");
+document.getElementById("endScreen").classList.add("hidden");
+document.getElementById("gameScreen").classList.remove("hidden");
 
-    // Automatisch zum gestarteten Quiz scrollen
-    requestAnimationFrame(() => {
+// Automatisch zum Quiz scrollen
+setTimeout(() => {
     document.getElementById("gameScreen").scrollIntoView({
         behavior: "smooth",
         block: "start"
     });
-});
+}, 300);
 
 updateStats();
 showQuestion();
-    document.getElementById("nameScreen").classList.add("hidden");
-    document.getElementById("endScreen").classList.add("hidden");
-    document.getElementById("gameScreen").classList.remove("hidden");
 
-    updateStats();
-    showQuestion();
-
-    clearInterval(timerInterval);
+clearInterval(timerInterval);
 
     timerInterval = setInterval(() => {
         timeLeft--;
