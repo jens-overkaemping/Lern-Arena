@@ -798,7 +798,21 @@ function startGame() {
     // Fragen werden für diese Runde zufällig sortiert.
     // Es gibt innerhalb einer Runde keine Wiederholungen.
     gameQuestions = shuffleArray(questions);
+    
+    document.getElementById("nameScreen").classList.add("hidden");
+    document.getElementById("endScreen").classList.add("hidden");
+    document.getElementById("gameScreen").classList.remove("hidden");
 
+    // Automatisch zum gestarteten Quiz scrollen
+    requestAnimationFrame(() => {
+    document.getElementById("gameScreen").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+});
+
+updateStats();
+showQuestion();
     document.getElementById("nameScreen").classList.add("hidden");
     document.getElementById("endScreen").classList.add("hidden");
     document.getElementById("gameScreen").classList.remove("hidden");
