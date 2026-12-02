@@ -1149,10 +1149,16 @@ function checkAnswer(button, isCorrect) {
    PUNKTE UND COMBO AKTUALISIEREN
    ========================================= */
 
+
 function updateStats() {
     document.getElementById("score").textContent = score;
     document.getElementById("combo").textContent = combo;
+
+    // Timer-Anzeige aktualisieren
+    document.getElementById("timer").textContent =
+        selectedGameMode === "Ohne Zeitlimit" ? "∞" : timeLeft;
 }
+
 
 /* =========================================
    SPIEL BEENDEN
