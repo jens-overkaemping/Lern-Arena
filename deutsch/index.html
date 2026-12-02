@@ -316,13 +316,14 @@ input:focus {
 <h1>📚 Deutsch Challenge</h1>
 <p class="subtitle">Die große Sprach-Challenge der Lern-Arena</p>
 
+
 <!-- START -->
 <div id="nameScreen" class="card">
     <h2 style="text-align:center;">Bereit für die Challenge?</h2>
 
     <p class="info" style="text-align:center;">
         Rechtschreibung, Grammatik, Wortarten, Satzbau und vieles mehr.
-        Teste dein Wissen in 60 Sekunden!
+        Wähle deine Schwierigkeit und deine Spielzeit!
     </p>
 
     <label for="playerName">Dein Nickname:</label>
@@ -333,14 +334,30 @@ input:focus {
         autocomplete="off"
     >
 
+    <label for="difficulty">Schwierigkeit:</label>
+    <select id="difficulty" style="width:100%; padding:14px; margin:12px 0; font-size:17px; color:white; background:#101020; border:1px solid #6565a0; border-radius:12px;">
+        <option value="Leicht">🟢 Leicht</option>
+        <option value="Mittel" selected>🟡 Mittel</option>
+        <option value="Schwer">🔴 Schwer</option>
+    </select>
+
+    <label for="gameMode">Spielzeit:</label>
+    <select id="gameMode" style="width:100%; padding:14px; margin:12px 0; font-size:17px; color:white; background:#101020; border:1px solid #6565a0; border-radius:12px;">
+        <option value="60 Sekunden">60 Sekunden</option>
+        <option value="120 Sekunden">120 Sekunden</option>
+        <option value="180 Sekunden">180 Sekunden</option>
+        <option value="Ohne Zeitlimit">Ohne Zeitlimit</option>
+    </select>
+
     <button class="primary" style="width:100%;" onclick="startGame()">
-         Spiel starten
+        Spiel starten
     </button>
 
     <p class="small">
         Richtige Antwort = 10 Punkte · Combos bringen Bonus
     </p>
 </div>
+
 
 <!-- SPIEL -->
 <div id="gameScreen" class="card hidden">
@@ -409,321 +426,399 @@ input:focus {
    ========================================= */
 
 
-const questions = [
-
-  // RECHTSCHREIBUNG
-  // =========================
-  { q: "Wie schreibt man es richtig?", a: ["nämlich", "nähmlich", "nemlich", "nehm lich"], x: 0 , c: "Rechtschreibung" },
-  { q: "Welche Schreibweise ist korrekt?", a: ["Rhythmus", "Rythmus", "Rhytmus", "Rüthmus"], x: 0 , c: "Rechtschreibung" },
-  { q: "Wie schreibt man das Wort richtig?", a: ["plötzlich", "plözlich", "plötzlichh", "plötslich"], x: 0 , c: "Rechtschreibung" },
-  { q: "Welche Schreibweise stimmt?", a: ["eigentlich", "eigendlich", "eikentlich", "eigent lich"], x: 0 , c: "Rechtschreibung" },
-  { q: "Wie schreibt man es richtig?", a: ["wider Erwarten", "wieder Erwarten", "wiedererwarten", "widerer warten"], x: 0 , c: "Rechtschreibung" },
-  { q: "Welche Schreibweise ist korrekt?", a: ["dasselbe", "das selbe", "daßelbe", "das-selbe"], x: 0 , c: "Rechtschreibung" },
-  { q: "Wie schreibt man das Wort richtig?", a: ["Abenteuer", "Abendteuer", "Abenteur", "Abendteur"], x: 0 , c: "Rechtschreibung" },
-  { q: "Welche Schreibweise stimmt?", a: ["Bibliothek", "Bibilothek", "Bibliotek", "Bübliothek"], x: 0 , c: "Rechtschreibung" },
-  { q: "Wie schreibt man es richtig?", a: ["Enttäuschung", "Endtäuschung", "Entteuschung", "Enttäuschunng"], x: 0 , c: "Rechtschreibung" },
-  { q: "Welche Schreibweise ist korrekt?", a: ["Katastrophe", "Katastrofe", "Kattastrophe", "Katastrohpe"], x: 0 , c: "Rechtschreibung" },
-  { q: "Wie schreibt man das Wort richtig?", a: ["nervenaufreibend", "nervenaufreibent", "nervenaufreihbend", "nerven aufreibent"], x: 0 , c: "Rechtschreibung" },
-  { q: "Welche Schreibweise stimmt?", a: ["Portemonnaie", "Portmoneeie", "Portemonaie", "Portmonnaiee"], x: 0 , c: "Rechtschreibung" },
-  { q: "Wie schreibt man es richtig?", a: ["Schifffahrt", "Schiffahrt", "Schifffart", "Schifffahrtt"], x: 0 , c: "Rechtschreibung" },
-  { q: "Welche Schreibweise ist korrekt?", a: ["Imbiss", "Imbis", "Imbiß", "Imbbiss"], x: 0 , c: "Rechtschreibung" },
-  { q: "Wie schreibt man das Wort richtig?", a: ["Akzeptanz", "Akzeptanzz", "Akzeptantz", "Akzeptans"], x: 0 , c: "Rechtschreibung" },
-  { q: "Welche Schreibweise stimmt?", a: ["Konkurrenz", "Konkurenz", "Konkurentz", "Konkurränz"], x: 0 , c: "Rechtschreibung" },
-  { q: "Wie schreibt man es richtig?", a: ["Adresse", "Addresse", "Adrese", "Addrese"], x: 0 , c: "Rechtschreibung" },
-  { q: "Welche Schreibweise ist korrekt?", a: ["Garage", "Garasche", "Garagge", "Garrage"], x: 0 , c: "Rechtschreibung" },
-  { q: "Wie schreibt man das Wort richtig?", a: ["Fantasie", "Fantasieh", "Phantasiie", "Fantasiee"], x: 0 , c: "Rechtschreibung" },
-  { q: "Welche Schreibweise stimmt?", a: ["Medizin", "Medizien", "Medizinn", "Medezin"], x: 0 , c: "Rechtschreibung" },
-
-  // =========================
-  // GROSS- UND KLEINSCHREIBUNG
-  // =========================
-  { q: "Was ist richtig?", a: ["Ich gehe heute schwimmen.", "Ich gehe heute Schwimmen.", "Ich gehe Heute schwimmen.", "ich gehe heute schwimmen."], x: 0 , c: "Groß- und Kleinschreibung" },
-  { q: "Welche Schreibweise ist korrekt?", a: ["im Allgemeinen", "im allgemeinen", "Im allgemeinen", "im Allgemainen"], x: 0 , c: "Groß- und Kleinschreibung" },
-  { q: "Was ist richtig?", a: ["Sie liest gern.", "Sie liest Gern.", "Sie Liest gern.", "Sie liest gern"], x: 0 , c: "Groß- und Kleinschreibung" },
-  { q: "Welche Schreibweise stimmt?", a: ["am besten", "am Besten", "Am besten", "am bestten"], x: 0 , c: "Groß- und Kleinschreibung" },
-  { q: "Was ist richtig?", a: ["Wir wünschen dir alles Gute.", "Wir wünschen dir Alles Gute.", "Wir wünschen Dir alles gute.", "Wir wünschen dir alles gute."], x: 0 , c: "Groß- und Kleinschreibung" },
-  { q: "Welche Schreibweise ist korrekt?", a: ["etwas Schönes", "etwas schönes", "Etwas schönes", "etwas Schöness"], x: 0 , c: "Groß- und Kleinschreibung" },
-  { q: "Was ist richtig?", a: ["Sie hat Angst.", "Sie hat angst.", "Sie Hat Angst.", "sie hat Angst."], x: 0 , c: "Groß- und Kleinschreibung" },
-  { q: "Welche Schreibweise stimmt?", a: ["heute Morgen", "heute morgen", "Heute morgen", "heute Morgenn"], x: 0 , c: "Groß- und Kleinschreibung" },
-  { q: "Was ist richtig?", a: ["Wir lernen Deutsch.", "Wir lernen deutsch.", "Wir Lernen Deutsch.", "wir lernen Deutsch."], x: 0 , c: "Groß- und Kleinschreibung" },
-  { q: "Welche Schreibweise ist korrekt?", a: ["im Dunkeln", "im dunkeln", "Im dunkeln", "im Dunklen"], x: 0 , c: "Groß- und Kleinschreibung" },
-  { q: "Was ist richtig?", a: ["Das Lesen macht Spaß.", "Das lesen macht Spaß.", "Das Lesen macht spaß.", "das Lesen macht Spaß."], x: 0 , c: "Groß- und Kleinschreibung" },
-  { q: "Welche Schreibweise stimmt?", a: ["von Weitem", "von weitem", "Von weitem", "von Weittem"], x: 0 , c: "Groß- und Kleinschreibung" },
-  { q: "Was ist richtig?", a: ["Sie spricht Englisch.", "Sie spricht englisch.", "Sie Spricht Englisch.", "sie spricht englisch."], x: 0 , c: "Groß- und Kleinschreibung" },
-  { q: "Welche Schreibweise ist korrekt?", a: ["im Voraus", "im voraus", "Im voraus", "im Vorraus"], x: 0 , c: "Groß- und Kleinschreibung" },
-  { q: "Was ist richtig?", a: ["Ich habe nichts Neues gehört.", "Ich habe nichts neues gehört.", "Ich habe Nichts Neues gehört.", "Ich habe nichts Neues Gehört."], x: 0 , c: "Groß- und Kleinschreibung" },
-  { q: "Welche Schreibweise stimmt?", a: ["des Öfteren", "des öfteren", "Des öfteren", "des Öftern"], x: 0 , c: "Groß- und Kleinschreibung" },
-  { q: "Was ist richtig?", a: ["Das ist das Beste.", "Das ist das beste.", "Das ist Das Beste.", "das ist das Beste."], x: 0 , c: "Groß- und Kleinschreibung" },
-  { q: "Welche Schreibweise ist im Satz richtig? „Wir ___ morgen zur Schule.“", a: ["fahren Rad", "fahren rad", "Fahren Rad", "fahren Räder"], x: 0 , c: "Groß- und Kleinschreibung" },
-  { q: "Was ist richtig?", a: ["Wir gehen einkaufen.", "Wir gehen Ein kaufen.", "Wir gehen EinKaufen.", "Wir gehen Einkaufen."], x: 0 , c: "Groß- und Kleinschreibung" },
-  { q: "Welche Schreibweise stimmt?", a: ["Schwarzes Brett", "schwarzes Brett", "Schwarzes brett", "Schwarzes Bret"], x: 0 , c: "Groß- und Kleinschreibung" },
-
-  // =========================
-  // WORTARTEN
-  // =========================
-  { q: "Welche Wortart ist das Wort „Hund“?", a: ["Nomen", "Verb", "Adjektiv", "Präposition"], x: 0 , c: "Wortarten" },
-  { q: "Welche Wortart ist „laufen“?", a: ["Verb", "Nomen", "Artikel", "Adjektiv"], x: 0 , c: "Wortarten" },
-  { q: "Welche Wortart ist „freundlich“?", a: ["Adjektiv", "Verb", "Pronomen", "Artikel"], x: 0 , c: "Wortarten" },
-  { q: "Welches Wort ist ein Artikel?", a: ["der", "schnell", "laufen", "gestern"], x: 0 , c: "Wortarten" },
-  { q: "Welches Wort ist ein Pronomen?", a: ["wir", "Tisch", "schön", "rennen"], x: 0 , c: "Wortarten" },
-  { q: "Welches Wort ist eine Präposition?", a: ["unter", "singen", "blau", "Haus"], x: 0 , c: "Wortarten" },
-  { q: "Welche Wortart ist „gestern“?", a: ["Adverb", "Nomen", "Artikel", "Verb"], x: 0 , c: "Wortarten" },
-  { q: "Welches Wort ist eine Konjunktion?", a: ["obwohl", "Teller", "springen", "grün"], x: 0 , c: "Wortarten" },
-  { q: "Welche Wortart ist „das“ in „Das Haus ist groß“?", a: ["Artikel", "Verb", "Adjektiv", "Adverb"], x: 0 , c: "Wortarten" },
-  { q: "Welches Wort ist ein Hilfsverb?", a: ["haben", "Tisch", "schnell", "neben"], x: 0 , c: "Wortarten" },
-  { q: "Welche Wortart ist „sie“?", a: ["Pronomen", "Adjektiv", "Nomen", "Präposition"], x: 0 , c: "Wortarten" },
-  { q: "Welches Wort ist ein Nomen?", a: ["Freiheit", "frei", "befreien", "freier"], x: 0 , c: "Wortarten" },
-  { q: "Welche Wortart ist „und“?", a: ["Konjunktion", "Nomen", "Adjektiv", "Verb"], x: 0 , c: "Wortarten" },
-  { q: "Welches Wort ist ein Adjektiv?", a: ["mutig", "Mut", "ermutigen", "Mutmaßung"], x: 0 , c: "Wortarten" },
-  { q: "Welche Wortart ist „zwischen“?", a: ["Präposition", "Verb", "Nomen", "Pronomen"], x: 0 , c: "Wortarten" },
-  { q: "Welches Wort ist ein bestimmter Artikel?", a: ["die", "ein", "mein", "dieser"], x: 0 , c: "Wortarten" },
-  { q: "Welche Wortart ist „sieben“ in „sieben Kinder“?", a: ["Zahlwort", "Verb", "Präposition", "Konjunktion"], x: 0 , c: "Wortarten" },
-  { q: "Welches Wort ist ein unbestimmter Artikel?", a: ["ein", "der", "dieser", "jener"], x: 0 , c: "Wortarten" },
-  { q: "Welche Wortart ist „oh!“?", a: ["Ausrufewort", "Nomen", "Artikel", "Präposition"], x: 0 , c: "Wortarten" },
-  { q: "Welches Wort ist ein Vollverb?", a: ["schlafen", "sein", "werden", "haben"], x: 0 , c: "Wortarten" },
-
-  // =========================
-  // GRAMMATIK UND ZEITFORMEN
-  // =========================
-  { q: "Welche Zeitform ist „Ich spielte“?", a: ["Präteritum", "Präsens", "Perfekt", "Futur I"], x: 0 , c: "Grammatik und Zeitformen" },
-  { q: "Welche Zeitform ist „Ich habe gegessen“?", a: ["Perfekt", "Präsens", "Präteritum", "Plusquamperfekt"], x: 0 , c: "Grammatik und Zeitformen" },
-  { q: "Welche Zeitform ist „Ich werde lernen“?", a: ["Futur I", "Perfekt", "Präteritum", "Präsens"], x: 0 , c: "Grammatik und Zeitformen" },
-  { q: "Welche Zeitform ist „Sie hatte geschlafen“?", a: ["Plusquamperfekt", "Perfekt", "Präsens", "Futur I"], x: 0 , c: "Grammatik und Zeitformen" },
-  { q: "Welche Form ist die 1. Person Singular von „gehen“ im Präsens?", a: ["ich gehe", "ich geht", "ich ging", "ich gegangen"], x: 0 , c: "Grammatik und Zeitformen" },
-  { q: "Was ist das Partizip II von „schreiben“?", a: ["geschrieben", "schreibte", "geschreibt", "schreibend"], x: 0 , c: "Grammatik und Zeitformen" },
-  { q: "Was ist das Präteritum von „finden“?", a: ["fand", "findete", "gefunden", "findet"], x: 0 , c: "Grammatik und Zeitformen" },
-  { q: "Was ist das Partizip II von „nehmen“?", a: ["genommen", "genehmt", "nahm", "nehmend"], x: 0 , c: "Grammatik und Zeitformen" },
-  { q: "Welche Form ist der Infinitiv?", a: ["laufen", "lief", "gelaufen", "läuft"], x: 0 , c: "Grammatik und Zeitformen" },
-  { q: "Welche Zeitform beschreibt meist Gegenwärtiges?", a: ["Präsens", "Präteritum", "Plusquamperfekt", "Futur II"], x: 0 , c: "Grammatik und Zeitformen" },
-  { q: "Was ist das Präteritum von „sehen“?", a: ["sah", "sehte", "gesehen", "sieht"], x: 0 , c: "Grammatik und Zeitformen" },
-  { q: "Was ist das Partizip II von „trinken“?", a: ["getrunken", "getrinkt", "trank", "trinkend"], x: 0 , c: "Grammatik und Zeitformen" },
-  { q: "Welche Zeitform ist „Wir werden angekommen sein“?", a: ["Futur II", "Futur I", "Perfekt", "Präteritum"], x: 0 , c: "Grammatik und Zeitformen" },
-  { q: "Was ist die 3. Person Singular von „sein“ im Präsens?", a: ["er ist", "er sind", "er war", "er gewesen"], x: 0 , c: "Grammatik und Zeitformen" },
-  { q: "Was ist das Präteritum von „bringen“?", a: ["brachte", "bringte", "gebracht", "bringt"], x: 0 , c: "Grammatik und Zeitformen" },
-  { q: "Was ist das Partizip II von „vergessen“?", a: ["vergessen", "vergesst", "vergesste", "vergesend"], x: 0 , c: "Grammatik und Zeitformen" },
-  { q: "Welche Zeitform ist „Sie wird morgen kommen“?", a: ["Futur I", "Präsens", "Perfekt", "Plusquamperfekt"], x: 0 , c: "Grammatik und Zeitformen" },
-  { q: "Was ist das Präteritum von „denken“?", a: ["dachte", "denkte", "gedacht", "denkt"], x: 0 , c: "Grammatik und Zeitformen" },
-  { q: "Was ist das Partizip II von „schließen“?", a: ["geschlossen", "geschließt", "schlosst", "schließend"], x: 0 , c: "Grammatik und Zeitformen" },
-  { q: "Welche Zeitform ist „Er hat lange gewartet“?", a: ["Perfekt", "Präteritum", "Futur I", "Präsens"], x: 0 , c: "Grammatik und Zeitformen" },
-
-  // =========================
-  // SATZGLIEDER UND FÄLLE
-  // =========================
-  { q: "Welches Satzglied antwortet auf die Frage „Wer oder was?“?", a: ["Subjekt", "Akkusativobjekt", "Adverbiale", "Prädikat"], x: 0 , c: "Satzglieder und Fälle" },
-  { q: "Welches Satzglied antwortet auf „Wen oder was?“?", a: ["Akkusativobjekt", "Subjekt", "Dativobjekt", "Prädikat"], x: 0 , c: "Satzglieder und Fälle" },
-  { q: "Welches Satzglied antwortet auf „Wem?“?", a: ["Dativobjekt", "Subjekt", "Akkusativobjekt", "Adverbiale"], x: 0 , c: "Satzglieder und Fälle" },
-  { q: "Welches Satzglied antwortet auf „Wessen?“?", a: ["Genitivobjekt", "Subjekt", "Prädikat", "Akkusativobjekt"], x: 0 , c: "Satzglieder und Fälle" },
-  { q: "Was ist das Prädikat in „Der Vogel singt laut“?", a: ["singt", "Der Vogel", "laut", "Vogel"], x: 0 , c: "Satzglieder und Fälle" },
-  { q: "Was ist das Subjekt in „Die Kinder spielen draußen“?", a: ["Die Kinder", "spielen", "draußen", "Kinder spielen"], x: 0 , c: "Satzglieder und Fälle" },
-  { q: "Welcher Fall steht bei „dem Mann“ in „Ich helfe dem Mann“?", a: ["Dativ", "Nominativ", "Akkusativ", "Genitiv"], x: 0 , c: "Satzglieder und Fälle" },
-  { q: "Welcher Fall steht bei „den Ball“ in „Sie wirft den Ball“?", a: ["Akkusativ", "Nominativ", "Dativ", "Genitiv"], x: 0 , c: "Satzglieder und Fälle" },
-  { q: "Welcher Fall steht bei „des Kindes“ in „Das Spielzeug des Kindes“?", a: ["Genitiv", "Dativ", "Nominativ", "Akkusativ"], x: 0 , c: "Satzglieder und Fälle" },
-  { q: "Welcher Fall steht bei „der Lehrer“ in „Der Lehrer erklärt die Aufgabe“?", a: ["Nominativ", "Akkusativ", "Dativ", "Genitiv"], x: 0 , c: "Satzglieder und Fälle" },
-  { q: "Was ist das Akkusativobjekt in „Mia liest ein Buch“?", a: ["ein Buch", "Mia", "liest", "Buch liest"], x: 0 , c: "Satzglieder und Fälle" },
-  { q: "Was ist das Dativobjekt in „Tom schenkt seiner Mutter Blumen“?", a: ["seiner Mutter", "Tom", "Blumen", "schenkt"], x: 0 , c: "Satzglieder und Fälle" },
-  { q: "Welche Frage passt zum Subjekt?", a: ["Wer oder was?", "Wem?", "Wen oder was?", "Wann?"], x: 0 , c: "Satzglieder und Fälle" },
-  { q: "Welche Frage passt zum Genitiv?", a: ["Wessen?", "Wem?", "Wen?", "Wo?"], x: 0 , c: "Satzglieder und Fälle" },
-  { q: "Welches Satzglied beschreibt häufig den Ort?", a: ["Lokaladverbiale", "Subjekt", "Prädikat", "Akkusativobjekt"], x: 0 , c: "Satzglieder und Fälle" },
-  { q: "Welches Satzglied beschreibt häufig die Zeit?", a: ["Temporaladverbiale", "Dativobjekt", "Subjekt", "Prädikat"], x: 0 , c: "Satzglieder und Fälle" },
-  { q: "Welches Satzglied beschreibt die Art und Weise?", a: ["Modaladverbiale", "Subjekt", "Genitivobjekt", "Artikel"], x: 0 , c: "Satzglieder und Fälle" },
-  { q: "Welcher Fall folgt typischerweise auf „mit“?", a: ["Dativ", "Akkusativ", "Nominativ", "Genitiv"], x: 0 , c: "Satzglieder und Fälle" },
-  { q: "Welcher Fall folgt typischerweise auf „durch“?", a: ["Akkusativ", "Dativ", "Nominativ", "Genitiv"], x: 0 , c: "Satzglieder und Fälle" },
-  { q: "Welcher Fall folgt typischerweise auf „wegen“?", a: ["Genitiv", "Nominativ", "Akkusativ", "Dativ"], x: 0 , c: "Satzglieder und Fälle" },
-
-
-  // =========================
-  // ZEICHENSETZUNG
-  // =========================
-  { q: "Welches Satzzeichen steht am Ende einer Frage?", a: ["Fragezeichen", "Punkt", "Komma", "Doppelpunkt"], x: 0 , c: "Zeichensetzung" },
-  { q: "Welches Satzzeichen beendet einen Aussagesatz?", a: ["Punkt", "Fragezeichen", "Ausrufezeichen", "Semikolon"], x: 0 , c: "Zeichensetzung" },
-  { q: "Welches Satzzeichen passt? „Pass auf___“", a: ["!", "?", ",", ";"], x: 0 , c: "Zeichensetzung" },
-  { q: "Wo steht das Komma? „Wenn es regnet bleiben wir drinnen.“", a: ["Nach „regnet“", "Nach „bleiben“", "Nach „wir“", "Es ist kein Komma nötig"], x: 0 , c: "Zeichensetzung" },
-  { q: "Welches Satzzeichen leitet oft eine wörtliche Rede ein?", a: ["Doppelpunkt", "Bindestrich", "Semikolon", "Schrägstrich"], x: 0 , c: "Zeichensetzung" },
-  { q: "Welche Zeichensetzung ist richtig?", a: ["Lena sagt: „Ich komme später.“", "Lena sagt, „Ich komme später.“", "Lena sagt; „Ich komme später.“", "Lena sagt. „Ich komme später“"], x: 0 , c: "Zeichensetzung" },
-  { q: "Wo muss ein Komma stehen? „Ich glaube dass du recht hast.“", a: ["Vor „dass“", "Nach „glaube“ und nach „dass“", "Nach „du“", "Es ist kein Komma nötig"], x: 0 , c: "Zeichensetzung" },
-  { q: "Welche Zeichensetzung ist richtig?", a: ["Ich kaufe Äpfel, Birnen und Bananen.", "Ich kaufe, Äpfel Birnen und Bananen.", "Ich kaufe Äpfel Birnen, und Bananen.", "Ich kaufe Äpfel; Birnen und Bananen."], x: 0 , c: "Zeichensetzung" },
-  { q: "Welches Satzzeichen trennt zwei Hauptsätze besonders deutlich?", a: ["Semikolon", "Apostroph", "Bindestrich", "Klammer"], x: 0 , c: "Zeichensetzung" },
-  { q: "Wo steht das Komma? „Obwohl er müde war lernte er weiter.“", a: ["Nach „war“", "Vor „obwohl“", "Nach „lernte“", "Es ist kein Komma nötig"], x: 0 , c: "Zeichensetzung" },
-  { q: "Welche Zeichensetzung ist korrekt?", a: ["Sie fragte: „Wie spät ist es?“", "Sie fragte, „Wie spät ist es?“", "Sie fragte; „Wie spät ist es?“", "Sie fragte. „Wie spät ist es?“"], x: 0 , c: "Zeichensetzung" },
-  { q: "Welches Satzzeichen steht zwischen Aufzählungspunkten?", a: ["Komma", "Punkt", "Fragezeichen", "Ausrufezeichen"], x: 0 , c: "Zeichensetzung" },
-  { q: "Wo steht das Komma? „Ich freue mich dich zu sehen.“", a: ["Vor „dich“", "Nach „ich“", "Nach „freue“", "Es ist kein Komma nötig"], x: 0 , c: "Zeichensetzung" },
-  { q: "Welche Zeichensetzung ist richtig?", a: ["Er rief laut: „Hilfe!“", "Er rief laut, „Hilfe!“", "Er rief laut; „Hilfe!“", "Er rief laut. „Hilfe“"], x: 0 , c: "Zeichensetzung" },
-  { q: "Wo steht das Komma? „Bevor wir losfahren müssen wir tanken.“", a: ["Nach „losfahren“", "Vor „bevor“", "Nach „müssen“", "Es ist kein Komma nötig"], x: 0 , c: "Zeichensetzung" },
-  { q: "Welche Zeichensetzung ist richtig?", a: ["Mein Bruder, der in Berlin wohnt, besucht uns.", "Mein Bruder der in Berlin wohnt besucht uns.", "Mein Bruder, der in Berlin wohnt besucht uns.", "Mein Bruder der, in Berlin wohnt, besucht uns."], x: 0 , c: "Zeichensetzung" },
-  { q: "Welches Zeichen kennzeichnet häufig eine wörtliche Rede?", a: ["Anführungszeichen", "Klammern", "Schrägstrich", "Apostroph"], x: 0 , c: "Zeichensetzung" },
-  { q: "Wo steht das Komma? „Sie blieb zu Hause weil sie krank war.“", a: ["Vor „weil“", "Nach „sie“", "Nach „krank“", "Es ist kein Komma nötig"], x: 0 , c: "Zeichensetzung" },
-  { q: "Welche Zeichensetzung ist korrekt?", a: ["Er packte ein: Bücher, Hefte und Stifte.", "Er packte ein, Bücher, Hefte und Stifte.", "Er packte ein; Bücher, Hefte und Stifte.", "Er packte ein. Bücher, Hefte und Stifte."], x: 0 , c: "Zeichensetzung" },
-  { q: "Welches Satzzeichen zeigt eine längere Pause oder einen Gedankenabbruch an?", a: ["Auslassungspunkte", "Doppelpunkt", "Komma", "Apostroph"], x: 0 , c: "Zeichensetzung" },
-
-  // =========================
-  // SATZBAU UND SATZARTEN
-  // =========================
-  { q: "Wie nennt man einen Satz mit nur einem Hauptsatz?", a: ["Einfacher Satz", "Satzgefüge", "Satzreihe", "Infinitivsatz"], x: 0 , c: "Satzbau und Satzarten" },
-  { q: "Wie nennt man die Verbindung mehrerer Hauptsätze?", a: ["Satzreihe", "Satzgefüge", "Nebensatz", "Wortgruppe"], x: 0 , c: "Satzbau und Satzarten" },
-  { q: "Wie nennt man die Verbindung aus Hauptsatz und Nebensatz?", a: ["Satzgefüge", "Satzreihe", "Ausrufesatz", "Wortgruppe"], x: 0 , c: "Satzbau und Satzarten" },
-  { q: "Wo steht das finite Verb im gewöhnlichen Aussagesatz?", a: ["An zweiter Satzgliedposition", "Immer am Satzende", "Immer am Satzanfang", "Vor dem Subjekt"], x: 0 , c: "Satzbau und Satzarten" },
-  { q: "Wo steht das finite Verb im eingeleiteten Nebensatz normalerweise?", a: ["Am Ende", "An erster Stelle", "An zweiter Stelle", "Direkt hinter dem Subjekt"], x: 0 , c: "Satzbau und Satzarten" },
-  { q: "Welche Satzart ist „Mach bitte die Tür zu!“?", a: ["Aufforderungssatz", "Fragesatz", "Aussagesatz", "Wunschsatz"], x: 0 , c: "Satzbau und Satzarten" },
-  { q: "Welche Satzart ist „Wann beginnt der Film?“?", a: ["Fragesatz", "Aussagesatz", "Aufforderungssatz", "Ausrufesatz"], x: 0 , c: "Satzbau und Satzarten" },
-  { q: "Welche Satzart ist „Heute scheint die Sonne.“?", a: ["Aussagesatz", "Fragesatz", "Aufforderungssatz", "Wunschsatz"], x: 0 , c: "Satzbau und Satzarten" },
-  { q: "Welches Wort leitet häufig einen Kausalsatz ein?", a: ["weil", "obwohl", "bevor", "damit"], x: 0 , c: "Satzbau und Satzarten" },
-  { q: "Welches Wort leitet häufig einen Temporalsatz ein?", a: ["während", "denn", "oder", "aber"], x: 0 , c: "Satzbau und Satzarten" },
-  { q: "Welches Wort leitet häufig einen Konditionalsatz ein?", a: ["wenn", "weil", "obwohl", "damit"], x: 0 , c: "Satzbau und Satzarten" },
-  { q: "Welches Wort leitet häufig einen Konzessivsatz ein?", a: ["obwohl", "weil", "damit", "sobald"], x: 0 , c: "Satzbau und Satzarten" },
-  { q: "Was ist ein Infinitiv?", a: ["Die Grundform eines Verbs", "Die Mehrzahl eines Nomens", "Ein Satzzeichen", "Eine Zeitform"], x: 0 , c: "Satzbau und Satzarten" },
-  { q: "Welche Form ist ein vollständiger Hauptsatz?", a: ["Mia spielt im Garten.", "Weil Mia im Garten spielt.", "Obwohl Mia im Garten spielt.", "Wenn Mia im Garten spielt."], x: 0 , c: "Satzbau und Satzarten" },
-  { q: "Welcher Satz ist ein Nebensatz?", a: ["..., weil ich müde bin.", "Ich bin müde.", "Heute bin ich müde.", "Müde bin ich."], x: 0 , c: "Satzbau und Satzarten" },
-  { q: "Was ist ein Fragesatz mit Fragewort?", a: ["W-Frage", "Entscheidungsfrage", "Aussagesatz", "Imperativ"], x: 0 , c: "Satzbau und Satzarten" },
-  { q: "Was ist ein Satzgefüge?", a: ["Hauptsatz mit mindestens einem Nebensatz", "Mehrere einzelne Wörter", "Eine Aufzählung", "Ein Satz ohne Verb"], x: 0 , c: "Satzbau und Satzarten" },
-  { q: "Was ist eine Satzreihe?", a: ["Verbindung mehrerer Hauptsätze", "Verbindung nur aus Nebensätzen", "Ein einzelnes Wort", "Ein Satz ohne Prädikat"], x: 0 , c: "Satzbau und Satzarten" },
-  { q: "Welche Konjunktion verbindet Gegensätze?", a: ["aber", "und", "oder", "denn"], x: 0 , c: "Satzbau und Satzarten" },
-  { q: "Welche Konjunktion drückt eine Begründung aus?", a: ["denn", "oder", "aber", "sondern"], x: 0 , c: "Satzbau und Satzarten" },
-
-  // =========================
-  // ADJEKTIVE UND STEIGERUNG
-  // =========================
-  { q: "Was ist die Grundform von „besser“?", a: ["gut", "viel", "hoch", "gern"], x: 0 , c: "Adjektive und Steigerung" },
-  { q: "Was ist der Komparativ von „schnell“?", a: ["schneller", "am schnellsten", "schnellst", "schnellere"], x: 0 , c: "Adjektive und Steigerung" },
-  { q: "Was ist der Superlativ von „klein“?", a: ["am kleinsten", "kleiner", "kleinst", "kleinlicher"], x: 0 , c: "Adjektive und Steigerung" },
-  { q: "Welche Steigerungsform ist „höher“?", a: ["Komparativ", "Positiv", "Superlativ", "Partizip"], x: 0 , c: "Adjektive und Steigerung" },
-  { q: "Welche Steigerungsform ist „am schönsten“?", a: ["Superlativ", "Positiv", "Komparativ", "Infinitiv"], x: 0 , c: "Adjektive und Steigerung" },
-  { q: "Was ist der Komparativ von „alt“?", a: ["älter", "alter", "am ältesten", "ältester"], x: 0 , c: "Adjektive und Steigerung" },
-  { q: "Was ist der Superlativ von „gut“?", a: ["am besten", "guter", "am gutesten", "besser"], x: 0 , c: "Adjektive und Steigerung" },
-  { q: "Was ist der Komparativ von „viel“?", a: ["mehr", "vieler", "am meisten", "meist"], x: 0 , c: "Adjektive und Steigerung" },
-  { q: "Was ist der Superlativ von „hoch“?", a: ["am höchsten", "höher", "am hochsten", "höchster"], x: 0 , c: "Adjektive und Steigerung" },
-  { q: "Was ist der Positiv von „wärmer“?", a: ["warm", "am wärmsten", "wärm", "wärmste"], x: 0 , c: "Adjektive und Steigerung" },
-  { q: "Welches Adjektiv beschreibt eine Farbe?", a: ["blau", "rennen", "Tisch", "gestern"], x: 0 , c: "Adjektive und Steigerung" },
-  { q: "Welches Adjektiv ist das Gegenteil von „mutig“?", a: ["ängstlich", "tapfer", "kühn", "entschlossen"], x: 0 , c: "Adjektive und Steigerung" },
-  { q: "Welches Adjektiv ist das Gegenteil von „breit“?", a: ["schmal", "lang", "hoch", "tief"], x: 0 , c: "Adjektive und Steigerung" },
-  { q: "Welches Adjektiv passt? „Ein ___ Tag“", a: ["sonniger", "Sonne", "sonnen", "sonnig"], x: 0 , c: "Adjektive und Steigerung" },
-  { q: "Welche Form ist richtig?", a: ["am wenigsten", "wenigersten", "am wenigster", "wenigsten am"], x: 0 , c: "Adjektive und Steigerung" },
-  { q: "Was ist der Komparativ von „nah“?", a: ["näher", "naher", "am nächsten", "nächster"], x: 0 , c: "Adjektive und Steigerung" },
-  { q: "Was ist der Superlativ von „gern“?", a: ["am liebsten", "gerner", "am gernsten", "lieber"], x: 0 , c: "Adjektive und Steigerung" },
-  { q: "Welche Form ist der Positiv?", a: ["stark", "stärker", "am stärksten", "stärkste"], x: 0 , c: "Adjektive und Steigerung" },
-  { q: "Was ist der Komparativ von „dunkel“?", a: ["dunkler", "dunkeler", "am dunkelsten", "dunkelste"], x: 0 , c: "Adjektive und Steigerung" },
-  { q: "Welches Wort ist ein Adjektiv?", a: ["vorsichtig", "Vorsicht", "vorsichtshalber", "aufpassen"], x: 0 , c: "Adjektive und Steigerung" },
-
-  // =========================
-  // WORTSCHATZ UND BEDEUTUNGEN
-  // =========================
-  { q: "Was bedeutet „präzise“?", a: ["Genau", "Ungefähr", "Laut", "Langsam"], x: 0 , c: "Wortschatz" },
-  { q: "Was bedeutet „skeptisch“?", a: ["Zweifelnd", "Begeistert", "Müde", "Hungrig"], x: 0 , c: "Wortschatz" },
-  { q: "Was bedeutet „gigantisch“?", a: ["Riesig", "Winzig", "Unwichtig", "Leise"], x: 0 , c: "Wortschatz" },
-  { q: "Was ist ein Synonym für „beginnen“?", a: ["anfangen", "beenden", "vergessen", "verlieren"], x: 0 , c: "Wortschatz" },
-  { q: "Was ist ein Synonym für „fröhlich“?", a: ["heiter", "traurig", "wütend", "müde"], x: 0 , c: "Wortschatz" },
-  { q: "Was ist ein Antonym für „hell“?", a: ["dunkel", "leuchtend", "klar", "strahlend"], x: 0 , c: "Wortschatz" },
-  { q: "Was ist ein Antonym für „friedlich“?", a: ["aggressiv", "ruhig", "sanft", "freundlich"], x: 0 , c: "Wortschatz" },
-  { q: "Was bedeutet „beharrlich“?", a: ["Ausdauernd", "Vergesslich", "Unaufmerksam", "Ungeduldig"], x: 0 , c: "Wortschatz" },
-  { q: "Was bedeutet „offensichtlich“?", a: ["Klar erkennbar", "Gut versteckt", "Unmöglich", "Unbekannt"], x: 0 , c: "Wortschatz" },
-  { q: "Was bedeutet „bescheiden“?", a: ["Nicht angeberisch", "Sehr verschwenderisch", "Überheblich", "Rücksichtslos"], x: 0 , c: "Wortschatz" },
-  { q: "Was bedeutet „verwirrt“?", a: ["Durcheinander", "Entspannt", "Sicher", "Begeistert"], x: 0 , c: "Wortschatz" },
-  { q: "Was ist ein Synonym für „mutig“?", a: ["tapfer", "feige", "ängstlich", "vorsichtig"], x: 0 , c: "Wortschatz" },
-  { q: "Was bedeutet „flüchtig“ im Sinne von „flüchtig lesen“?", a: ["Nur oberflächlich", "Sehr gründlich", "Besonders laut", "Sehr langsam"], x: 0 , c: "Wortschatz" },
-  { q: "Was ist ein Antonym für „erweitern“?", a: ["verkleinern", "vergrößern", "ergänzen", "ausbauen"], x: 0 , c: "Wortschatz" },
-  { q: "Was bedeutet „unverzüglich“?", a: ["Sofort", "Irgendwann", "Selten", "Vielleicht"], x: 0 , c: "Wortschatz" },
-  { q: "Was bedeutet „irrtümlich“?", a: ["Aus Versehen", "Mit Absicht", "Besonders schnell", "Sehr deutlich"], x: 0 , c: "Wortschatz" },
-  { q: "Was ist ein Synonym für „Antwort“?", a: ["Erwiderung", "Frage", "Vermutung", "Aufgabe"], x: 0 , c: "Wortschatz" },
-  { q: "Was bedeutet „skeptisch sein“?", a: ["Etwas kritisch hinterfragen", "Etwas sofort glauben", "Etwas vergessen", "Etwas feiern"], x: 0 , c: "Wortschatz" },
-  { q: "Was bedeutet „maßlos“?", a: ["Ohne Begrenzung", "Sehr ordentlich", "Besonders sparsam", "Vorsichtig"], x: 0 , c: "Wortschatz" },
-  { q: "Was ist ein Antonym für „künstlich“?", a: ["natürlich", "unecht", "gemacht", "nachgebildet"], x: 0 , c: "Wortschatz" },
-
-
-  // =========================
-  // REDEWENDUNGEN UND SPRICHWÖRTER
-  // =========================
-  { q: "Was bedeutet „Tom drückt ein Auge zu“?", a: ["Er sieht über einen Fehler hinweg.", "Er schläft sofort ein.", "Er ist sehr müde.", "Er ist überrascht."], x: 0 , c: "Redewendungen" },
-  { q: "Was bedeutet „jemandem die Daumen drücken“?", a: ["Jemandem Glück wünschen", "Jemanden ärgern", "Jemanden festhalten", "Jemanden warnen"], x: 0 , c: "Redewendungen" },
-  { q: "Was bedeutet „ins kalte Wasser springen“?", a: ["Etwas Neues ohne lange Vorbereitung beginnen", "Im Winter schwimmen gehen", "Eine Pause machen", "Einen Fehler vertuschen"], x: 0 , c: "Redewendungen" },
-  { q: "Was bedeutet „zwei Fliegen mit einer Klappe schlagen“?", a: ["Zwei Ziele gleichzeitig erreichen", "Zwei Fehler machen", "Zwei Menschen streiten lassen", "Zwei Dinge verlieren"], x: 0 , c: "Redewendungen" },
-  { q: "Was bedeutet „den Faden verlieren“?", a: ["Den Gedankengang vergessen", "Etwas reparieren", "Sich verlaufen", "Eine Geschichte erfinden"], x: 0 , c: "Redewendungen" },
-  { q: "Was bedeutet „jemandem einen Bären aufbinden“?", a: ["Jemandem etwas Unwahres erzählen", "Jemandem helfen", "Jemanden beschützen", "Jemanden beschenken"], x: 0 , c: "Redewendungen" },
-  { q: "Was bedeutet „auf dem Holzweg sein“?", a: ["Sich irren", "Besonders fleißig sein", "Den richtigen Weg finden", "Sich ausruhen"], x: 0 , c: "Redewendungen" },
-  { q: "Was bedeutet „die Katze aus dem Sack lassen“?", a: ["Ein Geheimnis verraten", "Ein Tier freilassen", "Sich verstecken", "Eine Überraschung vergessen"], x: 0 , c: "Redewendungen" },
-  { q: "Was bedeutet „Nägel mit Köpfen machen“?", a: ["Etwas entschlossen und konkret erledigen", "Eine Baustelle verlassen", "Etwas aufschieben", "Sich über Kleinigkeiten streiten"], x: 0 , c: "Redewendungen" },
-  { q: "Was bedeutet „jemandem auf der Nase herumtanzen“?", a: ["Jemanden ausnutzen oder respektlos behandeln", "Jemanden zum Tanzen auffordern", "Jemanden überraschen", "Jemandem ausweichen"], x: 0 , c: "Redewendungen" },
-  { q: "Was bedeutet „etwas an die große Glocke hängen“?", a: ["Etwas überall erzählen", "Etwas geheim halten", "Etwas reparieren", "Etwas vergessen"], x: 0 , c: "Redewendungen" },
-  { q: "Was bedeutet „einen Korb bekommen“?", a: ["Eine Ablehnung erhalten", "Ein Geschenk bekommen", "Einen Einkauf erledigen", "Eine Aufgabe gewinnen"], x: 0 , c: "Redewendungen" },
-  { q: "Was bedeutet „den Kopf in den Sand stecken“?", a: ["Ein Problem nicht wahrhaben wollen", "Sehr aufmerksam sein", "Eine Lösung finden", "Sich entschuldigen"], x: 0 , c: "Redewendungen" },
-  { q: "Was bedeutet „jemandem fällt ein Stein vom Herzen“?", a: ["Jemand ist erleichtert", "Jemand ist enttäuscht", "Jemand hat Schmerzen", "Jemand ist wütend"], x: 0 , c: "Redewendungen" },
-  { q: "Was bedeutet „mit einem blauen Auge davonkommen“?", a: ["Glück haben und nur wenig Schaden erleiden", "Einen Streit gewinnen", "Sich stark verletzen", "Etwas Blaues finden"], x: 0 , c: "Redewendungen" },
-  { q: "Was bedeutet „aus einer Mücke einen Elefanten machen“?", a: ["Etwas stark übertreiben", "Ein Problem lösen", "Eine Geschichte erzählen", "Etwas unterschätzen"], x: 0 , c: "Redewendungen" },
-  { q: "Was bedeutet „jemandem den Rücken stärken“?", a: ["Jemanden unterstützen", "Jemanden kritisieren", "Jemanden verlassen", "Jemanden erschrecken"], x: 0 , c: "Redewendungen" },
-  { q: "Was bedeutet „auf Wolke sieben schweben“?", a: ["Sehr glücklich verliebt sein", "Sehr müde sein", "Sich Sorgen machen", "Besonders wütend sein"], x: 0 , c: "Redewendungen" },
-  { q: "Was bedeutet „etwas auf die lange Bank schieben“?", a: ["Etwas aufschieben", "Etwas sofort erledigen", "Etwas verschenken", "Etwas verstecken"], x: 0 , c: "Redewendungen" },
-  { q: "Was bedeutet „jemandem die Leviten lesen“?", a: ["Jemanden deutlich zurechtweisen", "Jemandem etwas vorlesen", "Jemanden loben", "Jemandem eine Frage stellen"], x: 0 , c: "Redewendungen" },
-
-  // =========================
-  // LITERATUR UND SPRACHE
-  // =========================
-  { q: "Wie nennt man eine erfundene Erzählung mit Zauberei und Fantasiewesen?", a: ["Fantasygeschichte", "Sachbericht", "Gebrauchsanweisung", "Nachricht"], x: 0 , c: "Literatur und Sprache" },
-  { q: "Wie nennt man die Hauptfigur einer Geschichte?", a: ["Protagonist", "Erzähler", "Autor", "Verleger"], x: 0 , c: "Literatur und Sprache" },
-  { q: "Wie nennt man den Gegenspieler der Hauptfigur?", a: ["Antagonist", "Protagonist", "Lyriker", "Herausgeber"], x: 0 , c: "Literatur und Sprache" },
-  { q: "Wie nennt man eine kurze Erzählung mit einer überraschenden Wendung?", a: ["Kurzgeschichte", "Romanreihe", "Lexikon", "Biografie"], x: 0 , c: "Literatur und Sprache" },
-  { q: "Was ist ein Märchen?", a: ["Eine Erzählung mit fantastischen Elementen", "Ein wissenschaftlicher Bericht", "Eine Zeitungsmeldung", "Eine Bedienungsanleitung"], x: 0 , c: "Literatur und Sprache" },
-  { q: "Wie nennt man die Person, die ein Buch schreibt?", a: ["Autor", "Leser", "Verleger", "Illustrator"], x: 0 , c: "Literatur und Sprache" },
-  { q: "Was ist ein Gedicht?", a: ["Ein literarischer Text in Versen", "Ein Zeitungsartikel", "Ein Sachlexikon", "Eine Einkaufsliste"], x: 0 , c: "Literatur und Sprache" },
-  { q: "Wie nennt man eine Zeile in einem Gedicht?", a: ["Vers", "Kapitel", "Absatz", "Strophe"], x: 0 , c: "Literatur und Sprache" },
-  { q: "Wie nennt man mehrere zusammengehörige Verse?", a: ["Strophe", "Kapitel", "Satzreihe", "Refrain"], x: 0 , c: "Literatur und Sprache" },
-  { q: "Was ist ein Reim?", a: ["Ähnlicher Klang am Ende von Wörtern", "Ein besonders langer Satz", "Eine Überschrift", "Eine Erzählperspektive"], x: 0 , c: "Literatur und Sprache" },
-  { q: "Was ist eine Metapher?", a: ["Ein sprachliches Bild", "Ein Rechtschreibfehler", "Ein Satzzeichen", "Eine Zeitform"], x: 0 , c: "Literatur und Sprache" },
-  { q: "Was ist eine Personifikation?", a: ["Vermenschlichung von Dingen oder Tieren", "Eine Übertreibung", "Ein Wortspiel mit Reimen", "Eine sachliche Beschreibung"], x: 0 , c: "Literatur und Sprache" },
-  { q: "Was ist eine Übertreibung als Stilmittel?", a: ["Hyperbel", "Metapher", "Vergleich", "Alliteration"], x: 0 , c: "Literatur und Sprache" },
-  { q: "Was ist eine Alliteration?", a: ["Mehrere Wörter beginnen mit demselben Laut", "Zwei Wörter reimen sich", "Ein Satz endet mit einer Frage", "Ein Wort wird wiederholt"], x: 0 , c: "Literatur und Sprache" },
-  { q: "Was ist ein Vergleich?", a: ["Eine Verbindung mit einem Vergleichswort wie „wie“", "Eine wörtliche Rede", "Ein Gegensatz", "Eine Aufzählung"], x: 0 , c: "Literatur und Sprache" },
-  { q: "Wie nennt man die Sichtweise, aus der eine Geschichte erzählt wird?", a: ["Erzählperspektive", "Handlungsort", "Spannungsbogen", "Reimform"], x: 0 , c: "Literatur und Sprache" },
-  { q: "Was ist eine Ich-Erzählung?", a: ["Der Erzähler berichtet in der Ich-Form", "Die Geschichte hat keinen Erzähler", "Die Geschichte wird nur als Dialog erzählt", "Der Autor spricht die Leser direkt an"], x: 0 , c: "Literatur und Sprache" },
-  { q: "Was ist eine Fabel?", a: ["Eine kurze Erzählung, in der Tiere oft menschliche Eigenschaften haben", "Ein wissenschaftliches Buch", "Ein Reisebericht", "Ein historischer Zeitungsartikel"], x: 0 , c: "Literatur und Sprache" },
-  { q: "Was ist die Moral einer Fabel?", a: ["Die Lehre oder Erkenntnis der Geschichte", "Der Name der Hauptfigur", "Der Ort der Handlung", "Die Überschrift"], x: 0 , c: "Literatur und Sprache" },
-  { q: "Was ist ein Drama?", a: ["Ein für die Aufführung bestimmter literarischer Text", "Ein Wörterbuch", "Ein Gedicht ohne Verse", "Ein Sachbericht"], x: 0 , c: "Literatur und Sprache" },
-
-  // =========================
-  // WORTBILDUNG UND SPRACHWISSEN
-  // =========================
-  { q: "Wie nennt man ein Wort, das aus zwei Wörtern zusammengesetzt ist?", a: ["Zusammensetzung", "Abkürzung", "Fremdwort", "Gegensatz"], x: 0 , c: "Wortbildung" },
-  { q: "Welches Wort ist ein zusammengesetztes Nomen?", a: ["Schulhof", "laufen", "freundlich", "gestern"], x: 0 , c: "Wortbildung" },
-  { q: "Aus welchen Wörtern besteht „Haustür“?", a: ["Haus und Tür", "Haut und Uhr", "Haus und Uhr", "Hase und Tür"], x: 0 , c: "Wortbildung" },
-  { q: "Wie nennt man den Wortteil am Anfang eines Wortes?", a: ["Vorsilbe", "Nachsilbe", "Wortstamm", "Endung"], x: 0 , c: "Wortbildung" },
-  { q: "Wie nennt man den Wortteil am Ende eines Wortes?", a: ["Nachsilbe", "Vorsilbe", "Wortstamm", "Artikel"], x: 0 , c: "Wortbildung" },
-  { q: "Welche Vorsilbe macht aus „glücklich“ das Gegenteil?", a: ["un-", "be-", "ver-", "ent-"], x: 0 , c: "Wortbildung" },
-  { q: "Welches Wort gehört zur Wortfamilie von „fahren“?", a: ["Fahrer", "Farbe", "Farn", "Faser"], x: 0 , c: "Wortbildung" },
-  { q: "Welches Wort ist ein Fremdwort?", a: ["Computer", "Baum", "Wiese", "Fenster"], x: 0 , c: "Wortbildung" },
-  { q: "Was ist ein Lehnwort?", a: ["Ein aus einer anderen Sprache übernommenes Wort", "Ein Wort ohne Bedeutung", "Ein falsch geschriebenes Wort", "Ein erfundenes Satzzeichen"], x: 0 , c: "Wortbildung" },
-  { q: "Was ist ein Homonym?", a: ["Ein Wort mit mehreren Bedeutungen", "Ein Wort mit gegenteiliger Bedeutung", "Ein Wort ohne Vokale", "Ein Wort aus zwei Sprachen"], x: 0 , c: "Wortbildung" },
-  { q: "Was ist ein Synonym?", a: ["Ein bedeutungsähnliches Wort", "Ein Wort mit gegenteiliger Bedeutung", "Ein Satzzeichen", "Eine Wortendung"], x: 0 , c: "Wortbildung" },
-  { q: "Was ist ein Antonym?", a: ["Ein Wort mit gegenteiliger Bedeutung", "Ein bedeutungsähnliches Wort", "Ein zusammengesetztes Wort", "Ein Fremdwort"], x: 0 , c: "Wortbildung" },
-  { q: "Welches Wort ist ein zusammengesetztes Verb?", a: ["aufstehen", "Tisch", "freundlich", "gestern"], x: 0 , c: "Wortbildung" },
-  { q: "Was ist die Mehrzahl von „Museum“?", a: ["Museen", "Museums", "Museume", "Musea"], x: 0 , c: "Wortbildung" },
-  { q: "Was ist die Mehrzahl von „Atlas“?", a: ["Atlanten", "Atlasse", "Atlasa", "Atlasen"], x: 0 , c: "Wortbildung" },
-  { q: "Was ist die Einzahl von „Kriterien“?", a: ["Kriterium", "Kriterie", "Kriter", "Kritere"], x: 0 , c: "Wortbildung" },
-  { q: "Was ist die Mehrzahl von „Lexikon“?", a: ["Lexika", "Lexikonsen", "Lexikone", "Lexikonen"], x: 0 , c: "Wortbildung" },
-  { q: "Welches Wort ist eine Abkürzung?", a: ["z. B.", "Haus", "laufen", "grün"], x: 0 , c: "Wortbildung" },
-  { q: "Wofür steht die Abkürzung „bzw.“?", a: ["beziehungsweise", "besonders wichtig", "bis zur Wahl", "beinahe zu wenig"], x: 0 , c: "Wortbildung" },
-  { q: "Wofür steht die Abkürzung „usw.“?", a: ["und so weiter", "unser schöner Wald", "unter seinem Wert", "und später vielleicht"], x: 0 , c: "Wortbildung" },
-
-  // =========================
-  // GEMISCHTE GRAMMATIK UND SPRACHWISSEN
-  // =========================
-  { q: "Welches Nomen ist feminin?", a: ["die Sonne", "der Mond", "das Meer", "der Himmel"], x: 0 , c: "Gemischte Grammatik" },
-  { q: "Welches Nomen ist maskulin?", a: ["der Stuhl", "die Lampe", "das Fenster", "die Tür"], x: 0 , c: "Gemischte Grammatik" },
-  { q: "Welches Nomen ist neutrum?", a: ["das Mädchen", "der Junge", "die Frau", "der Mann"], x: 0 , c: "Gemischte Grammatik" },
-  { q: "Welche Mehrzahl ist richtig?", a: ["die Bücher", "die Buchs", "die Buche", "die Bucher"], x: 0 , c: "Gemischte Grammatik" },
-  { q: "Welche Form ist richtig?", a: ["wegen des Regens", "wegen dem Regen", "wegen den Regen", "wegen der Regen"], x: 0 , c: "Gemischte Grammatik" },
-  { q: "Welche Form ist richtig?", a: ["mit dem Fahrrad", "mit den Fahrrad", "mit das Fahrrad", "mit der Fahrrad"], x: 0 , c: "Gemischte Grammatik" },
-  { q: "Welche Form ist richtig?", a: ["für den Lehrer", "für dem Lehrer", "für des Lehrer", "für der Lehrer"], x: 0 , c: "Gemischte Grammatik" },
-  { q: "Welche Form ist richtig?", a: ["ohne einen Stift", "ohne einem Stift", "ohne eines Stifts", "ohne ein Stift"], x: 0 , c: "Gemischte Grammatik" },
-  { q: "Welches Wort ist ein Personalpronomen?", a: ["du", "dieser", "welcher", "mein"], x: 0 , c: "Gemischte Grammatik" },
-  { q: "Welches Wort ist ein Possessivpronomen?", a: ["mein", "wer", "ich", "dieser"], x: 0 , c: "Gemischte Grammatik" },
-  { q: "Welches Wort ist ein Reflexivpronomen?", a: ["mich", "dieser", "welcher", "niemand"], x: 0 , c: "Gemischte Grammatik" },
-  { q: "Welches Wort ist ein Relativpronomen?", a: ["der", "und", "aber", "weil"], x: 0 , c: "Gemischte Grammatik" },
-  { q: "Welches Wort ist ein Fragepronomen?", a: ["wer", "mein", "dieser", "sie"], x: 0 , c: "Gemischte Grammatik" },
-  { q: "Welche Form ist der Imperativ von „gehen“ an eine Person?", a: ["Geh!", "Geht!", "Ging!", "Gegangen!"], x: 0 , c: "Gemischte Grammatik" },
-  { q: "Welche Form ist der Imperativ von „lesen“ an eine Person?", a: ["Lies!", "Lest!", "Las!", "Gelesen!"], x: 0 , c: "Gemischte Grammatik" },
-  { q: "Welche Form ist der Konjunktiv II von „haben“ in der 1. Person Singular?", a: ["ich hätte", "ich habe", "ich hatte", "ich gehabt"], x: 0 , c: "Gemischte Grammatik" },
-  { q: "Welche Form ist der Konjunktiv II von „sein“ in der 1. Person Singular?", a: ["ich wäre", "ich bin", "ich war", "ich gewesen"], x: 0 , c: "Gemischte Grammatik" },
-  { q: "Welche Form drückt eine Möglichkeit oder einen Wunsch aus?", a: ["Konjunktiv II", "Imperativ", "Infinitiv", "Partizip II"], x: 0 , c: "Gemischte Grammatik" },
-  { q: "Was ist ein Passivsatz?", a: ["Die Handlung oder das Geschehen steht im Mittelpunkt", "Das Subjekt handelt immer selbst", "Der Satz hat kein Verb", "Der Satz besteht nur aus einem Nomen"], x: 0 , c: "Gemischte Grammatik" },
-  { q: "Welcher Satz steht im Passiv?", a: ["Der Brief wird geschrieben.", "Mia schreibt einen Brief.", "Mia schrieb einen Brief.", "Mia wird schreiben."], x: 0 , c: "Gemischte Grammatik" }
+    const questions = [
+    { q: "Welches Wort ist richtig geschrieben?", a: ["Haus", "Hauss", "Hauhs", "Hauß"], x: 0, c: "Rechtschreibung", d: "Leicht" },
+    { q: "Welche Schreibweise ist richtig?", a: ["Schuhle", "Schuule", "Schulle", "Schule"], x: 3, c: "Rechtschreibung", d: "Leicht" },
+    { q: "Welches Wort ist richtig geschrieben?", a: ["Freundt", "Freund", "Froind", "Freunt"], x: 1, c: "Rechtschreibung", d: "Leicht" },
+    { q: "Welche Schreibweise stimmt?", a: ["Mutterr", "Muter", "Muta", "Mutter"], x: 3, c: "Rechtschreibung", d: "Leicht" },
+    { q: "Wie schreibt man das Wort richtig?", a: ["Fensterr", "Fennster", "Fensta", "Fenster"], x: 3, c: "Rechtschreibung", d: "Leicht" },
+    { q: "Welches Wort ist richtig geschrieben?", a: ["spielenn", "spilen", "spielen", "schpielen"], x: 2, c: "Rechtschreibung", d: "Leicht" },
+    { q: "Welche Schreibweise ist korrekt?", a: ["Wasser", "Wassser", "Waser", "Wassa"], x: 0, c: "Rechtschreibung", d: "Leicht" },
+    { q: "Wie schreibt man es richtig?", a: ["Bluhme", "Blume", "Bluume", "Blumme"], x: 1, c: "Rechtschreibung", d: "Leicht" },
+    { q: "Welches Wort ist richtig geschrieben?", a: ["heute", "heutee", "heuteh", "häute"], x: 0, c: "Rechtschreibung", d: "Leicht" },
+    { q: "Welche Schreibweise stimmt?", a: ["Afpel", "Appfel", "Apfel", "Apffel"], x: 2, c: "Rechtschreibung", d: "Leicht" },
+    { q: "Wie schreibt man es richtig?", a: ["nämlich", "nemlich", "nehm lich", "nähmlich"], x: 0, c: "Rechtschreibung", d: "Mittel" },
+    { q: "Welche Schreibweise ist korrekt?", a: ["Rhytmus", "Rhythmus", "Rüthmus", "Rythmus"], x: 1, c: "Rechtschreibung", d: "Mittel" },
+    { q: "Wie schreibt man das Wort richtig?", a: ["plötzlich", "plötslich", "plözlich", "plötzlichh"], x: 0, c: "Rechtschreibung", d: "Mittel" },
+    { q: "Welche Schreibweise stimmt?", a: ["eigentlich", "eikentlich", "eigent lich", "eigendlich"], x: 0, c: "Rechtschreibung", d: "Mittel" },
+    { q: "Wie schreibt man es richtig?", a: ["widerer warten", "wiedererwarten", "wider Erwarten", "wieder Erwarten"], x: 2, c: "Rechtschreibung", d: "Mittel" },
+    { q: "Welche Schreibweise ist korrekt?", a: ["dasselbe", "das-selbe", "das selbe", "daßelbe"], x: 0, c: "Rechtschreibung", d: "Mittel" },
+    { q: "Wie schreibt man das Wort richtig?", a: ["Abenteuer", "Abendteur", "Abendteuer", "Abenteur"], x: 0, c: "Rechtschreibung", d: "Mittel" },
+    { q: "Welche Schreibweise stimmt?", a: ["Bibliothek", "Bübliothek", "Bibilothek", "Bibliotek"], x: 0, c: "Rechtschreibung", d: "Mittel" },
+    { q: "Wie schreibt man es richtig?", a: ["Enttäuschung", "Entteuschung", "Enttäuschunng", "Endtäuschung"], x: 0, c: "Rechtschreibung", d: "Mittel" },
+    { q: "Welche Schreibweise ist korrekt?", a: ["Kattastrophe", "Katastrohpe", "Katastrofe", "Katastrophe"], x: 3, c: "Rechtschreibung", d: "Mittel" },
+    { q: "Wie schreibt man das Wort richtig?", a: ["nervenaufreihbend", "nervenaufreibend", "nervenaufreibent", "nerven aufreibent"], x: 1, c: "Rechtschreibung", d: "Schwer" },
+    { q: "Welche Schreibweise stimmt?", a: ["Portmoneeie", "Portemonnaie", "Portemonaie", "Portmonnaiee"], x: 1, c: "Rechtschreibung", d: "Schwer" },
+    { q: "Wie schreibt man es richtig?", a: ["Schifffart", "Schiffahrt", "Schifffahrtt", "Schifffahrt"], x: 3, c: "Rechtschreibung", d: "Schwer" },
+    { q: "Welche Schreibweise ist korrekt?", a: ["Imbbiss", "Imbiss", "Imbiß", "Imbis"], x: 1, c: "Rechtschreibung", d: "Schwer" },
+    { q: "Wie schreibt man das Wort richtig?", a: ["Akzeptanzz", "Akzeptanz", "Akzeptantz", "Akzeptans"], x: 1, c: "Rechtschreibung", d: "Schwer" },
+    { q: "Welche Schreibweise stimmt?", a: ["Konkurrenz", "Konkurränz", "Konkurentz", "Konkurenz"], x: 0, c: "Rechtschreibung", d: "Schwer" },
+    { q: "Wie schreibt man es richtig?", a: ["Addresse", "Addrese", "Adresse", "Adrese"], x: 2, c: "Rechtschreibung", d: "Schwer" },
+    { q: "Welche Schreibweise ist korrekt?", a: ["Garage", "Garasche", "Garagge", "Garrage"], x: 0, c: "Rechtschreibung", d: "Schwer" },
+    { q: "Wie schreibt man das Wort richtig?", a: ["Fantasiee", "Fantasie", "Phantasiie", "Fantasieh"], x: 1, c: "Rechtschreibung", d: "Schwer" },
+    { q: "Welche Schreibweise stimmt?", a: ["Medizinn", "Medizin", "Medizien", "Medezin"], x: 1, c: "Rechtschreibung", d: "Schwer" },
+    { q: "Welcher Satz ist richtig geschrieben?", a: ["Ich bin müde.", "ich bin müde.", "Ich Bin müde.", "Ich bin Müde."], x: 0, c: "Groß- und Kleinschreibung", d: "Leicht" },
+    { q: "Welches Wort wird großgeschrieben?", a: ["laufen", "Hund", "schön", "heute"], x: 1, c: "Groß- und Kleinschreibung", d: "Leicht" },
+    { q: "Was ist richtig?", a: ["am Montag habe ich frei.", "Am montag habe ich frei.", "Am Montag Habe ich frei.", "Am Montag habe ich frei."], x: 3, c: "Groß- und Kleinschreibung", d: "Leicht" },
+    { q: "Welcher Satz ist richtig?", a: ["Wir wohnen in berlin.", "Wir Wohnen in Berlin.", "Wir wohnen in Berlin.", "wir wohnen in Berlin."], x: 2, c: "Groß- und Kleinschreibung", d: "Leicht" },
+    { q: "Welches Wort ist ein Nomen und wird großgeschrieben?", a: ["rennen", "blau", "schnell", "Katze"], x: 3, c: "Groß- und Kleinschreibung", d: "Leicht" },
+    { q: "Was ist richtig?", a: ["Guten morgen!", "Guten Morgen!", "guten Morgen!", "Guten Morgen"], x: 1, c: "Groß- und Kleinschreibung", d: "Leicht" },
+    { q: "Welcher Satz ist korrekt?", a: ["Meine schwester liest ein Buch.", "Meine Schwester liest ein buch.", "meine Schwester liest ein Buch.", "Meine Schwester liest ein Buch."], x: 3, c: "Groß- und Kleinschreibung", d: "Leicht" },
+    { q: "Welches Wort schreibt man hier groß: „Das ___ ist kalt.“?", a: ["Wasser", "kalt", "wasser", "ist"], x: 0, c: "Groß- und Kleinschreibung", d: "Leicht" },
+    { q: "Welche Anrede ist richtig geschrieben?", a: ["Liebe Anna,", "Liebe anna,", "liebe anna,", "liebe Anna,"], x: 0, c: "Groß- und Kleinschreibung", d: "Leicht" },
+    { q: "Welcher Satz ist richtig?", a: ["Heute Ist Dienstag.", "Heute ist Dienstag.", "Heute ist dienstag.", "heute ist Dienstag."], x: 1, c: "Groß- und Kleinschreibung", d: "Leicht" },
+    { q: "Was ist richtig?", a: ["ich gehe heute schwimmen.", "Ich gehe heute Schwimmen.", "Ich gehe Heute schwimmen.", "Ich gehe heute schwimmen."], x: 3, c: "Groß- und Kleinschreibung", d: "Mittel" },
+    { q: "Welche Schreibweise ist korrekt?", a: ["im Allgemainen", "im allgemeinen", "im Allgemeinen", "Im allgemeinen"], x: 2, c: "Groß- und Kleinschreibung", d: "Mittel" },
+    { q: "Was ist richtig?", a: ["Sie liest gern", "Sie Liest gern.", "Sie liest Gern.", "Sie liest gern."], x: 3, c: "Groß- und Kleinschreibung", d: "Mittel" },
+    { q: "Welche Schreibweise stimmt?", a: ["am besten", "am Besten", "Am besten", "am bestten"], x: 0, c: "Groß- und Kleinschreibung", d: "Mittel" },
+    { q: "Was ist richtig?", a: ["Wir wünschen dir alles gute.", "Wir wünschen dir Alles Gute.", "Wir wünschen Dir alles gute.", "Wir wünschen dir alles Gute."], x: 3, c: "Groß- und Kleinschreibung", d: "Mittel" },
+    { q: "Welche Schreibweise ist korrekt?", a: ["etwas Schönes", "etwas schönes", "etwas Schöness", "Etwas schönes"], x: 0, c: "Groß- und Kleinschreibung", d: "Mittel" },
+    { q: "Was ist richtig?", a: ["Sie Hat Angst.", "Sie hat angst.", "Sie hat Angst.", "sie hat Angst."], x: 2, c: "Groß- und Kleinschreibung", d: "Mittel" },
+    { q: "Welche Schreibweise stimmt?", a: ["heute morgen", "Heute morgen", "heute Morgenn", "heute Morgen"], x: 3, c: "Groß- und Kleinschreibung", d: "Mittel" },
+    { q: "Was ist richtig?", a: ["Wir lernen deutsch.", "wir lernen Deutsch.", "Wir lernen Deutsch.", "Wir Lernen Deutsch."], x: 2, c: "Groß- und Kleinschreibung", d: "Mittel" },
+    { q: "Welche Schreibweise ist korrekt?", a: ["im Dunkeln", "im Dunklen", "Im dunkeln", "im dunkeln"], x: 0, c: "Groß- und Kleinschreibung", d: "Mittel" },
+    { q: "Was ist richtig?", a: ["Das lesen macht Spaß.", "Das Lesen macht spaß.", "das Lesen macht Spaß.", "Das Lesen macht Spaß."], x: 3, c: "Groß- und Kleinschreibung", d: "Schwer" },
+    { q: "Welcher Satz ist richtig geschrieben?", a: ["Wir gehen morgen ins kino.", "Wir gehen morgen ins Kino.", "Wir gehen Morgen ins Kino.", "Wir Gehen morgen ins Kino."], x: 1, c: "Groß- und Kleinschreibung", d: "Schwer" },
+    { q: "Was ist richtig?", a: ["sie spricht englisch.", "Sie spricht Englisch.", "Sie spricht englisch.", "Sie Spricht Englisch."], x: 1, c: "Groß- und Kleinschreibung", d: "Schwer" },
+    { q: "Welche Schreibweise ist korrekt?", a: ["im voraus", "im Vorraus", "Im voraus", "im Voraus"], x: 3, c: "Groß- und Kleinschreibung", d: "Schwer" },
+    { q: "Was ist richtig?", a: ["Ich habe nichts Neues Gehört.", "Ich habe nichts Neues gehört.", "Ich habe Nichts Neues gehört.", "Ich habe nichts neues gehört."], x: 1, c: "Groß- und Kleinschreibung", d: "Schwer" },
+    { q: "Welche Schreibweise stimmt?", a: ["des Öfteren", "des Öftern", "des öfteren", "Des öfteren"], x: 0, c: "Groß- und Kleinschreibung", d: "Schwer" },
+    { q: "Was ist richtig?", a: ["Das ist Das Beste.", "das ist das Beste.", "Das ist das beste.", "Das ist das Beste."], x: 3, c: "Groß- und Kleinschreibung", d: "Schwer" },
+    { q: "Welche Schreibweise ist im Satz richtig? „Wir ___ morgen zur Schule.“", a: ["Fahren Rad", "fahren Rad", "fahren rad", "fahren Räder"], x: 1, c: "Groß- und Kleinschreibung", d: "Schwer" },
+    { q: "Was ist richtig?", a: ["Wir gehen Einkaufen.", "Wir gehen EinKaufen.", "Wir gehen Ein kaufen.", "Wir gehen einkaufen."], x: 3, c: "Groß- und Kleinschreibung", d: "Schwer" },
+    { q: "Welche Schreibweise stimmt?", a: ["Schwarzes Brett", "Schwarzes brett", "schwarzes Brett", "Schwarzes Bret"], x: 0, c: "Groß- und Kleinschreibung", d: "Schwer" },
+    { q: "Welche Wortart bezeichnet Menschen, Tiere, Dinge oder Gefühle?", a: ["Verb", "Nomen", "Präposition", "Adjektiv"], x: 1, c: "Wortarten", d: "Leicht" },
+    { q: "Welches Wort ist ein Verb?", a: ["Teller", "unter", "essen", "grün"], x: 2, c: "Wortarten", d: "Leicht" },
+    { q: "Welches Wort beschreibt eine Eigenschaft?", a: ["schön", "und", "Tisch", "laufen"], x: 0, c: "Wortarten", d: "Leicht" },
+    { q: "Welches Wort ist ein Nomen?", a: ["aber", "Schule", "laut", "lernen"], x: 1, c: "Wortarten", d: "Leicht" },
+    { q: "Welches Wort ist ein Personalpronomen?", a: ["Haus", "ich", "weil", "schnell"], x: 1, c: "Wortarten", d: "Leicht" },
+    { q: "Welches Wort ist ein Artikel?", a: ["die", "dort", "singen", "groß"], x: 0, c: "Wortarten", d: "Leicht" },
+    { q: "Welches Wort ist eine Präposition?", a: ["blau", "Kind", "gehen", "auf"], x: 3, c: "Wortarten", d: "Leicht" },
+    { q: "Welche Wortart ist „morgen“ im Satz „Morgen komme ich“?", a: ["Adverb", "Artikel", "Verb", "Nomen"], x: 0, c: "Wortarten", d: "Leicht" },
+    { q: "Welches Wort verbindet zwei Wörter oder Sätze?", a: ["klein", "laufen", "Baum", "und"], x: 3, c: "Wortarten", d: "Leicht" },
+    { q: "Welches Wort ist ein Adjektiv?", a: ["neben", "Brot", "kalt", "trinken"], x: 2, c: "Wortarten", d: "Leicht" },
+    { q: "Welche Wortart ist das Wort „Hund“?", a: ["Präposition", "Verb", "Nomen", "Adjektiv"], x: 2, c: "Wortarten", d: "Mittel" },
+    { q: "Welche Wortart ist „laufen“?", a: ["Nomen", "Artikel", "Verb", "Adjektiv"], x: 2, c: "Wortarten", d: "Mittel" },
+    { q: "Welche Wortart ist „freundlich“?", a: ["Adjektiv", "Verb", "Pronomen", "Artikel"], x: 0, c: "Wortarten", d: "Mittel" },
+    { q: "Welches Wort ist ein Artikel?", a: ["schnell", "laufen", "der", "gestern"], x: 2, c: "Wortarten", d: "Mittel" },
+    { q: "Welches Wort ist ein Pronomen?", a: ["rennen", "Tisch", "wir", "schön"], x: 2, c: "Wortarten", d: "Mittel" },
+    { q: "Welches Wort ist eine Präposition?", a: ["singen", "blau", "unter", "Haus"], x: 2, c: "Wortarten", d: "Mittel" },
+    { q: "Welche Wortart ist „gestern“?", a: ["Verb", "Adverb", "Nomen", "Artikel"], x: 1, c: "Wortarten", d: "Mittel" },
+    { q: "Welches Wort ist eine Konjunktion?", a: ["Teller", "grün", "obwohl", "springen"], x: 2, c: "Wortarten", d: "Mittel" },
+    { q: "Welche Wortart ist „das“ in „Das Haus ist groß“?", a: ["Verb", "Adverb", "Adjektiv", "Artikel"], x: 3, c: "Wortarten", d: "Mittel" },
+    { q: "Welches Wort ist ein Hilfsverb?", a: ["Tisch", "neben", "haben", "schnell"], x: 2, c: "Wortarten", d: "Mittel" },
+    { q: "Welche Wortart ist „sie“?", a: ["Nomen", "Pronomen", "Adjektiv", "Präposition"], x: 1, c: "Wortarten", d: "Schwer" },
+    { q: "Welches Wort ist ein Nomen?", a: ["befreien", "freier", "Freiheit", "frei"], x: 2, c: "Wortarten", d: "Schwer" },
+    { q: "Welche Wortart ist „und“?", a: ["Nomen", "Verb", "Adjektiv", "Konjunktion"], x: 3, c: "Wortarten", d: "Schwer" },
+    { q: "Welches Wort ist ein Adjektiv?", a: ["ermutigen", "mutig", "Mut", "Mutmaßung"], x: 1, c: "Wortarten", d: "Schwer" },
+    { q: "Welche Wortart ist „zwischen“?", a: ["Nomen", "Verb", "Pronomen", "Präposition"], x: 3, c: "Wortarten", d: "Schwer" },
+    { q: "Welches Wort ist ein bestimmter Artikel?", a: ["mein", "ein", "dieser", "die"], x: 3, c: "Wortarten", d: "Schwer" },
+    { q: "Welche Wortart ist „sieben“ in „sieben Kinder“?", a: ["Präposition", "Konjunktion", "Verb", "Zahlwort"], x: 3, c: "Wortarten", d: "Schwer" },
+    { q: "Welches Wort ist ein unbestimmter Artikel?", a: ["dieser", "jener", "ein", "der"], x: 2, c: "Wortarten", d: "Schwer" },
+    { q: "Welche Wortart ist „oh!“?", a: ["Nomen", "Artikel", "Ausrufewort", "Präposition"], x: 2, c: "Wortarten", d: "Schwer" },
+    { q: "Welches Wort ist ein Vollverb?", a: ["sein", "schlafen", "werden", "haben"], x: 1, c: "Wortarten", d: "Schwer" },
+    { q: "Welche Zeitform hat der Satz „Ich spiele“?", a: ["Präteritum", "Präsens", "Futur I", "Perfekt"], x: 1, c: "Grammatik und Zeitformen", d: "Leicht" },
+    { q: "Welche Form passt: „Gestern ___ ich Fußball.“?", a: ["gespielt", "spielte", "werde spielen", "spiele"], x: 1, c: "Grammatik und Zeitformen", d: "Leicht" },
+    { q: "Wie lautet das Perfekt: „Ich mache die Hausaufgaben“?", a: ["Ich werde die Hausaufgaben machen.", "Ich hatte die Hausaufgaben machen.", "Ich habe die Hausaufgaben gemacht.", "Ich mache die Hausaufgaben gehabt."], x: 2, c: "Grammatik und Zeitformen", d: "Leicht" },
+    { q: "Welcher Satz steht in der Zukunft?", a: ["Gestern lernte ich.", "Ich habe gelernt.", "Morgen werde ich lernen.", "Ich lerne gerade."], x: 2, c: "Grammatik und Zeitformen", d: "Leicht" },
+    { q: "Was ist der Infinitiv von „du gehst“?", a: ["ging", "gehen", "gegangen", "geht"], x: 1, c: "Grammatik und Zeitformen", d: "Leicht" },
+    { q: "Welche Form gehört zum Präsens?", a: ["wir lesen", "wir haben gelesen", "wir lasen", "wir werden lesen"], x: 0, c: "Grammatik und Zeitformen", d: "Leicht" },
+    { q: "Was ist das Partizip II von „machen“?", a: ["gemachen", "gemacht", "machend", "machte"], x: 1, c: "Grammatik und Zeitformen", d: "Leicht" },
+    { q: "Welche Form ist die 3. Person Singular von „sein“?", a: ["er bin", "er sind", "er seid", "er ist"], x: 3, c: "Grammatik und Zeitformen", d: "Leicht" },
+    { q: "Welche Zeitform steht in „Sie hat gelacht“?", a: ["Präsens", "Perfekt", "Futur I", "Präteritum"], x: 1, c: "Grammatik und Zeitformen", d: "Leicht" },
+    { q: "Was ist das Präteritum von „kommen“?", a: ["kam", "gekommen", "kommt", "kommte"], x: 0, c: "Grammatik und Zeitformen", d: "Leicht" },
+    { q: "Welche Zeitform ist „Ich spielte“?", a: ["Präsens", "Präteritum", "Perfekt", "Futur I"], x: 1, c: "Grammatik und Zeitformen", d: "Mittel" },
+    { q: "Welche Zeitform ist „Ich habe gegessen“?", a: ["Plusquamperfekt", "Präteritum", "Präsens", "Perfekt"], x: 3, c: "Grammatik und Zeitformen", d: "Mittel" },
+    { q: "Welche Zeitform ist „Ich werde lernen“?", a: ["Futur I", "Präsens", "Perfekt", "Präteritum"], x: 0, c: "Grammatik und Zeitformen", d: "Mittel" },
+    { q: "Welche Zeitform ist „Sie hatte geschlafen“?", a: ["Plusquamperfekt", "Präsens", "Perfekt", "Futur I"], x: 0, c: "Grammatik und Zeitformen", d: "Mittel" },
+    { q: "Welche Form ist die 1. Person Singular von „gehen“ im Präsens?", a: ["ich ging", "ich gegangen", "ich geht", "ich gehe"], x: 3, c: "Grammatik und Zeitformen", d: "Mittel" },
+    { q: "Was ist das Partizip II von „schreiben“?", a: ["geschreibt", "geschrieben", "schreibend", "schreibte"], x: 1, c: "Grammatik und Zeitformen", d: "Mittel" },
+    { q: "Was ist das Präteritum von „finden“?", a: ["findete", "findet", "gefunden", "fand"], x: 3, c: "Grammatik und Zeitformen", d: "Mittel" },
+    { q: "Was ist das Partizip II von „nehmen“?", a: ["nehmend", "genehmt", "nahm", "genommen"], x: 3, c: "Grammatik und Zeitformen", d: "Mittel" },
+    { q: "Welche Form ist der Infinitiv?", a: ["lief", "gelaufen", "läuft", "laufen"], x: 3, c: "Grammatik und Zeitformen", d: "Mittel" },
+    { q: "Welche Zeitform beschreibt meist Gegenwärtiges?", a: ["Präsens", "Futur II", "Präteritum", "Plusquamperfekt"], x: 0, c: "Grammatik und Zeitformen", d: "Mittel" },
+    { q: "Was ist das Präteritum von „sehen“?", a: ["sehte", "gesehen", "sah", "sieht"], x: 2, c: "Grammatik und Zeitformen", d: "Schwer" },
+    { q: "Was ist das Partizip II von „trinken“?", a: ["getrinkt", "getrunken", "trinkend", "trank"], x: 1, c: "Grammatik und Zeitformen", d: "Schwer" },
+    { q: "Welche Zeitform ist „Wir werden angekommen sein“?", a: ["Perfekt", "Präteritum", "Futur I", "Futur II"], x: 3, c: "Grammatik und Zeitformen", d: "Schwer" },
+    { q: "Was ist die 3. Person Singular von „sein“ im Präsens?", a: ["er sind", "er ist", "er war", "er gewesen"], x: 1, c: "Grammatik und Zeitformen", d: "Schwer" },
+    { q: "Was ist das Präteritum von „bringen“?", a: ["bringt", "bringte", "gebracht", "brachte"], x: 3, c: "Grammatik und Zeitformen", d: "Schwer" },
+    { q: "Was ist das Partizip II von „vergessen“?", a: ["vergesst", "vergessen", "vergesend", "vergesste"], x: 1, c: "Grammatik und Zeitformen", d: "Schwer" },
+    { q: "Welche Zeitform ist „Sie wird morgen kommen“?", a: ["Präsens", "Perfekt", "Futur I", "Plusquamperfekt"], x: 2, c: "Grammatik und Zeitformen", d: "Schwer" },
+    { q: "Was ist das Präteritum von „denken“?", a: ["denkte", "gedacht", "dachte", "denkt"], x: 2, c: "Grammatik und Zeitformen", d: "Schwer" },
+    { q: "Was ist das Partizip II von „schließen“?", a: ["geschließt", "schließend", "geschlossen", "schlosst"], x: 2, c: "Grammatik und Zeitformen", d: "Schwer" },
+    { q: "Welche Zeitform ist „Er hat lange gewartet“?", a: ["Futur I", "Präsens", "Präteritum", "Perfekt"], x: 3, c: "Grammatik und Zeitformen", d: "Schwer" },
+    { q: "Wer oder was tut etwas? Danach fragt man nach dem …", a: ["Adverbial", "Subjekt", "Dativobjekt", "Akkusativobjekt"], x: 1, c: "Satzglieder und Fälle", d: "Leicht" },
+    { q: "Nach welchem Satzglied fragt man mit „Wen oder was?“?", a: ["Akkusativobjekt", "Dativobjekt", "Temporaladverbial", "Subjekt"], x: 0, c: "Satzglieder und Fälle", d: "Leicht" },
+    { q: "Welcher Fall steht nach „mit“?", a: ["Nominativ", "Genitiv", "Akkusativ", "Dativ"], x: 3, c: "Satzglieder und Fälle", d: "Leicht" },
+    { q: "Welcher Fall steht nach „für“?", a: ["Dativ", "Akkusativ", "Genitiv", "Nominativ"], x: 1, c: "Satzglieder und Fälle", d: "Leicht" },
+    { q: "Welches Satzglied ist „Der Hund“ in „Der Hund schläft“?", a: ["Objekt", "Adverbial", "Subjekt", "Prädikat"], x: 2, c: "Satzglieder und Fälle", d: "Leicht" },
+    { q: "Was ist das Prädikat in „Mia singt“?", a: ["singt", "kein Satzglied", "Mia", "Mia singt"], x: 0, c: "Satzglieder und Fälle", d: "Leicht" },
+    { q: "Mit welcher Frage findet man ein Dativobjekt?", a: ["Wann?", "Wen oder was?", "Wer oder was?", "Wem?"], x: 3, c: "Satzglieder und Fälle", d: "Leicht" },
+    { q: "Welcher Fall steht in „Das Kind sieht den Ball“ bei „den Ball“?", a: ["Dativ", "Akkusativ", "Nominativ", "Genitiv"], x: 1, c: "Satzglieder und Fälle", d: "Leicht" },
+    { q: "Welches Satzglied nennt oft den Ort?", a: ["Prädikat", "Lokaladverbial", "Subjekt", "Akkusativobjekt"], x: 1, c: "Satzglieder und Fälle", d: "Leicht" },
+    { q: "Welcher Fall steht in „Der Vater hilft dem Kind“ bei „dem Kind“?", a: ["Dativ", "Nominativ", "Akkusativ", "Genitiv"], x: 0, c: "Satzglieder und Fälle", d: "Leicht" },
+    { q: "Welches Satzglied antwortet auf die Frage „Wer oder was?“?", a: ["Adverbiale", "Akkusativobjekt", "Subjekt", "Prädikat"], x: 2, c: "Satzglieder und Fälle", d: "Mittel" },
+    { q: "Welches Satzglied antwortet auf „Wen oder was?“?", a: ["Dativobjekt", "Akkusativobjekt", "Subjekt", "Prädikat"], x: 1, c: "Satzglieder und Fälle", d: "Mittel" },
+    { q: "Welches Satzglied antwortet auf „Wem?“?", a: ["Subjekt", "Adverbiale", "Dativobjekt", "Akkusativobjekt"], x: 2, c: "Satzglieder und Fälle", d: "Mittel" },
+    { q: "Welches Satzglied antwortet auf „Wessen?“?", a: ["Genitivobjekt", "Subjekt", "Prädikat", "Akkusativobjekt"], x: 0, c: "Satzglieder und Fälle", d: "Mittel" },
+    { q: "Was ist das Prädikat in „Der Vogel singt laut“?", a: ["Vogel", "Der Vogel", "laut", "singt"], x: 3, c: "Satzglieder und Fälle", d: "Mittel" },
+    { q: "Was ist das Subjekt in „Die Kinder spielen draußen“?", a: ["Kinder spielen", "Die Kinder", "spielen", "draußen"], x: 1, c: "Satzglieder und Fälle", d: "Mittel" },
+    { q: "Welcher Fall steht bei „dem Mann“ in „Ich helfe dem Mann“?", a: ["Dativ", "Nominativ", "Genitiv", "Akkusativ"], x: 0, c: "Satzglieder und Fälle", d: "Mittel" },
+    { q: "Welcher Fall steht bei „den Ball“ in „Sie wirft den Ball“?", a: ["Akkusativ", "Genitiv", "Nominativ", "Dativ"], x: 0, c: "Satzglieder und Fälle", d: "Mittel" },
+    { q: "Welcher Fall steht bei „des Kindes“ in „Das Spielzeug des Kindes“?", a: ["Dativ", "Nominativ", "Genitiv", "Akkusativ"], x: 2, c: "Satzglieder und Fälle", d: "Mittel" },
+    { q: "Welcher Fall steht bei „der Lehrer“ in „Der Lehrer erklärt die Aufgabe“?", a: ["Dativ", "Nominativ", "Akkusativ", "Genitiv"], x: 1, c: "Satzglieder und Fälle", d: "Mittel" },
+    { q: "Was ist das Akkusativobjekt in „Mia liest ein Buch“?", a: ["Buch liest", "liest", "Mia", "ein Buch"], x: 3, c: "Satzglieder und Fälle", d: "Schwer" },
+    { q: "Was ist das Dativobjekt in „Tom schenkt seiner Mutter Blumen“?", a: ["Blumen", "schenkt", "seiner Mutter", "Tom"], x: 2, c: "Satzglieder und Fälle", d: "Schwer" },
+    { q: "Welche Frage passt zum Subjekt?", a: ["Wer oder was?", "Wann?", "Wen oder was?", "Wem?"], x: 0, c: "Satzglieder und Fälle", d: "Schwer" },
+    { q: "Welche Frage passt zum Genitiv?", a: ["Wem?", "Wen?", "Wo?", "Wessen?"], x: 3, c: "Satzglieder und Fälle", d: "Schwer" },
+    { q: "Welches Satzglied beschreibt häufig den Ort?", a: ["Akkusativobjekt", "Lokaladverbiale", "Prädikat", "Subjekt"], x: 1, c: "Satzglieder und Fälle", d: "Schwer" },
+    { q: "Welches Satzglied beschreibt häufig die Zeit?", a: ["Prädikat", "Subjekt", "Temporaladverbiale", "Dativobjekt"], x: 2, c: "Satzglieder und Fälle", d: "Schwer" },
+    { q: "Welches Satzglied beschreibt die Art und Weise?", a: ["Modaladverbiale", "Genitivobjekt", "Subjekt", "Artikel"], x: 0, c: "Satzglieder und Fälle", d: "Schwer" },
+    { q: "Welcher Fall folgt typischerweise auf „mit“?", a: ["Akkusativ", "Nominativ", "Dativ", "Genitiv"], x: 2, c: "Satzglieder und Fälle", d: "Schwer" },
+    { q: "Welcher Fall folgt typischerweise auf „durch“?", a: ["Nominativ", "Dativ", "Akkusativ", "Genitiv"], x: 2, c: "Satzglieder und Fälle", d: "Schwer" },
+    { q: "Welcher Fall folgt typischerweise auf „wegen“?", a: ["Dativ", "Akkusativ", "Genitiv", "Nominativ"], x: 2, c: "Satzglieder und Fälle", d: "Schwer" },
+    { q: "Welches Satzzeichen steht am Ende einer Aussage?", a: ["Punkt", "Ausrufezeichen", "Fragezeichen", "Doppelpunkt"], x: 0, c: "Zeichensetzung", d: "Leicht" },
+    { q: "Welches Satzzeichen beendet eine direkte Frage?", a: ["Komma", "Punkt", "Semikolon", "Fragezeichen"], x: 3, c: "Zeichensetzung", d: "Leicht" },
+    { q: "Welches Satzzeichen passt: „Pass auf___“?", a: ["!", ",", "?", "."], x: 0, c: "Zeichensetzung", d: "Leicht" },
+    { q: "Wo steht das Komma in „Ich esse, bevor ich losgehe.“?", a: ["Es kommt kein Komma", "Vor „bevor“", "Nach „ich“", "Nach „bevor“"], x: 1, c: "Zeichensetzung", d: "Leicht" },
+    { q: "Welches Satzzeichen trennt Wörter in einer Aufzählung?", a: ["Bindestrich", "Punkt", "Fragezeichen", "Komma"], x: 3, c: "Zeichensetzung", d: "Leicht" },
+    { q: "Welches Zeichen leitet häufig eine wörtliche Rede ein?", a: ["Fragezeichen", "Apostroph", "Doppelpunkt", "Schrägstrich"], x: 2, c: "Zeichensetzung", d: "Leicht" },
+    { q: "Welche Zeichen markieren wörtliche Rede im Deutschen häufig?", a: ["Anführungszeichen", "Gedankenstriche", "Eckige Klammern", "Klammern"], x: 0, c: "Zeichensetzung", d: "Leicht" },
+    { q: "Welcher Satz ist richtig gesetzt?", a: ["Kommst du heute,", "Kommst du heute.", "Kommst du heute?", "Kommst, du heute!"], x: 2, c: "Zeichensetzung", d: "Leicht" },
+    { q: "Wo steht das Komma: „Wenn es regnet, bleiben wir drin.“?", a: ["Nach „regnet“", "Es gibt kein Komma", "Nach „bleiben“", "Vor „Wenn“"], x: 0, c: "Zeichensetzung", d: "Leicht" },
+    { q: "Welches Satzzeichen steht am Ende eines Ausrufes?", a: ["Doppelpunkt", "Klammer", "Komma", "Ausrufezeichen"], x: 3, c: "Zeichensetzung", d: "Leicht" },
+    { q: "Welches Satzzeichen steht am Ende einer Frage?", a: ["Komma", "Doppelpunkt", "Punkt", "Fragezeichen"], x: 3, c: "Zeichensetzung", d: "Mittel" },
+    { q: "Welches Satzzeichen beendet einen Aussagesatz?", a: ["Semikolon", "Punkt", "Ausrufezeichen", "Fragezeichen"], x: 1, c: "Zeichensetzung", d: "Mittel" },
+    { q: "Welches Satzzeichen passt? „Pass auf___“", a: [",", "!", ";", "?"], x: 1, c: "Zeichensetzung", d: "Mittel" },
+    { q: "Wo steht das Komma? „Wenn es regnet bleiben wir drinnen.“", a: ["Es ist kein Komma nötig", "Nach „bleiben“", "Nach „regnet“", "Nach „wir“"], x: 2, c: "Zeichensetzung", d: "Mittel" },
+    { q: "Welches Satzzeichen leitet oft eine wörtliche Rede ein?", a: ["Doppelpunkt", "Schrägstrich", "Semikolon", "Bindestrich"], x: 0, c: "Zeichensetzung", d: "Mittel" },
+    { q: "Welche Zeichensetzung ist richtig?", a: ["Lena sagt. „Ich komme später“", "Lena sagt, „Ich komme später.“", "Lena sagt; „Ich komme später.“", "Lena sagt: „Ich komme später.“"], x: 3, c: "Zeichensetzung", d: "Mittel" },
+    { q: "Wo muss ein Komma stehen? „Ich glaube dass du recht hast.“", a: ["Es ist kein Komma nötig", "Vor „dass“", "Nach „du“", "Nach „glaube“ und nach „dass“"], x: 1, c: "Zeichensetzung", d: "Mittel" },
+    { q: "Welche Zeichensetzung ist richtig?", a: ["Ich kaufe, Äpfel Birnen und Bananen.", "Ich kaufe Äpfel; Birnen und Bananen.", "Ich kaufe Äpfel Birnen, und Bananen.", "Ich kaufe Äpfel, Birnen und Bananen."], x: 3, c: "Zeichensetzung", d: "Mittel" },
+    { q: "Welches Satzzeichen trennt zwei Hauptsätze besonders deutlich?", a: ["Semikolon", "Klammer", "Bindestrich", "Apostroph"], x: 0, c: "Zeichensetzung", d: "Mittel" },
+    { q: "Wo steht das Komma? „Obwohl er müde war lernte er weiter.“", a: ["Nach „lernte“", "Vor „obwohl“", "Es ist kein Komma nötig", "Nach „war“"], x: 3, c: "Zeichensetzung", d: "Mittel" },
+    { q: "Welche Zeichensetzung ist korrekt?", a: ["Sie fragte. „Wie spät ist es?“", "Sie fragte; „Wie spät ist es?“", "Sie fragte: „Wie spät ist es?“", "Sie fragte, „Wie spät ist es?“"], x: 2, c: "Zeichensetzung", d: "Schwer" },
+    { q: "Welches Satzzeichen steht zwischen Aufzählungspunkten?", a: ["Ausrufezeichen", "Fragezeichen", "Punkt", "Komma"], x: 3, c: "Zeichensetzung", d: "Schwer" },
+    { q: "Wo steht das Komma richtig? „Ich freue mich, dich zu sehen.“", a: ["Nach „sehen“", "Vor „dich“", "Es wird kein Komma gesetzt", "Nach „freue“"], x: 1, c: "Zeichensetzung", d: "Schwer" },
+    { q: "Welche Zeichensetzung ist richtig?", a: ["Er rief laut. „Hilfe“", "Er rief laut, „Hilfe!“", "Er rief laut; „Hilfe!“", "Er rief laut: „Hilfe!“"], x: 3, c: "Zeichensetzung", d: "Schwer" },
+    { q: "Wo steht das Komma? „Bevor wir losfahren müssen wir tanken.“", a: ["Nach „müssen“", "Vor „bevor“", "Nach „losfahren“", "Es ist kein Komma nötig"], x: 2, c: "Zeichensetzung", d: "Schwer" },
+    { q: "Welche Zeichensetzung ist richtig?", a: ["Mein Bruder, der in Berlin wohnt besucht uns.", "Mein Bruder der, in Berlin wohnt, besucht uns.", "Mein Bruder der in Berlin wohnt besucht uns.", "Mein Bruder, der in Berlin wohnt, besucht uns."], x: 3, c: "Zeichensetzung", d: "Schwer" },
+    { q: "Welches Zeichen kennzeichnet häufig eine wörtliche Rede?", a: ["Klammern", "Anführungszeichen", "Schrägstrich", "Apostroph"], x: 1, c: "Zeichensetzung", d: "Schwer" },
+    { q: "Wo steht das Komma? „Sie blieb zu Hause weil sie krank war.“", a: ["Vor „weil“", "Es ist kein Komma nötig", "Nach „sie“", "Nach „krank“"], x: 0, c: "Zeichensetzung", d: "Schwer" },
+    { q: "Welche Zeichensetzung ist korrekt?", a: ["Er packte ein. Bücher, Hefte und Stifte.", "Er packte ein, Bücher, Hefte und Stifte.", "Er packte ein: Bücher, Hefte und Stifte.", "Er packte ein; Bücher, Hefte und Stifte."], x: 2, c: "Zeichensetzung", d: "Schwer" },
+    { q: "Welches Satzzeichen zeigt eine längere Pause oder einen Gedankenabbruch an?", a: ["Doppelpunkt", "Komma", "Auslassungspunkte", "Apostroph"], x: 2, c: "Zeichensetzung", d: "Schwer" },
+    { q: "Welcher Satz ist ein Aussagesatz?", a: ["Heute scheint die Sonne.", "Scheint heute die Sonne?", "Wie schön!", "Komm sofort!"], x: 0, c: "Satzbau und Satzarten", d: "Leicht" },
+    { q: "Welcher Satz ist eine Frage?", a: ["Heute ist es warm.", "Ich wohne hier.", "Wo wohnst du?", "Komm bitte her!"], x: 2, c: "Satzbau und Satzarten", d: "Leicht" },
+    { q: "Welcher Satz ist ein Aufforderungssatz?", a: ["Mach bitte die Tür zu!", "Die Tür ist offen.", "Ist die Tür offen?", "Die Tür war offen."], x: 0, c: "Satzbau und Satzarten", d: "Leicht" },
+    { q: "Was steht im normalen deutschen Hauptsatz meist an zweiter Stelle?", a: ["Das Subjekt immer", "Das Komma", "Das finite Verb", "Das Objekt immer"], x: 2, c: "Satzbau und Satzarten", d: "Leicht" },
+    { q: "Welcher Satz ist richtig gebaut?", a: ["Morgen Paul fährt mit dem Bus.", "Morgen fährt Paul mit dem Bus.", "Morgen mit dem Bus Paul fährt.", "Fährt Paul morgen mit dem Bus."], x: 1, c: "Satzbau und Satzarten", d: "Leicht" },
+    { q: "Wie nennt man einen Satz mit nur einem Hauptsatz?", a: ["Satzreihe", "Einfacher Satz", "Satzgefüge", "Nebensatz"], x: 1, c: "Satzbau und Satzarten", d: "Leicht" },
+    { q: "Welches Wort leitet oft einen Nebensatz ein?", a: ["oder", "und", "weil", "aber"], x: 2, c: "Satzbau und Satzarten", d: "Leicht" },
+    { q: "Wo steht das finite Verb im gewöhnlichen weil-Nebensatz?", a: ["An zweiter Stelle", "Am Ende", "Es fehlt", "Immer am Anfang"], x: 1, c: "Satzbau und Satzarten", d: "Leicht" },
+    { q: "Welcher Satz enthält eine Frage?", a: ["Du hast Zeit.", "Du hast Zeit!", "Weil du Zeit hast.", "Hast du Zeit?"], x: 3, c: "Satzbau und Satzarten", d: "Leicht" },
+    { q: "Welcher Satz ist ein Ausrufesatz?", a: ["Ob das toll ist.", "Das ist ja toll!", "Ist das toll?", "Das ist toll."], x: 1, c: "Satzbau und Satzarten", d: "Leicht" },
+    { q: "Wie nennt man einen Satz mit nur einem Hauptsatz?", a: ["Einfacher Satz", "Satzgefüge", "Satzreihe", "Infinitivsatz"], x: 0, c: "Satzbau und Satzarten", d: "Mittel" },
+    { q: "Wie nennt man die Verbindung mehrerer Hauptsätze?", a: ["Nebensatz", "Satzreihe", "Wortgruppe", "Satzgefüge"], x: 1, c: "Satzbau und Satzarten", d: "Mittel" },
+    { q: "Wie nennt man die Verbindung aus Hauptsatz und Nebensatz?", a: ["Satzreihe", "Satzgefüge", "Wortgruppe", "Ausrufesatz"], x: 1, c: "Satzbau und Satzarten", d: "Mittel" },
+    { q: "Wo steht das finite Verb im gewöhnlichen Aussagesatz?", a: ["An zweiter Satzgliedposition", "Immer am Satzende", "Vor dem Subjekt", "Immer am Satzanfang"], x: 0, c: "Satzbau und Satzarten", d: "Mittel" },
+    { q: "Wo steht das finite Verb im eingeleiteten Nebensatz normalerweise?", a: ["An erster Stelle", "An zweiter Stelle", "Direkt hinter dem Subjekt", "Am Ende"], x: 3, c: "Satzbau und Satzarten", d: "Mittel" },
+    { q: "Welche Satzart ist „Mach bitte die Tür zu!“?", a: ["Aussagesatz", "Fragesatz", "Wunschsatz", "Aufforderungssatz"], x: 3, c: "Satzbau und Satzarten", d: "Mittel" },
+    { q: "Welche Satzart ist „Wann beginnt der Film?“?", a: ["Aussagesatz", "Fragesatz", "Ausrufesatz", "Aufforderungssatz"], x: 1, c: "Satzbau und Satzarten", d: "Mittel" },
+    { q: "Welche Satzart ist „Heute scheint die Sonne.“?", a: ["Wunschsatz", "Aufforderungssatz", "Fragesatz", "Aussagesatz"], x: 3, c: "Satzbau und Satzarten", d: "Mittel" },
+    { q: "Welches Wort leitet häufig einen Kausalsatz ein?", a: ["weil", "damit", "obwohl", "bevor"], x: 0, c: "Satzbau und Satzarten", d: "Mittel" },
+    { q: "Welches Wort leitet häufig einen Temporalsatz ein?", a: ["aber", "während", "denn", "oder"], x: 1, c: "Satzbau und Satzarten", d: "Mittel" },
+    { q: "Welches Wort leitet häufig einen Konditionalsatz ein?", a: ["obwohl", "weil", "wenn", "damit"], x: 2, c: "Satzbau und Satzarten", d: "Schwer" },
+    { q: "Welches Wort leitet häufig einen Konzessivsatz ein?", a: ["weil", "sobald", "obwohl", "damit"], x: 2, c: "Satzbau und Satzarten", d: "Schwer" },
+    { q: "Was ist ein Infinitiv?", a: ["Die Grundform eines Verbs", "Ein Satzzeichen", "Eine Zeitform", "Die Mehrzahl eines Nomens"], x: 0, c: "Satzbau und Satzarten", d: "Schwer" },
+    { q: "Welche Form ist ein vollständiger Hauptsatz?", a: ["Wenn Mia im Garten spielt.", "Mia spielt im Garten.", "Weil Mia im Garten spielt.", "Obwohl Mia im Garten spielt."], x: 1, c: "Satzbau und Satzarten", d: "Schwer" },
+    { q: "Welcher Satz ist ein Nebensatz?", a: ["Ich bin müde.", "Müde bin ich.", "..., weil ich müde bin.", "Heute bin ich müde."], x: 2, c: "Satzbau und Satzarten", d: "Schwer" },
+    { q: "Was ist ein Fragesatz mit Fragewort?", a: ["Aussagesatz", "W-Frage", "Entscheidungsfrage", "Imperativ"], x: 1, c: "Satzbau und Satzarten", d: "Schwer" },
+    { q: "Was ist ein Satzgefüge?", a: ["Hauptsatz mit mindestens einem Nebensatz", "Eine Aufzählung", "Ein Satz ohne Verb", "Mehrere einzelne Wörter"], x: 0, c: "Satzbau und Satzarten", d: "Schwer" },
+    { q: "Was ist eine Satzreihe?", a: ["Verbindung nur aus Nebensätzen", "Ein einzelnes Wort", "Verbindung mehrerer Hauptsätze", "Ein Satz ohne Prädikat"], x: 2, c: "Satzbau und Satzarten", d: "Schwer" },
+    { q: "Welche Konjunktion verbindet Gegensätze?", a: ["oder", "und", "aber", "denn"], x: 2, c: "Satzbau und Satzarten", d: "Schwer" },
+    { q: "Welche Konjunktion drückt eine Begründung aus?", a: ["aber", "sondern", "oder", "denn"], x: 3, c: "Satzbau und Satzarten", d: "Schwer" },
+    { q: "Welches Wort ist ein Adjektiv?", a: ["wärmen", "Wärme", "Wärmer", "warm"], x: 3, c: "Adjektive und Steigerung", d: "Leicht" },
+    { q: "Was ist die Grundform von „größer“?", a: ["Größe", "großen", "groß", "am größten"], x: 2, c: "Adjektive und Steigerung", d: "Leicht" },
+    { q: "Wie lautet die Steigerung von „klein“ im Komparativ?", a: ["kleinest", "kleinst", "am kleinsten", "kleiner"], x: 3, c: "Adjektive und Steigerung", d: "Leicht" },
+    { q: "Wie lautet der Superlativ von „schnell“?", a: ["schneller", "schnell", "am schnellsten", "schnellere"], x: 2, c: "Adjektive und Steigerung", d: "Leicht" },
+    { q: "Welches Adjektiv beschreibt eine Farbe?", a: ["Tisch", "rot", "rennen", "gestern"], x: 1, c: "Adjektive und Steigerung", d: "Leicht" },
+    { q: "Welche Form ist der Komparativ von „alt“?", a: ["älter", "alt", "ältere am", "am ältesten"], x: 0, c: "Adjektive und Steigerung", d: "Leicht" },
+    { q: "Welche Form ist der Superlativ von „hoch“?", a: ["hoch", "am höchsten", "höher", "hocher"], x: 1, c: "Adjektive und Steigerung", d: "Leicht" },
+    { q: "Welches Adjektiv ist das Gegenteil von „laut“?", a: ["breit", "leise", "schnell", "hell"], x: 1, c: "Adjektive und Steigerung", d: "Leicht" },
+    { q: "Welches Wort passt: „Der Himmel ist ___“?", a: ["blauen", "blau", "blauer", "blauesten"], x: 1, c: "Adjektive und Steigerung", d: "Leicht" },
+    { q: "Welche Steigerungsreihe ist richtig?", a: ["gut – guter – am gutesten", "gut – besser – am besten", "gut – bester – am bessersten", "gut – gutser – am gutsten"], x: 1, c: "Adjektive und Steigerung", d: "Leicht" },
+    { q: "Was ist die Grundform von „besser“?", a: ["viel", "hoch", "gut", "gern"], x: 2, c: "Adjektive und Steigerung", d: "Mittel" },
+    { q: "Was ist der Komparativ von „schnell“?", a: ["schnellere", "schneller", "schnellst", "am schnellsten"], x: 1, c: "Adjektive und Steigerung", d: "Mittel" },
+    { q: "Was ist der Superlativ von „klein“?", a: ["kleiner", "kleinlicher", "kleinst", "am kleinsten"], x: 3, c: "Adjektive und Steigerung", d: "Mittel" },
+    { q: "Welche Steigerungsform ist „höher“?", a: ["Partizip", "Komparativ", "Positiv", "Superlativ"], x: 1, c: "Adjektive und Steigerung", d: "Mittel" },
+    { q: "Welche Steigerungsform ist „am schönsten“?", a: ["Positiv", "Superlativ", "Infinitiv", "Komparativ"], x: 1, c: "Adjektive und Steigerung", d: "Mittel" },
+    { q: "Was ist der Komparativ von „alt“?", a: ["älter", "alter", "am ältesten", "ältester"], x: 0, c: "Adjektive und Steigerung", d: "Mittel" },
+    { q: "Was ist der Superlativ von „gut“?", a: ["am gutesten", "am besten", "besser", "guter"], x: 1, c: "Adjektive und Steigerung", d: "Mittel" },
+    { q: "Was ist der Komparativ von „viel“?", a: ["meist", "am meisten", "mehr", "vieler"], x: 2, c: "Adjektive und Steigerung", d: "Mittel" },
+    { q: "Was ist der Superlativ von „hoch“?", a: ["höchster", "am hochsten", "höher", "am höchsten"], x: 3, c: "Adjektive und Steigerung", d: "Mittel" },
+    { q: "Was ist der Positiv von „wärmer“?", a: ["warm", "wärm", "wärmste", "am wärmsten"], x: 0, c: "Adjektive und Steigerung", d: "Mittel" },
+    { q: "Welches Adjektiv beschreibt eine Farbe?", a: ["blau", "rennen", "Tisch", "gestern"], x: 0, c: "Adjektive und Steigerung", d: "Schwer" },
+    { q: "Welches Adjektiv ist das Gegenteil von „mutig“?", a: ["tapfer", "kühn", "entschlossen", "ängstlich"], x: 3, c: "Adjektive und Steigerung", d: "Schwer" },
+    { q: "Welches Adjektiv ist das Gegenteil von „breit“?", a: ["hoch", "schmal", "tief", "lang"], x: 1, c: "Adjektive und Steigerung", d: "Schwer" },
+    { q: "Welches Adjektiv passt? „Ein ___ Tag“", a: ["Sonne", "sonnen", "sonnig", "sonniger"], x: 3, c: "Adjektive und Steigerung", d: "Schwer" },
+    { q: "Welche Form ist richtig?", a: ["wenigersten", "am wenigsten", "wenigsten am", "am wenigster"], x: 1, c: "Adjektive und Steigerung", d: "Schwer" },
+    { q: "Was ist der Komparativ von „nah“?", a: ["näher", "naher", "am nächsten", "nächster"], x: 0, c: "Adjektive und Steigerung", d: "Schwer" },
+    { q: "Was ist der Superlativ von „gern“?", a: ["lieber", "am liebsten", "gerner", "am gernsten"], x: 1, c: "Adjektive und Steigerung", d: "Schwer" },
+    { q: "Welche Form ist der Positiv?", a: ["stärkste", "am stärksten", "stark", "stärker"], x: 2, c: "Adjektive und Steigerung", d: "Schwer" },
+    { q: "Was ist der Komparativ von „dunkel“?", a: ["dunkelste", "dunkler", "am dunkelsten", "dunkeler"], x: 1, c: "Adjektive und Steigerung", d: "Schwer" },
+    { q: "Welches Wort ist ein Adjektiv?", a: ["Vorsicht", "vorsichtshalber", "aufpassen", "vorsichtig"], x: 3, c: "Adjektive und Steigerung", d: "Schwer" },
+    { q: "Was ist das Gegenteil von „kalt“?", a: ["warm", "nass", "laut", "dunkel"], x: 0, c: "Wortschatz", d: "Leicht" },
+    { q: "Was bedeutet „beginnen“?", a: ["anfangen", "verlieren", "aufhören", "vergessen"], x: 0, c: "Wortschatz", d: "Leicht" },
+    { q: "Welches Wort bedeutet ungefähr dasselbe wie „schön“?", a: ["hässlich", "leer", "hübsch", "schwer"], x: 2, c: "Wortschatz", d: "Leicht" },
+    { q: "Was ist das Gegenteil von „teuer“?", a: ["billig", "selten", "kostbar", "wertvoll"], x: 0, c: "Wortschatz", d: "Leicht" },
+    { q: "Welches Wort passt zu „eine Entscheidung ___“?", a: ["essen", "malen", "schlafen", "treffen"], x: 3, c: "Wortschatz", d: "Leicht" },
+    { q: "Was bedeutet „pünktlich“?", a: ["besonders groß", "zur richtigen Zeit", "ohne Schuhe", "sehr laut"], x: 1, c: "Wortschatz", d: "Leicht" },
+    { q: "Welches Wort ist ein Synonym für „schnell“?", a: ["spät", "rasch", "ruhig", "langsam"], x: 1, c: "Wortschatz", d: "Leicht" },
+    { q: "Was bedeutet „leihen“?", a: ["Etwas kaputt machen", "Etwas vorübergehend nehmen oder geben", "Etwas verkaufen müssen", "Etwas verstecken"], x: 1, c: "Wortschatz", d: "Leicht" },
+    { q: "Welches Wort gehört zum Thema „Küche“?", a: ["Straßenbahn", "Wolke", "Pfanne", "Schulheft"], x: 2, c: "Wortschatz", d: "Leicht" },
+    { q: "Was ist das Gegenteil von „freundlich“?", a: ["höflich", "unfreundlich", "nett", "hilfsbereit"], x: 1, c: "Wortschatz", d: "Leicht" },
+    { q: "Was bedeutet „präzise“?", a: ["Ungefähr", "Langsam", "Genau", "Laut"], x: 2, c: "Wortschatz", d: "Mittel" },
+    { q: "Was bedeutet „skeptisch“?", a: ["Begeistert", "Hungrig", "Müde", "Zweifelnd"], x: 3, c: "Wortschatz", d: "Mittel" },
+    { q: "Was bedeutet „gigantisch“?", a: ["Riesig", "Leise", "Winzig", "Unwichtig"], x: 0, c: "Wortschatz", d: "Mittel" },
+    { q: "Was ist ein Synonym für „beginnen“?", a: ["verlieren", "beenden", "vergessen", "anfangen"], x: 3, c: "Wortschatz", d: "Mittel" },
+    { q: "Was ist ein Synonym für „fröhlich“?", a: ["heiter", "traurig", "müde", "wütend"], x: 0, c: "Wortschatz", d: "Mittel" },
+    { q: "Was ist ein Antonym für „hell“?", a: ["strahlend", "dunkel", "klar", "leuchtend"], x: 1, c: "Wortschatz", d: "Mittel" },
+    { q: "Was ist ein Antonym für „friedlich“?", a: ["freundlich", "ruhig", "sanft", "aggressiv"], x: 3, c: "Wortschatz", d: "Mittel" },
+    { q: "Was bedeutet „beharrlich“?", a: ["Ausdauernd", "Vergesslich", "Ungeduldig", "Unaufmerksam"], x: 0, c: "Wortschatz", d: "Mittel" },
+    { q: "Was bedeutet „offensichtlich“?", a: ["Unmöglich", "Unbekannt", "Klar erkennbar", "Gut versteckt"], x: 2, c: "Wortschatz", d: "Mittel" },
+    { q: "Was bedeutet „bescheiden“?", a: ["Nicht angeberisch", "Rücksichtslos", "Überheblich", "Sehr verschwenderisch"], x: 0, c: "Wortschatz", d: "Mittel" },
+    { q: "Was bedeutet „verwirrt“?", a: ["Begeistert", "Entspannt", "Durcheinander", "Sicher"], x: 2, c: "Wortschatz", d: "Schwer" },
+    { q: "Was ist ein Synonym für „mutig“?", a: ["tapfer", "feige", "ängstlich", "vorsichtig"], x: 0, c: "Wortschatz", d: "Schwer" },
+    { q: "Was bedeutet „flüchtig“ im Sinne von „flüchtig lesen“?", a: ["Sehr langsam", "Besonders laut", "Sehr gründlich", "Nur oberflächlich"], x: 3, c: "Wortschatz", d: "Schwer" },
+    { q: "Was ist ein Antonym für „erweitern“?", a: ["vergrößern", "ergänzen", "verkleinern", "ausbauen"], x: 2, c: "Wortschatz", d: "Schwer" },
+    { q: "Was bedeutet „unverzüglich“?", a: ["Irgendwann", "Selten", "Sofort", "Vielleicht"], x: 2, c: "Wortschatz", d: "Schwer" },
+    { q: "Was bedeutet „irrtümlich“?", a: ["Mit Absicht", "Sehr deutlich", "Besonders schnell", "Aus Versehen"], x: 3, c: "Wortschatz", d: "Schwer" },
+    { q: "Was ist ein Synonym für „Antwort“?", a: ["Frage", "Erwiderung", "Vermutung", "Aufgabe"], x: 1, c: "Wortschatz", d: "Schwer" },
+    { q: "Was bedeutet „skeptisch sein“?", a: ["Etwas feiern", "Etwas kritisch hinterfragen", "Etwas sofort glauben", "Etwas vergessen"], x: 1, c: "Wortschatz", d: "Schwer" },
+    { q: "Was bedeutet „maßlos“?", a: ["Vorsichtig", "Ohne Begrenzung", "Besonders sparsam", "Sehr ordentlich"], x: 1, c: "Wortschatz", d: "Schwer" },
+    { q: "Was ist ein Antonym für „künstlich“?", a: ["gemacht", "natürlich", "nachgebildet", "unecht"], x: 1, c: "Wortschatz", d: "Schwer" },
+    { q: "Was bedeutet „Guten Appetit“?", a: ["Wunsch für eine angenehme Mahlzeit", "Begrüßung am Morgen", "Abschied am Abend", "Wunsch für eine gute Reise"], x: 0, c: "Redewendungen", d: "Leicht" },
+    { q: "Was bedeutet „Daumen drücken“?", a: ["Jemandem Glück wünschen", "Jemanden stoppen", "Jemanden begrüßen", "Etwas festhalten"], x: 0, c: "Redewendungen", d: "Leicht" },
+    { q: "Was bedeutet „den Kopf schütteln“ meistens?", a: ["Nein ausdrücken", "Jemanden rufen", "Ja sagen", "Einschlafen"], x: 0, c: "Redewendungen", d: "Leicht" },
+    { q: "Was bedeutet „jemandem helfen“?", a: ["Jemanden ärgern", "Jemanden verlassen", "Jemanden ignorieren", "Jemanden unterstützen"], x: 3, c: "Redewendungen", d: "Leicht" },
+    { q: "Was bedeutet „Keine Ahnung haben“?", a: ["Alles genau wissen", "Etwas nicht wissen", "Sehr müde sein", "Besonders mutig sein"], x: 1, c: "Redewendungen", d: "Leicht" },
+    { q: "Was bedeutet „ins Wasser fallen“ bei einer Veranstaltung?", a: ["Nicht stattfinden", "Im Schwimmbad enden", "Später beginnen", "Besonders erfolgreich sein"], x: 0, c: "Redewendungen", d: "Leicht" },
+    { q: "Was bedeutet „ein Auge zudrücken“?", a: ["Sofort weglaufen", "Jemanden beobachten", "Etwas nachsichtig behandeln", "Genau hinsehen"], x: 2, c: "Redewendungen", d: "Leicht" },
+    { q: "Was bedeutet „zwei linke Hände haben“?", a: ["Sehr gut tanzen", "Besonders stark sein", "Schnell laufen", "Ungeschickt sein"], x: 3, c: "Redewendungen", d: "Leicht" },
+    { q: "Was bedeutet „Schwein haben“ umgangssprachlich?", a: ["Glück haben", "Ärger bekommen", "Ein Tier besitzen", "Hungrig sein"], x: 0, c: "Redewendungen", d: "Leicht" },
+    { q: "Was bedeutet „den Kopf in den Sand stecken“?", a: ["Eine gute Idee haben", "Sich über etwas freuen", "Besonders aufmerksam sein", "Ein Problem nicht wahrhaben wollen"], x: 3, c: "Redewendungen", d: "Leicht" },
+    { q: "Was bedeutet „Tom drückt ein Auge zu“?", a: ["Er ist sehr müde.", "Er schläft sofort ein.", "Er ist überrascht.", "Er sieht über einen Fehler hinweg."], x: 3, c: "Redewendungen", d: "Mittel" },
+    { q: "Was bedeutet „jemandem die Daumen drücken“?", a: ["Jemanden festhalten", "Jemandem Glück wünschen", "Jemanden ärgern", "Jemanden warnen"], x: 1, c: "Redewendungen", d: "Mittel" },
+    { q: "Was bedeutet „ins kalte Wasser springen“?", a: ["Eine Pause machen", "Etwas Neues ohne lange Vorbereitung beginnen", "Im Winter schwimmen gehen", "Einen Fehler vertuschen"], x: 1, c: "Redewendungen", d: "Mittel" },
+    { q: "Was bedeutet „zwei Fliegen mit einer Klappe schlagen“?", a: ["Zwei Menschen streiten lassen", "Zwei Fehler machen", "Zwei Ziele gleichzeitig erreichen", "Zwei Dinge verlieren"], x: 2, c: "Redewendungen", d: "Mittel" },
+    { q: "Was bedeutet „den Faden verlieren“?", a: ["Sich verlaufen", "Etwas reparieren", "Eine Geschichte erfinden", "Den Gedankengang vergessen"], x: 3, c: "Redewendungen", d: "Mittel" },
+    { q: "Was bedeutet „jemandem einen Bären aufbinden“?", a: ["Jemanden beschützen", "Jemanden beschenken", "Jemandem helfen", "Jemandem etwas Unwahres erzählen"], x: 3, c: "Redewendungen", d: "Mittel" },
+    { q: "Was bedeutet „auf dem Holzweg sein“?", a: ["Sich ausruhen", "Den richtigen Weg finden", "Besonders fleißig sein", "Sich irren"], x: 3, c: "Redewendungen", d: "Mittel" },
+    { q: "Was bedeutet „die Katze aus dem Sack lassen“?", a: ["Eine Überraschung vergessen", "Ein Tier freilassen", "Ein Geheimnis verraten", "Sich verstecken"], x: 2, c: "Redewendungen", d: "Mittel" },
+    { q: "Was bedeutet „Nägel mit Köpfen machen“?", a: ["Etwas aufschieben", "Etwas entschlossen und konkret erledigen", "Eine Baustelle verlassen", "Sich über Kleinigkeiten streiten"], x: 1, c: "Redewendungen", d: "Mittel" },
+    { q: "Was bedeutet „jemandem auf der Nase herumtanzen“?", a: ["Jemanden zum Tanzen auffordern", "Jemanden ausnutzen oder respektlos behandeln", "Jemandem ausweichen", "Jemanden überraschen"], x: 1, c: "Redewendungen", d: "Mittel" },
+    { q: "Was bedeutet „etwas an die große Glocke hängen“?", a: ["Etwas reparieren", "Etwas vergessen", "Etwas geheim halten", "Etwas überall erzählen"], x: 3, c: "Redewendungen", d: "Schwer" },
+    { q: "Was bedeutet „einen Korb bekommen“?", a: ["Eine Aufgabe gewinnen", "Einen Einkauf erledigen", "Eine Ablehnung erhalten", "Ein Geschenk bekommen"], x: 2, c: "Redewendungen", d: "Schwer" },
+    { q: "Was bedeutet „den Kopf in den Sand stecken“?", a: ["Sehr aufmerksam sein", "Ein Problem nicht wahrhaben wollen", "Eine Lösung finden", "Sich entschuldigen"], x: 1, c: "Redewendungen", d: "Schwer" },
+    { q: "Was bedeutet „jemandem fällt ein Stein vom Herzen“?", a: ["Jemand ist erleichtert", "Jemand ist wütend", "Jemand hat Schmerzen", "Jemand ist enttäuscht"], x: 0, c: "Redewendungen", d: "Schwer" },
+    { q: "Was bedeutet „mit einem blauen Auge davonkommen“?", a: ["Einen Streit gewinnen", "Sich stark verletzen", "Etwas Blaues finden", "Glück haben und nur wenig Schaden erleiden"], x: 3, c: "Redewendungen", d: "Schwer" },
+    { q: "Was bedeutet „aus einer Mücke einen Elefanten machen“?", a: ["Eine Geschichte erzählen", "Etwas unterschätzen", "Ein Problem lösen", "Etwas stark übertreiben"], x: 3, c: "Redewendungen", d: "Schwer" },
+    { q: "Was bedeutet „jemandem den Rücken stärken“?", a: ["Jemanden erschrecken", "Jemanden unterstützen", "Jemanden kritisieren", "Jemanden verlassen"], x: 1, c: "Redewendungen", d: "Schwer" },
+    { q: "Was bedeutet „auf Wolke sieben schweben“?", a: ["Sehr glücklich verliebt sein", "Sehr müde sein", "Besonders wütend sein", "Sich Sorgen machen"], x: 0, c: "Redewendungen", d: "Schwer" },
+    { q: "Was bedeutet „etwas auf die lange Bank schieben“?", a: ["Etwas aufschieben", "Etwas verschenken", "Etwas verstecken", "Etwas sofort erledigen"], x: 0, c: "Redewendungen", d: "Schwer" },
+    { q: "Was bedeutet „jemandem die Leviten lesen“?", a: ["Jemandem eine Frage stellen", "Jemanden loben", "Jemanden deutlich zurechtweisen", "Jemandem etwas vorlesen"], x: 2, c: "Redewendungen", d: "Schwer" },
+    { q: "Wie nennt man ein Buch mit erfundenen Geschichten?", a: ["Roman", "Wörterbuch", "Fahrplan", "Kochrezept"], x: 0, c: "Literatur und Sprache", d: "Leicht" },
+    { q: "Wie nennt man die Person, die eine Geschichte schreibt?", a: ["Buchhändler oder Buchhändlerin", "Autor oder Autorin", "Figur", "Leser oder Leserin"], x: 1, c: "Literatur und Sprache", d: "Leicht" },
+    { q: "Wie nennt man eine erfundene Person in einer Geschichte?", a: ["Kapitel", "Vers", "Figur", "Reim"], x: 2, c: "Literatur und Sprache", d: "Leicht" },
+    { q: "Wie nennt man den Ort, an dem eine Geschichte spielt?", a: ["Verlag", "Titel", "Reim", "Handlungsort"], x: 3, c: "Literatur und Sprache", d: "Leicht" },
+    { q: "Was steht meistens außen auf einem Buch und nennt den Namen des Buches?", a: ["Titel", "Strophe", "Fußnote", "Dialog"], x: 0, c: "Literatur und Sprache", d: "Leicht" },
+    { q: "Wie nennt man ein Buch, das über das Leben einer wirklichen Person berichtet?", a: ["Fabel", "Gedicht", "Märchen", "Biografie"], x: 3, c: "Literatur und Sprache", d: "Leicht" },
+    { q: "Was ist ein Märchen häufig?", a: ["Ein Wörterverzeichnis", "Ein Wetterbericht", "Eine Bedienungsanleitung", "Eine erfundene Erzählung mit wundersamen Ereignissen"], x: 3, c: "Literatur und Sprache", d: "Leicht" },
+    { q: "Wie nennt man ein Gespräch zwischen Figuren in einem Text?", a: ["Dialog", "Reim", "Kapitel", "Strophe"], x: 0, c: "Literatur und Sprache", d: "Leicht" },
+    { q: "Was ist ein Gedicht häufig?", a: ["Eine Einkaufsliste", "Eine Landkarte", "Ein Text, der in Versen geschrieben sein kann", "Ein Stundenplan"], x: 2, c: "Literatur und Sprache", d: "Leicht" },
+    { q: "Wie nennt man den Namen eines Buches?", a: ["Verlag", "Autor", "Figur", "Titel"], x: 3, c: "Literatur und Sprache", d: "Leicht" },
+    { q: "Wie nennt man eine erfundene Erzählung mit Zauberei und Fantasiewesen?", a: ["Sachbericht", "Gebrauchsanweisung", "Nachricht", "Fantasygeschichte"], x: 3, c: "Literatur und Sprache", d: "Mittel" },
+    { q: "Wie nennt man die Hauptfigur einer Geschichte?", a: ["Autor", "Erzähler", "Verleger", "Protagonist"], x: 3, c: "Literatur und Sprache", d: "Mittel" },
+    { q: "Wie nennt man den Gegenspieler der Hauptfigur?", a: ["Herausgeber", "Lyriker", "Antagonist", "Protagonist"], x: 2, c: "Literatur und Sprache", d: "Mittel" },
+    { q: "Wie nennt man eine kurze erzählende Textform, die meist einen einzelnen Konflikt oder eine prägnante Situation gestaltet?", a: ["Roman", "Gebrauchsanweisung", "Lexikonartikel", "Kurzgeschichte"], x: 3, c: "Literatur und Sprache", d: "Mittel" },
+    { q: "Was ist ein Märchen?", a: ["Ein wissenschaftlicher Bericht", "Eine Erzählung mit fantastischen Elementen", "Eine Zeitungsmeldung", "Eine Bedienungsanleitung"], x: 1, c: "Literatur und Sprache", d: "Mittel" },
+    { q: "Wie nennt man die Person, die ein Buch schreibt?", a: ["Autor", "Illustrator", "Verleger", "Leser"], x: 0, c: "Literatur und Sprache", d: "Mittel" },
+    { q: "Was ist ein Gedicht?", a: ["Ein literarischer Text in Versen", "Eine Einkaufsliste", "Ein Zeitungsartikel", "Ein Sachlexikon"], x: 0, c: "Literatur und Sprache", d: "Mittel" },
+    { q: "Wie nennt man eine Zeile in einem Gedicht?", a: ["Vers", "Strophe", "Kapitel", "Absatz"], x: 0, c: "Literatur und Sprache", d: "Mittel" },
+    { q: "Wie nennt man mehrere zusammengehörige Verse?", a: ["Strophe", "Kapitel", "Refrain", "Satzreihe"], x: 0, c: "Literatur und Sprache", d: "Mittel" },
+    { q: "Was ist ein Reim?", a: ["Ein besonders langer Satz", "Eine Erzählperspektive", "Eine Überschrift", "Ähnlicher Klang am Ende von Wörtern"], x: 3, c: "Literatur und Sprache", d: "Mittel" },
+    { q: "Was ist eine Metapher?", a: ["Ein sprachliches Bild", "Ein Rechtschreibfehler", "Eine Zeitform", "Ein Satzzeichen"], x: 0, c: "Literatur und Sprache", d: "Schwer" },
+    { q: "Was ist eine Personifikation?", a: ["Eine sachliche Beschreibung", "Ein Wortspiel mit Reimen", "Eine Übertreibung", "Vermenschlichung von Dingen oder Tieren"], x: 3, c: "Literatur und Sprache", d: "Schwer" },
+    { q: "Was ist eine Übertreibung als Stilmittel?", a: ["Metapher", "Alliteration", "Vergleich", "Hyperbel"], x: 3, c: "Literatur und Sprache", d: "Schwer" },
+    { q: "Was ist eine Alliteration?", a: ["Zwei Wörter reimen sich", "Ein Satz endet mit einer Frage", "Ein Wort wird wiederholt", "Mehrere Wörter beginnen mit demselben Laut"], x: 3, c: "Literatur und Sprache", d: "Schwer" },
+    { q: "Was ist ein Vergleich?", a: ["Eine wörtliche Rede", "Eine Verbindung mit einem Vergleichswort wie „wie“", "Ein Gegensatz", "Eine Aufzählung"], x: 1, c: "Literatur und Sprache", d: "Schwer" },
+    { q: "Wie nennt man die Sichtweise, aus der eine Geschichte erzählt wird?", a: ["Erzählperspektive", "Reimform", "Spannungsbogen", "Handlungsort"], x: 0, c: "Literatur und Sprache", d: "Schwer" },
+    { q: "Was ist eine Ich-Erzählung?", a: ["Die Geschichte hat keinen Erzähler", "Der Erzähler berichtet in der Ich-Form", "Die Geschichte wird nur als Dialog erzählt", "Der Autor spricht die Leser direkt an"], x: 1, c: "Literatur und Sprache", d: "Schwer" },
+    { q: "Was ist eine Fabel?", a: ["Ein Reisebericht", "Eine kurze Erzählung, in der Tiere oft menschliche Eigenschaften haben", "Ein historischer Zeitungsartikel", "Ein wissenschaftliches Buch"], x: 1, c: "Literatur und Sprache", d: "Schwer" },
+    { q: "Was ist die Moral einer Fabel?", a: ["Die Überschrift", "Der Ort der Handlung", "Die Lehre oder Erkenntnis der Geschichte", "Der Name der Hauptfigur"], x: 2, c: "Literatur und Sprache", d: "Schwer" },
+    { q: "Was ist ein Drama?", a: ["Ein Gedicht ohne Verse", "Ein Sachbericht", "Ein für die Aufführung bestimmter literarischer Text", "Ein Wörterbuch"], x: 2, c: "Literatur und Sprache", d: "Schwer" },
+    { q: "Aus welchen Wörtern besteht „Apfelbaum“?", a: ["Apfel und Raum", "Apfel und Baum", "Affe und Baum", "Apfel und Traum"], x: 1, c: "Wortbildung", d: "Leicht" },
+    { q: "Welches Wort ist zusammengesetzt?", a: ["gestern", "Haustier", "laufen", "freundlich"], x: 1, c: "Wortbildung", d: "Leicht" },
+    { q: "Welche Vorsilbe macht aus „glücklich“ das Gegenteil?", a: ["mit-", "un-", "vor-", "auf-"], x: 1, c: "Wortbildung", d: "Leicht" },
+    { q: "Welches Wort gehört zur Wortfamilie von „spielen“?", a: ["Spieler", "Spitze", "Spiegel", "Spinne"], x: 0, c: "Wortbildung", d: "Leicht" },
+    { q: "Wie heißt der Wortteil „-ung“ in „Bezahlung“?", a: ["Satzglied", "Vorsilbe", "Artikel", "Nachsilbe"], x: 3, c: "Wortbildung", d: "Leicht" },
+    { q: "Welches Wort entsteht aus „Regen“ und „Jacke“?", a: ["Regenjacke", "Jackenregen", "Regenjacket", "Regenjacken"], x: 0, c: "Wortbildung", d: "Leicht" },
+    { q: "Welches Wort ist eine Ableitung mit der Nachsilbe „-heit“?", a: ["Freitag", "Freizeit", "Freiheit", "freiwillig"], x: 2, c: "Wortbildung", d: "Leicht" },
+    { q: "Welches Wort ist eine Abkürzung?", a: ["Baum", "EU", "freundlich", "laufen"], x: 1, c: "Wortbildung", d: "Leicht" },
+    { q: "Was entsteht, wenn man „spiel-“ und „-er“ verbindet?", a: ["Spielung", "Spieler", "Spielheit", "Spielbar"], x: 1, c: "Wortbildung", d: "Leicht" },
+    { q: "Welches Wort ist ein zusammengesetztes Nomen?", a: ["hell", "draußen", "Zahnbürste", "singen"], x: 2, c: "Wortbildung", d: "Leicht" },
+    { q: "Wie nennt man ein Wort, das aus zwei Wörtern zusammengesetzt ist?", a: ["Zusammensetzung", "Fremdwort", "Abkürzung", "Gegensatz"], x: 0, c: "Wortbildung", d: "Mittel" },
+    { q: "Welches Wort ist ein zusammengesetztes Nomen?", a: ["freundlich", "laufen", "gestern", "Schulhof"], x: 3, c: "Wortbildung", d: "Mittel" },
+    { q: "Aus welchen Wörtern besteht „Haustür“?", a: ["Haut und Uhr", "Hase und Tür", "Haus und Uhr", "Haus und Tür"], x: 3, c: "Wortbildung", d: "Mittel" },
+    { q: "Wie nennt man den Wortteil am Anfang eines Wortes?", a: ["Nachsilbe", "Wortstamm", "Vorsilbe", "Endung"], x: 2, c: "Wortbildung", d: "Mittel" },
+    { q: "Wie nennt man den Wortteil am Ende eines Wortes?", a: ["Wortstamm", "Nachsilbe", "Vorsilbe", "Artikel"], x: 1, c: "Wortbildung", d: "Mittel" },
+    { q: "Welche Vorsilbe macht aus „glücklich“ das Gegenteil?", a: ["ver-", "be-", "un-", "ent-"], x: 2, c: "Wortbildung", d: "Mittel" },
+    { q: "Welches Wort gehört zur Wortfamilie von „fahren“?", a: ["Faser", "Farn", "Farbe", "Fahrer"], x: 3, c: "Wortbildung", d: "Mittel" },
+    { q: "Welches Wort ist ein Fremdwort?", a: ["Wiese", "Baum", "Computer", "Fenster"], x: 2, c: "Wortbildung", d: "Mittel" },
+    { q: "Was ist ein Lehnwort?", a: ["Ein aus einer anderen Sprache übernommenes Wort", "Ein falsch geschriebenes Wort", "Ein erfundenes Satzzeichen", "Ein Wort ohne Bedeutung"], x: 0, c: "Wortbildung", d: "Mittel" },
+    { q: "Was bezeichnet man als Homonyme?", a: ["Wörter ohne eigene Bedeutung", "Wörter gleicher Form mit unterschiedlichen Bedeutungen", "Wörter mit gegenteiliger Bedeutung", "Wörter mit gleicher oder ähnlicher Bedeutung"], x: 1, c: "Wortbildung", d: "Mittel" },
+    { q: "Was ist ein Synonym?", a: ["Ein bedeutungsähnliches Wort", "Eine Wortendung", "Ein Wort mit gegenteiliger Bedeutung", "Ein Satzzeichen"], x: 0, c: "Wortbildung", d: "Schwer" },
+    { q: "Was ist ein Antonym?", a: ["Ein zusammengesetztes Wort", "Ein Wort mit gegenteiliger Bedeutung", "Ein bedeutungsähnliches Wort", "Ein Fremdwort"], x: 1, c: "Wortbildung", d: "Schwer" },
+    { q: "Welches Wort ist ein zusammengesetztes Verb?", a: ["freundlich", "aufstehen", "gestern", "Tisch"], x: 1, c: "Wortbildung", d: "Schwer" },
+    { q: "Was ist die Mehrzahl von „Museum“?", a: ["Museume", "Museums", "Musea", "Museen"], x: 3, c: "Wortbildung", d: "Schwer" },
+    { q: "Was ist die Mehrzahl von „Atlas“?", a: ["Atlanten", "Atlasa", "Atlasen", "Atlasse"], x: 0, c: "Wortbildung", d: "Schwer" },
+    { q: "Was ist die Einzahl von „Kriterien“?", a: ["Kriter", "Kriterie", "Kriterium", "Kritere"], x: 2, c: "Wortbildung", d: "Schwer" },
+    { q: "Was ist die Mehrzahl von „Lexikon“?", a: ["Lexikonen", "Lexika", "Lexikonsen", "Lexikone"], x: 1, c: "Wortbildung", d: "Schwer" },
+    { q: "Welches Wort ist eine Abkürzung?", a: ["grün", "laufen", "Haus", "z. B."], x: 3, c: "Wortbildung", d: "Schwer" },
+    { q: "Wofür steht die Abkürzung „bzw.“?", a: ["besonders wichtig", "beziehungsweise", "bis zur Wahl", "beinahe zu wenig"], x: 1, c: "Wortbildung", d: "Schwer" },
+    { q: "Wofür steht die Abkürzung „usw.“?", a: ["unser schöner Wald", "und später vielleicht", "unter seinem Wert", "und so weiter"], x: 3, c: "Wortbildung", d: "Schwer" },
+    { q: "Welcher Artikel gehört zu „Tisch“?", a: ["die", "den", "das", "der"], x: 3, c: "Gemischte Grammatik", d: "Leicht" },
+    { q: "Welcher Artikel gehört zu „Blume“?", a: ["das", "den", "der", "die"], x: 3, c: "Gemischte Grammatik", d: "Leicht" },
+    { q: "Welcher Artikel gehört zu „Buch“?", a: ["die", "den", "das", "der"], x: 2, c: "Gemischte Grammatik", d: "Leicht" },
+    { q: "Wie lautet die Mehrzahl von „Kind“?", a: ["Kinds", "Kinde", "Kinder", "Kindern"], x: 2, c: "Gemischte Grammatik", d: "Leicht" },
+    { q: "Welches Pronomen passt: „___ gehe nach Hause.“?", a: ["Mein", "Mir", "Mich", "Ich"], x: 3, c: "Gemischte Grammatik", d: "Leicht" },
+    { q: "Welche Form ist richtig: „Ich helfe ___ Mann.“?", a: ["der", "dem", "des", "den"], x: 1, c: "Gemischte Grammatik", d: "Leicht" },
+    { q: "Welche Form ist richtig: „Ich sehe ___ Hund.“?", a: ["des", "den", "der", "dem"], x: 1, c: "Gemischte Grammatik", d: "Leicht" },
+    { q: "Welcher Satz steht im Präsens?", a: ["Sie wird das Essen kochen.", "Sie kochte das Essen.", "Sie kocht das Essen.", "Sie hat das Essen gekocht."], x: 2, c: "Gemischte Grammatik", d: "Leicht" },
+    { q: "Welcher Satz enthält ein Possessivwort?", a: ["Ich fahre Fahrrad.", "Fährst du Fahrrad?", "Das ist mein Fahrrad.", "Das Fahrrad ist schnell."], x: 2, c: "Gemischte Grammatik", d: "Leicht" },
+    { q: "Welcher Satz ist eine höfliche Aufforderung?", a: ["Bitte öffnen Sie das Fenster.", "Sie öffnen das Fenster.", "Öffnen Sie das Fenster?", "Das Fenster ist offen."], x: 0, c: "Gemischte Grammatik", d: "Leicht" },
+    { q: "Welches Nomen ist feminin?", a: ["der Mond", "die Sonne", "der Himmel", "das Meer"], x: 1, c: "Gemischte Grammatik", d: "Mittel" },
+    { q: "Welches Nomen ist maskulin?", a: ["der Stuhl", "das Fenster", "die Lampe", "die Tür"], x: 0, c: "Gemischte Grammatik", d: "Mittel" },
+    { q: "Welches Nomen ist neutrum?", a: ["der Mann", "die Frau", "das Mädchen", "der Junge"], x: 2, c: "Gemischte Grammatik", d: "Mittel" },
+    { q: "Welche Mehrzahl ist richtig?", a: ["die Buchs", "die Bucher", "die Bücher", "die Buche"], x: 2, c: "Gemischte Grammatik", d: "Mittel" },
+    { q: "Welche Form ist richtig?", a: ["wegen des Regens", "wegen der Regen", "wegen den Regen", "wegen dem Regen"], x: 0, c: "Gemischte Grammatik", d: "Mittel" },
+    { q: "Welche Form ist richtig?", a: ["mit das Fahrrad", "mit der Fahrrad", "mit den Fahrrad", "mit dem Fahrrad"], x: 3, c: "Gemischte Grammatik", d: "Mittel" },
+    { q: "Welche Form ist richtig?", a: ["für der Lehrer", "für dem Lehrer", "für den Lehrer", "für des Lehrer"], x: 2, c: "Gemischte Grammatik", d: "Mittel" },
+    { q: "Welche Form ist richtig?", a: ["ohne ein Stift", "ohne einem Stift", "ohne einen Stift", "ohne eines Stifts"], x: 2, c: "Gemischte Grammatik", d: "Mittel" },
+    { q: "Welches Wort ist ein Personalpronomen?", a: ["dieser", "mein", "du", "welcher"], x: 2, c: "Gemischte Grammatik", d: "Mittel" },
+    { q: "Welches Wort ist ein Possessivpronomen?", a: ["ich", "mein", "dieser", "wer"], x: 1, c: "Gemischte Grammatik", d: "Mittel" },
+    { q: "Welches Wort ist ein Reflexivpronomen?", a: ["welcher", "niemand", "mich", "dieser"], x: 2, c: "Gemischte Grammatik", d: "Schwer" },
+    { q: "Welches Wort ist das Relativpronomen in „Das ist der Mann, der hier wohnt“?", a: ["der", "und", "aber", "weil"], x: 0, c: "Gemischte Grammatik", d: "Schwer" },
+    { q: "Welches Wort ist ein Fragepronomen?", a: ["dieser", "mein", "sie", "wer"], x: 3, c: "Gemischte Grammatik", d: "Schwer" },
+    { q: "Welche Form ist der Imperativ von „gehen“ an eine Person?", a: ["Gegangen!", "Geht!", "Ging!", "Geh!"], x: 3, c: "Gemischte Grammatik", d: "Schwer" },
+    { q: "Welche Form ist der Imperativ von „lesen“ an eine Person?", a: ["Lest!", "Lies!", "Gelesen!", "Las!"], x: 1, c: "Gemischte Grammatik", d: "Schwer" },
+    { q: "Welche Form ist der Konjunktiv II von „haben“ in der 1. Person Singular?", a: ["ich gehabt", "ich hätte", "ich hatte", "ich habe"], x: 1, c: "Gemischte Grammatik", d: "Schwer" },
+    { q: "Welche Form ist der Konjunktiv II von „sein“ in der 1. Person Singular?", a: ["ich gewesen", "ich wäre", "ich war", "ich bin"], x: 1, c: "Gemischte Grammatik", d: "Schwer" },
+    { q: "Welche Form drückt eine Möglichkeit oder einen Wunsch aus?", a: ["Imperativ", "Partizip II", "Konjunktiv II", "Infinitiv"], x: 2, c: "Gemischte Grammatik", d: "Schwer" },
+    { q: "Was ist ein Passivsatz?", a: ["Die Handlung oder das Geschehen steht im Mittelpunkt", "Der Satz hat kein Verb", "Das Subjekt handelt immer selbst", "Der Satz besteht nur aus einem Nomen"], x: 0, c: "Gemischte Grammatik", d: "Schwer" },
+    { q: "Welcher Satz steht im Passiv?", a: ["Der Brief wird geschrieben.", "Mia schreibt einen Brief.", "Mia schrieb einen Brief.", "Mia wird schreiben."], x: 0, c: "Gemischte Grammatik", d: "Schwer" }
 ];
+
 
 
 // Fragen mischen (Fisher-Yates)
@@ -757,9 +852,12 @@ const supabaseClient = window.supabase.createClient(
    ========================================= */
 
 let player = "";
+let selectedDifficulty = "Mittel";
+let selectedGameMode = "60 Sekunden";
 let score = 0;
 let combo = 0;
 let timeLeft = 60;
+
 
 let gameQuestions = [];
 let questionIndex = 0;
@@ -776,6 +874,8 @@ function startGame() {
     const nameInput = document.getElementById("playerName");
 
     player = nameInput.value.trim();
+    selectedDifficulty = document.getElementById("difficulty").value;
+    selectedGameMode = document.getElementById("gameMode").value;
 
     if (!player) {
         alert("Bitte gib zuerst einen Nickname ein!");
@@ -790,14 +890,18 @@ function startGame() {
 
     score = 0;
     combo = 0;
-    timeLeft = 60;
+    timeLeft = selectedGameMode === "Ohne Zeitlimit"
+    ? 0
+    : parseInt(selectedGameMode, 10);
     questionIndex = 0;
     questionLocked = false;
     gameRunning = true;
 
     // Fragen werden für diese Runde zufällig sortiert.
     // Es gibt innerhalb einer Runde keine Wiederholungen.
-    gameQuestions = shuffleArray(questions);
+    gameQuestions = shuffleArray(
+    questions.filter(q => q.d === selectedDifficulty)
+);
     
    document.getElementById("nameScreen").classList.add("hidden");
 document.getElementById("endScreen").classList.add("hidden");
@@ -815,25 +919,17 @@ updateStats();
 showQuestion();
 
 clearInterval(timerInterval);
+timerInterval = null;
 
+if (selectedGameMode !== "Ohne Zeitlimit") {
     timerInterval = setInterval(() => {
         timeLeft--;
-
-        document.getElementById("timer").textContent = timeLeft;
-
-        document.getElementById("progress").style.width =
-            (timeLeft / 60 * 100) + "%";
-
-        if (timeLeft <= 10) {
-            document.getElementById("timer").style.color = "#f87171";
-        } else {
-            document.getElementById("timer").style.color = "#facc15";
-        }
 
         if (timeLeft <= 0) {
             endGame();
         }
     }, 1000);
+}
 }
 
 /* =========================================
@@ -846,7 +942,9 @@ function showQuestion() {
     if (questionIndex >= gameQuestions.length) {
         // Falls der Fragenpool tatsächlich einmal
         // ausgeschöpft sein sollte, wird neu gemischt.
-        gameQuestions = shuffleArray(questions);
+        gameQuestions = shuffleArray(
+        questions.filter(q => q.d === selectedDifficulty)
+    );
         questionIndex = 0;
     }
 
