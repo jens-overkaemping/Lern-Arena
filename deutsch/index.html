@@ -290,6 +290,64 @@ input:focus {
     margin-top: 20px;
 }
 
+    
+/* Wartungshinweis */
+.maintenance-notice {
+    max-width: 650px;
+    margin: 20px auto;
+    padding: 18px;
+    background: #17172b;
+    border: 1px solid #8b5cf6;
+    border-left: 5px solid #a78bfa;
+    border-radius: 15px;
+    color: #ddd6fe;
+    box-shadow: 0 0 20px #8b5cf633;
+}
+
+.maintenance-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.maintenance-icon {
+    font-size: 27px;
+}
+
+.maintenance-header strong {
+    display: block;
+    font-size: 17px;
+    color: #c4b5fd;
+    margin-bottom: 5px;
+}
+
+.maintenance-status {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #facc15;
+    background: #854d0e55;
+    padding: 4px 8px;
+    border-radius: 20px;
+}
+
+.maintenance-notice p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #c4c4df;
+}
+
+.maintenance-footer {
+    border-top: 1px solid #6d5df355;
+    padding-top: 12px;
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #a78bfa;
+}
+
 @media (max-width: 600px) {
     .card {
         padding: 17px;
@@ -315,6 +373,32 @@ input:focus {
 
 <h1>📚 Deutsch Challenge</h1>
 <p class="subtitle">Die große Sprach-Challenge der Lern-Arena</p>
+
+    
+<!-- WARTUNGSHINWEIS -->
+<div class="maintenance-notice">
+    <div class="maintenance-header">
+        <span class="maintenance-icon">🛠️</span>
+        <div>
+            <strong>Kleine Wartungsarbeiten</strong>
+            <span class="maintenance-status">IN BEARBEITUNG</span>
+        </div>
+    </div>
+
+    <p>
+        Wir überarbeiten gerade einige Fragen und
+        Schwierigkeitsstufen, damit die Herausforderungen
+        noch fairer und verständlicher werden.
+    </p>
+
+    <p>
+        Auch die Ranglisten werden überprüft.
+    </p>
+
+    <div class="maintenance-footer">
+        Danke für eure Geduld! ❤️
+    </div>
+</div>
 
 
 <!-- START -->
