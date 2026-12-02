@@ -1008,13 +1008,17 @@ clearInterval(timerInterval);
 timerInterval = null;
 
 if (selectedGameMode !== "Ohne Zeitlimit") {
-    timerInterval = setInterval(() => {
-        timeLeft--;
 
-        if (timeLeft <= 0) {
-            endGame();
-        }
-    }, 1000);
+timerInterval = setInterval(() => {
+    timeLeft--;
+
+    updateStats(); // Timer-Anzeige aktualisieren
+
+    if (timeLeft <= 0) {
+        endGame();
+    }
+}, 1000);
+
 }
 }
 
