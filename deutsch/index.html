@@ -1225,12 +1225,18 @@ async function saveScore() {
 async function loadLeaderboard() {
     const container = document.getElementById("leaderboard");
 
+    // Ausgewählte Filter auslesen.
+    const difficulty = document.getElementById("leaderboardDifficulty").value;
+    const gameMode = document.getElementById("leaderboardGameMode").value;
+
     container.innerHTML = "⏳ Lade Bestenliste...";
 
     try {
         const { data, error } = await supabaseClient
             .from("deutsch_highscores")
             .select("player_name, score, created_at")
+            .eq("difficulty", difficulty)
+            .eq("game_mode", gameMode)
             .order("score", { ascending: false })
             .order("created_at", { ascending: false })
             .limit(10);
@@ -1241,7 +1247,7 @@ async function loadLeaderboard() {
 
         if (!data || data.length === 0) {
             container.innerHTML =
-                "<p class='small'>Noch keine Einträge vorhanden.</p>";
+                "<p class='small'>Noch keine Einträge für diese Auswahl.</p>";
 
             return;
         }
