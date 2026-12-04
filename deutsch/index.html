@@ -1163,9 +1163,13 @@ async function endGame() {
     // Score in Supabase speichern.
     await saveScore();
 
-    // Bestenliste laden.
+    // Passende Bestenliste auswählen.
+    document.getElementById("leaderboardDifficulty").value = selectedDifficulty;
+    document.getElementById("leaderboardGameMode").value = selectedGameMode;
+
+    // Passende Bestenliste laden.
     await loadLeaderboard();
-}
+    }
 
 /* =========================================
    NICKNAME SICHER ANZEIGEN
