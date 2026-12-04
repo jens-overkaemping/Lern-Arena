@@ -453,10 +453,33 @@ input:focus {
         </button>
     </div>
 
-    <div class="leaderboard">
-        <h2>🏆 Deutsch-Bestenliste</h2>
-        <div id="leaderboard">Lade Bestenliste...</div>
+
+<div class="leaderboard">
+    <h2>🏆 Deutsch-Bestenliste</h2>
+
+    <div class="leaderboard-filters">
+        <label for="leaderboardDifficulty">Schwierigkeit</label>
+        <select id="leaderboardDifficulty"
+                onchange="loadLeaderboard()">
+            <option value="Leicht">Leicht</option>
+            <option value="Mittel">Normal</option>
+            <option value="Schwer">Schwer</option>
+        </select>
+
+        <label for="leaderboardGameMode">Zeitmodus</label>
+        <select id="leaderboardGameMode"
+                onchange="loadLeaderboard()">
+            <option value="60 Sekunden">60 Sekunden</option>
+            <option value="120 Sekunden">120 Sekunden</option>
+            <option value="180 Sekunden">180 Sekunden</option>
+        </select>
     </div>
+
+    <div id="leaderboard">
+        Lade Bestenliste...
+    </div>
+</div>
+
 </div>
 
 </div>
