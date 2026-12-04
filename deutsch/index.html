@@ -1166,6 +1166,7 @@ function escapeHTML(text) {
    SCORE SPEICHERN
    ========================================= */
 
+
 async function saveScore() {
     try {
         const { error } = await supabaseClient
@@ -1173,12 +1174,16 @@ async function saveScore() {
             .insert([
                 {
                     player_name: player,
-                    score: score
+                    score: score,
+                    Difficulty: selectedDifficulty,
+                    game_mode: selectedGameMode
                 }
             ]);
 
         if (error) {
             console.error("Fehler beim Speichern:", error);
+        } else {
+            console.log("Highscore erfolgreich gespeichert!");
         }
 
     } catch (error) {
